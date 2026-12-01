@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Warning archive | CellScope StormSim</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="cellscope-mark-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="archive.css?v=1">
+</head>
+<body data-mode="warnings">
+<header>
+  <a class="brand" href="index.html"><img src="cellscope-mark-small.svg" alt=""><span><b>CellScope</b></span></a>
+  <nav aria-label="Archives">
+    <a href="warning-archive.html" class="on" aria-current="page">Warning archive</a>
+    <a href="tornado-archive.html">Tornado archive</a>
+    <a href="index.html">Home</a>
+  </nav>
+  <span class="clock" id="clock" title="Current simulation time (UTC)">--</span>
+</header>
+
+<main>
+  <section id="mapcol">
+    <div id="stagewrap">
+      <canvas id="map" aria-label="Interactive archive map"></canvas>
+      <div id="tip" hidden></div>
+      <div id="zoom">
+        <button id="z-in" title="Zoom in" aria-label="Zoom in">+</button>
+        <button id="z-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+        <button id="z-fit" title="Fit to the events" aria-label="Fit to the events">&#9974;</button>
+      </div>
+      <div id="legend"></div>
+      <div id="empty" hidden></div>
+    </div>
+    <div id="replay">
+      <button id="rp-play" title="Replay the period" aria-label="Replay">&#9654;</button>
+      <input type="range" id="rp-t" min="0" max="1000" value="1000" aria-label="Time within the period">
+      <output id="rp-lbl">showing the whole period</output>
+      <button id="rp-all" title="Show the whole period">All</button>
+    </div>
+  </section>
+
+  <aside id="side">
+    <section class="card" id="c-time">
+      <h2>Period <span class="sub">UTC sim time</span></h2>
+      <canvas id="act" width="760" height="56"></canvas>
+      <div class="range">
+        <div class="track"></div><div class="selbar" id="selbar"></div>
+        <input type="range" id="r-a" min="0" max="1" value="0" aria-label="Start of the period">
+        <input type="range" id="r-b" min="0" max="1" value="1" aria-label="End of the period">
+      </div>
+      <div class="ends"><span id="e-first">--</span><span id="e-now">--</span></div>
+      <div class="when"><span>From <b id="w-from">--</b></span><span>To <b id="w-to">--</b></span><span id="w-len"></span></div>
+      <div class="chips" id="presets">
+        <button data-q="24">Last 24 h</button>
+        <button data-q="72">3 days</button>
+        <button data-q="168">7 days</button>
+        <button data-q="720">30 days</button>
+        <button data-q="all" id="q-all">Everything</button>
+      </div>
+      <div class="chips">
+        <button data-q="prev">&#9664; Earlier day</button>
+        <span class="dim" id="dayname">12Z to 12Z</span>
+        <button data-q="next">Later day &#9654;</button>
+      </div>
+    </section>
+
+    <section class="card" id="c-filter">
+      <h2>Show</h2>
+      <div class="chips" id="f-types"></div>
+      <div class="frow">
+        <input type="search" id="f-q" placeholder="" autocomplete="off" aria-label="Search">
+        <select id="f-sel" aria-label="Filter"></select>
+      </div>
+      <div class="msg" id="msg">Loading the archive...</div>
+    </section>
+
+    <section class="card" id="c-detail" hidden></section>
+
+    <section class="card grow" id="c-list">
+      <h2><span id="l-title">Events</span>
+        <select id="l-sort" aria-label="Sort"></select></h2>
+      <ol id="list"></ol>
+      <button id="more" hidden>Show more</button>
+    </section>
+  </aside>
+</main>
+<script>window.ARCHIVE_API="https://wxsim.cellscope.live";window.ARCHIVE_DATA="archive-data";</script>
+<script src="archive.js?v=1"></script>
+</body>
+</html>
