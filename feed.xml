@@ -2,49 +2,49 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>CellScope Newsletter</title>
-  <link>https://cellscope.live/newsletter.html</link>
+  <link>https://cellscope.live/newsletter</link>
   <atom:link href="https://cellscope.live/feed.xml" rel="self" type="application/rss+xml"/>
   <description>What shipped, what changed and what we learned across CellScope, FRED and KyCast.</description>
   <language>en-us</language>
   <item>
     <title>Issue 6: The Sounding Reader is live</title>
-    <link>https://cellscope.live/newsletter/006.html</link>
-    <guid>https://cellscope.live/newsletter/006.html</guid>
+    <link>https://cellscope.live/newsletter/006</link>
+    <guid>https://cellscope.live/newsletter/006</guid>
     <pubDate>Sun, 15 Nov 2026 20:00:00 GMT</pubDate>
     <description>The Sounding Reader is live: click anywhere in the US and read the latest weather balloon, hodograph and skew-T, in plain English. Free.</description>
   </item>
   <item>
     <title>Issue 5: CS-TOR and the Nov 12 tornadoes</title>
-    <link>https://cellscope.live/newsletter/005.html</link>
-    <guid>https://cellscope.live/newsletter/005.html</guid>
+    <link>https://cellscope.live/newsletter/005</link>
+    <guid>https://cellscope.live/newsletter/005</guid>
     <pubDate>Fri, 13 Nov 2026 20:00:00 GMT</pubDate>
     <description>CS-TOR put its highest tornado chance over Wilmington, DE, and a tornado hit there on Nov 12. What it showed, and what it did not.</description>
   </item>
   <item>
     <title>Issue 4: KyCast NEXT 1.2 is live</title>
-    <link>https://cellscope.live/newsletter/004.html</link>
-    <guid>https://cellscope.live/newsletter/004.html</guid>
+    <link>https://cellscope.live/newsletter/004</link>
+    <guid>https://cellscope.live/newsletter/004</guid>
     <pubDate>Tue, 10 Nov 2026 15:00:00 GMT</pubDate>
     <description>KyCast NEXT 1.2 adds HRRR for the first 48 hours and beats NEXT 1 on every held-out benchmark row. Charts, numbers and limits.</description>
   </item>
   <item>
     <title>Issue 3: A calibration discovery</title>
-    <link>https://cellscope.live/newsletter/003.html</link>
-    <guid>https://cellscope.live/newsletter/003.html</guid>
+    <link>https://cellscope.live/newsletter/003</link>
+    <guid>https://cellscope.live/newsletter/003</guid>
     <pubDate>Sun, 08 Nov 2026 23:00:00 GMT</pubDate>
     <description>We found something in how KyCast is calibrated that made the models far more trustworthy in testing. The story, without the recipe.</description>
   </item>
   <item>
     <title>Issue 2: KyCast NEXT 1 is live</title>
-    <link>https://cellscope.live/newsletter/002.html</link>
-    <guid>https://cellscope.live/newsletter/002.html</guid>
+    <link>https://cellscope.live/newsletter/002</link>
+    <guid>https://cellscope.live/newsletter/002</guid>
     <pubDate>Sun, 08 Nov 2026 21:00:00 GMT</pubDate>
     <description>KyCast NEXT 1, a model built for the next 1-2 days, replaces the 5-day model. Benchmarks against the old model and raw GFS, honest limits, and what NEXT 1.2 changes.</description>
   </item>
   <item>
     <title>Issue 1: Hello from CellScope</title>
-    <link>https://cellscope.live/newsletter/001.html</link>
-    <guid>https://cellscope.live/newsletter/001.html</guid>
+    <link>https://cellscope.live/newsletter/001</link>
+    <guid>https://cellscope.live/newsletter/001</guid>
     <pubDate>Sat, 07 Nov 2026 12:00:00 GMT</pubDate>
     <description>FRED V0.2 lite GPU mode, game-day forecasts, FRED Shorts, richer Bluesky cards and the live KyCast viewer.</description>
   </item>
