@@ -19,8 +19,8 @@
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="index.html" aria-label="CellScope"><img src="cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
-  <nav><a href="kycast.html" class="on" aria-current="page">Research</a><a href="kycast-viewer.html">Live model</a><a href="products.html">Products</a><a href="forecasting-tools.html">Forecasting Tools</a><a href="flight.html">Flight</a><a href="case-studies.html">Case Studies</a><a href="newsletter.html">Newsletter</a><a href="fred.html">FRED</a></nav>
+  <a class="brand" href="/" aria-label="CellScope"><img src="cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="kycast" class="on" aria-current="page">Research</a><a href="kycast-viewer">Live model</a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="fred">FRED</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -28,7 +28,7 @@
     <span class="tag">EXPERIMENTAL - NOT AN OFFICIAL FORECAST - NOT FOR SAFETY DECISIONS</span>
     <h2>KyCast</h2>
     <p class="sub">KyCast NEXT 1.2: our own small trained model. It reads NOAA's GFS weather fields, plus HRRR for the first 48 hours, and produces a Kentucky reflectivity and tornado-chance outlook out to 60 hours (the next 1-3 days). On our held-out test days it beats NEXT 1 on every row we scored. The live viewer shows the most recent published run and warns when it is out of date.</p>
-    <p style="margin:0 0 18px"><a class="btn solid" href="kycast-viewer.html">Open the live viewer</a></p>
+    <p style="margin:0 0 18px"><a class="btn solid" href="kycast-viewer">Open the live viewer</a></p>
     <video class="shot" controls preload="none" playsinline width="1920" height="1080" poster="kycast-next12-trailer.jpg" style="width:100%;height:auto"><source src="kycast-next12-trailer.mp4" type="video/mp4"></video>
     <p class="cap">KyCast NEXT 1.2 trailer (24 seconds).</p>
     <img class="shot feature" src="kycast-hero.webp" width="1800" height="1160" alt="KyCast forecast for 2 AM EDT on 3 April 2025: a squall line of storms from western Tennessee through Louisville to Cincinnati, with the tornado-chance shading underneath">
@@ -58,7 +58,7 @@
       <tr><td>Daily tornado chance (Brier skill), day 2</td><td>0.100</td><td>0.107</td><td>+0.007</td></tr></table>
     <p class="cap"><b>How to read it:</b> the biggest gains are in where strong storms (35 dBZ and up) are placed on day 1. The probability gains are smaller, and the tornado gains are within noise on 19 tornado days, so we do not claim them. Day 1 and day 2 are the first and second 24 hours after the run.</p>
     <img class="shot" src="newsletter/img/004-headline.png" width="1600" height="900" loading="lazy" alt="Bar chart of storm placement score, KyCast NEXT 1 versus NEXT 1.2, on 25 and 35 dBZ for day 1 and day 2. NEXT 1.2 is higher on all four.">
-    <p class="cap">Storm placement, NEXT 1 versus NEXT 1.2. More detail in <a href="newsletter/004.html">Issue 4</a>.</p>
+    <p class="cap">Storm placement, NEXT 1 versus NEXT 1.2. More detail in <a href="newsletter/004">Issue 4</a>.</p>
     <h3>Honest limits</h3>
     <ul class="limits">
       <li><b>The test was small.</b> 36 held-out days (468 scored forecasts for the first 48 hours), and only 19 of the days had tornadoes. That is enough to compare two models, not to promise how any one day will go.</li>
