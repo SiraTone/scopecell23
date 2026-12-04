@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StormSim - CellScope</title>
+<meta name="description" content="Draw your own severe weather outlook and browse the warning, tornado and damage survey archives from CellScope StormSim, a fictional weather simulation.">
+<meta property="og:title" content="StormSim - CellScope">
+<meta property="og:description" content="Draw your own severe weather outlook and browse the warning, tornado and damage survey archives from CellScope StormSim, a fictional weather simulation.">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261115">
+<style>
+html,body{height:100%}
+body.sim{display:flex;flex-direction:column;height:100vh;height:100dvh;margin:0}
+.simbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--rule);font-size:.85rem;color:var(--mute)}
+.simbar a{color:var(--ink)}
+.simframe{flex:1;width:100%;min-height:480px;border:0;display:block}
+</style>
+</head>
+<body class="sim">
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="CellScope"><img src="cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="kycast">Research</a><a href="kycast-viewer">Live model</a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="stormsim" class="on" aria-current="page">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="fred">FRED</a></nav>
+</div></header>
+
+<div class="simbar">
+  <span>StormSim is a fictional weather simulation. Nothing here is a real warning or forecast.</span>
+  <a href="https://wxsim.cellscope.live/" target="_blank" rel="noopener">Open full screen &#8599;</a>
+</div>
+<iframe class="simframe" src="https://wxsim.cellscope.live/" title="CellScope StormSim" allow="fullscreen; clipboard-write"></iframe>
+</body>
+</html>
