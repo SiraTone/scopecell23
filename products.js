@@ -1,5 +1,5 @@
 (function () {
-  const BASES = ['https://raw.githubusercontent.com/SiraTone/scopecell23/refs/heads/cstor-data', 'https://cdn.jsdelivr.net/gh/SiraTone/scopecell23@cstor-data'];
+  const BASES = ['/data/cstor-data'];   // served by our own domain (worker/data-proxy.js); never link storage hosts directly
   const $ = (id) => document.getElementById(id);
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const fmt = (d) => d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0') + 'Z';
@@ -45,7 +45,7 @@
   })();
 
   (async function () {
-    const SB = ['https://raw.githubusercontent.com/SiraTone/scopecell23/refs/heads/svr-data', 'https://cdn.jsdelivr.net/gh/SiraTone/scopecell23@svr-data'];
+    const SB = ['/data/svr-data'];
     const NAMES = { wind: 'Wind', hail: 'Hail', sig_wind: 'Sig wind', sig_hail: 'Sig hail' };
     let b, m;
     for (const x of SB) { try { const r = await fetch(x + '/latest.json?t=' + Math.floor(Date.now() / 60000)); if (r.ok) { b = x; m = await r.json(); break; } } catch (e) {} }
@@ -68,7 +68,7 @@
 
   (async function () {
     async function load(br) {
-      for (const b of ['https://raw.githubusercontent.com/SiraTone/scopecell23/refs/heads/' + br, 'https://cdn.jsdelivr.net/gh/SiraTone/scopecell23@' + br]) {
+      for (const b of ['/data/' + br]) {
         try { const r = await fetch(b + '/index.json?t=' + Math.floor(Date.now() / 60000)); if (r.ok) return { base: b, idx: await r.json() }; } catch (e) {}
       }
       return { base: null, idx: [] };

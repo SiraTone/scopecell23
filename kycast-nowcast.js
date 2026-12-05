@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const DATA_BASES = ['https://raw.githubusercontent.com/SiraTone/scopecell23/refs/heads/kynow-data', 'https://cdn.jsdelivr.net/gh/SiraTone/scopecell23@kynow-data'];
+  const DATA_BASES = ['/data/kynow-data'];   // served by our own domain (worker/data-proxy.js)
   const STALE_MIN = 25;                       // the publisher pushes every ~5 min; 25 min = several missed pushes
   const NFR = 28, NOBS = 4;
   const STOPS = [[5, 4, 233, 231], [10, 1, 159, 244], [15, 3, 0, 244], [20, 2, 253, 2], [25, 1, 197, 1], [30, 0, 142, 0],

@@ -1,0 +1,22 @@
+name: No storage-host URLs in site files
+# Site pages must load data, images and scripts from cellscope.live only.
+# Repo data branches are served at /data/<branch>/... by worker/data-proxy.js.
+# Linking raw.githubusercontent.com, jsDelivr's GitHub mirror or github.io
+# exposes the repo whenever someone drags, copies or opens an image.
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail on storage-host URLs
+        run: |
+          if grep -rnIiE 'raw\.githubusercontent\.com|cdn\.jsdelivr\.net/gh/|githubusercontent|[a-z0-9-]+\.github\.io|github\.com/SiraTone' \
+               --include='*.html' --include='*.js' --include='*.css' --include='*.json' --include='*.xml' --include='*.svg' --include='*.webmanifest' \
+               --exclude-dir=.git --exclude-dir=.github --exclude-dir=worker . ; then
+            echo "::error::Serve repo data through /data/<branch>/ (worker/data-proxy.js) instead of a storage host."
+            exit 1
+          fi
