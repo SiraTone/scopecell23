@@ -6,7 +6,7 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const DATA_BASES = ['https://raw.githubusercontent.com/SiraTone/scopecell23/refs/heads/kynet-data', 'https://cdn.jsdelivr.net/gh/SiraTone/scopecell23@kynet-data'];
+  const DATA_BASES = ['/data/kynet-data'];   // served by our own domain (worker/data-proxy.js)
   const STALE_H = 16;                                   // newest cycle is up to ~10 h old before the next lands; 16 h = one missed cycle
   const store = {
     get(k, d) { try { const v = localStorage.getItem('ky.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
