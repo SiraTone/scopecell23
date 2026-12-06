@@ -201,7 +201,7 @@
         <div id="account-card" class="acc-panel" hidden>
           <div class="acc-panel-h">
             <h3>Your account</h3>
-            <button id="btn-logout" class="btn sm" type="button">Log out</button>
+            <div class="acc-row"><button id="btn-reset-pw" class="btn sm" type="button">Reset password</button><button id="btn-logout" class="btn sm" type="button">Log out</button></div>
           </div>
           <div class="acc-kv">
             <b>Email</b><span id="acc-email">-</span>
@@ -211,6 +211,7 @@
             <b>Labs expires</b><span id="acc-labs-exp">-</span>
             <b>Flight flag</b><span id="acc-flight">Member+ only</span>
           </div>
+          <div id="account-msg" class="acc-msg" hidden></div>
           <div id="account-actions" class="acc-row" style="margin-top:14px"></div>
           <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)">
             <div class="acc-row">
