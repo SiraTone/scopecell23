@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access tiers - CellScope</title>
+<meta name="description" content="CellScope access tiers, accounts, applications, and delayed CS-TOR model routing. No payments anywhere; tiers are earned through sign-up, applications, and verification.">
+<meta property="og:title" content="Access tiers - CellScope">
+<meta property="og:description" content="No payments anywhere. Access tiers are earned through sign-up, applications, and verification.">
+<meta property="og:image" content="https://cellscope.live/og.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="access.css?v=20261206">
+</head>
+<body data-initial-view="access" data-action-token="" data-turnstile-site-key="" data-api-base="https://access.cellscope.live" data-route-mode="site">
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="CellScope"><img src="cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="kycast">Research</a><a href="kycast-viewer">Live model</a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="fred">FRED</a><a href="access" id="nav-access" class="on" aria-current="page">Access</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="page">
+    <div class="mono"><span class="dot"></span>No payments &middot; Earned, not bought</div>
+    <h1>Access tiers and model routing</h1>
+    <p class="lede">There are no paid plans on CellScope. Earlier access to new CS-TOR models, datasets, and research notes is earned through sign-up, applications, and verification.</p>
+    <div class="acc-status-bar">
+      <span class="mono">Current tier</span>
+      <span id="hdr-tier" class="acc-badge tier-guest">GUEST</span>
+      <span id="hdr-ver" class="acc-badge warn" hidden>UNVERIFIED</span>
+      <span class="spacer"></span>
+      <a href="account" id="nav-account" class="mono">Account &rarr;</a>
+    </div>
+    <div id="hero-ctas">
+      <a class="btn solid" href="#account-section">Sign in or create account</a>
+      <a class="btn" href="#tiers">Compare tiers</a>
+    </div>
+  </section>
+
+  <div id="verify-banner" class="acc-panel" hidden>
+    <div class="acc-panel-h">
+      <h3>Email verification</h3>
+      <span id="verify-badge" class="acc-badge warn">PENDING</span>
+    </div>
+    <p id="verify-status-text" class="acc-dim">Verify your email address to activate Member access.</p>
+    <div class="acc-row" style="margin-top:10px">
+      <input id="manual-verify-token" type="text" placeholder="Paste verification token" style="max-width:340px;padding:8px 10px;background:var(--input);color:var(--ink);border:1px solid var(--rule);font:0.86rem var(--mono)">
+      <button id="btn-verify-submit" class="btn solid sm" type="button">Verify token</button>
+      <button id="btn-resend-verify" class="btn sm" type="button">Resend verification</button>
+    </div>
+    <div id="verify-msg" class="acc-msg" hidden></div>
+  </div>
+
+  <div id="verify-labs-banner" class="acc-panel" hidden>
+    <div class="acc-panel-h">
+      <h3>Labs institutional email verification</h3>
+      <span id="verify-labs-badge" class="acc-badge warn">PENDING</span>
+    </div>
+    <p id="verify-labs-text" class="acc-dim">Verify your .edu / .gov email token to move your Labs application to priority review.</p>
+    <div class="acc-row" style="margin-top:10px">
+      <input id="labs-verify-token" type="text" placeholder="Paste Labs verification token" style="max-width:340px;padding:8px 10px;background:var(--input);color:var(--ink);border:1px solid var(--rule);font:0.86rem var(--mono)">
+      <button id="btn-labs-verify-submit" class="btn solid sm" type="button">Verify Labs email</button>
+    </div>
+    <div id="verify-labs-msg" class="acc-msg" hidden></div>
+  </div>
+
+  <div id="unsub-banner" class="acc-panel" hidden>
+    <div class="acc-panel-h">
+      <h3>Newsletter unsubscribe</h3>
+      <span id="unsub-badge" class="acc-badge">STATUS</span>
+    </div>
+    <div id="unsub-msg" class="acc-msg" hidden></div>
+  </div>
+
+  <section id="tiers">
+    <h2>Four tiers, one schedule</h2>
+    <p class="sub">Every new CS-TOR model carries one <code>routed_at</code> timestamp. Each tier unlocks runs after its configured delay. Labs is a parallel research track that includes Member and may skip Spotter.</p>
+
+    <div class="tiles">
+      <div class="tile">
+        <span class="t-title">Guest</span>
+        <b id="tile-delay-guest">72h</b>
+        <span>No account needed. Sounding viewer and public CS-TOR models.</span>
+      </div>
+      <div class="tile">
+        <span class="t-title">Member</span>
+        <b id="tile-delay-member">72h</b>
+        <span>Free sign-up + email verification. Flight early access flag and member newsletter.</span>
+      </div>
+      <div class="tile">
+        <span class="t-title">Storm Spotter</span>
+        <b id="tile-delay-spotter">24h</b>
+        <span>Sign-up + short spotter application. 24h access to new CS-TOR routing.</span>
+      </div>
+      <div class="tile">
+        <span class="t-title">CellScope for Labs</span>
+        <b id="tile-delay-labs">2h</b>
+        <span>Sign-up + lab application &amp; verification. Datasets on request and training dives.</span>
+      </div>
+    </div>
+
+    <div class="acc-timeline">
+      <div class="acc-panel-h" style="margin-bottom:10px;padding-bottom:8px">
+        <span class="mono">New CS-TOR model routing timeline</span>
+        <span class="mono">visible_at = routed_at + delay(tier)</span>
+      </div>
+      <div id="delay-bars"></div>
+    </div>
+
+    <div class="acc-tbl-wrap">
+      <table class="sk">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Guest</th>
+            <th>Member</th>
+            <th>Storm Spotter</th>
+            <th>CellScope for Labs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Sounding viewer</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+          <tr><td>Public CS-TOR models</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+          <tr><td>New CS-TOR model routing</td><td class="hl">72h after routing</td><td class="hl">72h</td><td class="hl">24h</td><td class="hl">2h</td></tr>
+          <tr><td>Flight (early access, when available)</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+          <tr><td>Member newsletter (CS-TOR updates etc.)</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+          <tr><td>New model news</td><td class="hl">at public announcement</td><td class="hl">at public announcement</td><td class="hl">at public announcement</td><td class="y">as soon as announced</td></tr>
+          <tr><td>Old CS-TOR datasets</td><td class="n">no</td><td class="n">no</td><td class="n">no</td><td class="hl">on request, per app + verify</td></tr>
+          <tr><td>Lab newsletter, CS-TOR training dives, new methods</td><td class="n">no</td><td class="n">no</td><td class="n">no</td><td class="y">yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="account-section">
+    <h2>Account and live CS-TOR access</h2>
+    <p class="sub">Sign in to manage applications, newsletter lists, dataset grants, signed <code>cstor.cellscope.live</code> archive tokens, and currently routed CS-TOR models.</p>
+    <div id="api-offline-note" class="acc-msg" hidden></div>
+
+    <div class="two">
+      <div>
+        <div id="auth-card" class="acc-panel">
+          <div class="acc-panel-h">
+            <h3 id="auth-title">Sign in or create an account</h3>
+            <span class="mono">HttpOnly cookie</span>
+          </div>
+
+          <div id="auth-tabs" class="acc-tabs">
+            <button type="button" class="acc-tab on" data-auth-tab="login" id="tab-login">Log in</button>
+            <button type="button" class="acc-tab" data-auth-tab="signup" id="tab-signup">Sign up</button>
+            <button type="button" class="acc-tab" data-auth-tab="reset" id="tab-reset">Reset password</button>
+          </div>
+
+          <form id="form-login">
+            <label class="acc-fld">Email
+              <input id="login-email" type="email" autocomplete="username" required>
+            </label>
+            <label class="acc-fld">Password
+              <input id="login-pw" type="password" autocomplete="current-password" required>
+            </label>
+            <button id="btn-login" class="btn solid sm" type="submit">Log in</button>
+          </form>
+
+          <form id="form-signup" hidden>
+            <label class="acc-fld">Email
+              <input id="signup-email" type="email" autocomplete="email" required>
+            </label>
+            <label class="acc-fld">Password (10+ characters)
+              <input id="signup-pw" type="password" autocomplete="new-password" required>
+            </label>
+            <label class="acc-fld">Invite code (optional)
+              <input id="signup-invite" type="text" autocomplete="off" placeholder="Optional tier invite code">
+            </label>
+            <button id="btn-signup" class="btn solid sm" type="submit">Create account</button>
+          </form>
+
+          <form id="form-reset-req" hidden>
+            <label class="acc-fld">Account email
+              <input id="reset-req-email" type="email" autocomplete="email" required>
+            </label>
+            <button id="btn-reset-req" class="btn solid sm" type="submit">Send reset link</button>
+          </form>
+
+          <form id="form-reset-confirm" hidden>
+            <label class="acc-fld">Reset token
+              <input id="reset-token" type="text" autocomplete="off" required>
+            </label>
+            <label class="acc-fld">New password (10+ characters)
+              <input id="reset-pw" type="password" autocomplete="new-password" required>
+            </label>
+            <button id="btn-reset-confirm" class="btn solid sm" type="submit">Update password</button>
+          </form>
+
+          <div id="auth-msg" class="acc-msg" hidden></div>
+        </div>
+
+        <div id="account-card" class="acc-panel" hidden>
+          <div class="acc-panel-h">
+            <h3>Your account</h3>
+            <button id="btn-logout" class="btn sm" type="button">Log out</button>
+          </div>
+          <div class="acc-kv">
+            <b>Email</b><span id="acc-email">-</span>
+            <b>Effective tier</b><span id="acc-tier">-</span>
+            <b>Account tier</b><span id="acc-raw-tier">-</span>
+            <b>Verified</b><span id="acc-verified">-</span>
+            <b>Labs expires</b><span id="acc-labs-exp">-</span>
+            <b>Flight flag</b><span id="acc-flight">Member+ only</span>
+          </div>
+          <div id="account-actions" class="acc-row" style="margin-top:14px"></div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)">
+            <div class="acc-row">
+              <button id="btn-mint-archive" class="btn solid sm" type="button">Mint cstor.cellscope.live token</button>
+              <span class="acc-dim">Ed25519 signed token for gated archive routes</span>
+            </div>
+            <div id="archive-token-box" class="acc-tokbox tok-raw" hidden></div>
+          </div>
+        </div>
+
+        <div id="applications-card" class="acc-panel" hidden>
+          <div class="acc-panel-h">
+            <h3>Applications and verification</h3>
+            <div class="acc-row" id="app-apply-links"></div>
+          </div>
+          <div id="app-cooldown-note" class="acc-msg warn" hidden></div>
+          <div id="app-empty" class="acc-dim" hidden>No applications submitted yet.</div>
+          <div class="acc-tbl-wrap">
+            <table class="sk" id="app-tbl" hidden>
+              <thead><tr><th>ID</th><th>Track</th><th>Status</th><th>Submitted</th><th>Reviewer note</th></tr></thead>
+              <tbody id="app-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="newsletters-card" class="acc-panel" hidden>
+          <div class="acc-panel-h">
+            <h3>Newsletter preferences</h3>
+            <span class="mono">Opt-in lists</span>
+          </div>
+          <label class="acc-check">
+            <input type="checkbox" id="nl-member">
+            <span><strong>Member newsletter</strong> - CS-TOR updates, release notes, and Flight early-access announcements.</span>
+          </label>
+          <label class="acc-check" id="nl-lab-wrap" hidden>
+            <input type="checkbox" id="nl-lab">
+            <span><strong>Lab newsletter</strong> - CS-TOR training dives, calibration notes, and new experimental methods.</span>
+          </label>
+          <div class="acc-row">
+            <button id="btn-nl-save" class="btn solid sm" type="button">Save preferences</button>
+          </div>
+          <div id="nl-msg" class="acc-msg" hidden></div>
+        </div>
+
+        <div id="datasets-card" class="acc-panel" hidden>
+          <div class="acc-panel-h">
+            <h3>Historical CS-TOR datasets (Labs only)</h3>
+            <span class="mono">Grants &amp; logs</span>
+          </div>
+          <div class="acc-tbl-wrap">
+            <table class="sk" id="ds-tbl">
+              <thead><tr><th>Dataset</th><th>Size</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="ds-body"></tbody>
+            </table>
+          </div>
+          <form id="form-ds-req" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)">
+            <label class="acc-fld">Request dataset access
+              <select id="ds-select"></select>
+            </label>
+            <label class="acc-fld">Research justification
+              <textarea id="ds-reason" placeholder="Describe the experiment, benchmark, or validation work using this dataset."></textarea>
+            </label>
+            <button id="btn-ds-req" class="btn solid sm" type="submit">Submit dataset request</button>
+          </form>
+          <div id="ds-msg" class="acc-msg" hidden></div>
+        </div>
+      </div>
+
+      <div id="models-section">
+        <div class="acc-panel">
+          <div class="acc-panel-h">
+            <h3>Visible CS-TOR models</h3>
+            <button id="btn-refresh" class="btn sm" type="button">Refresh</button>
+          </div>
+          <div id="models-empty" class="acc-dim" hidden>No CS-TOR models are currently visible for your tier.</div>
+          <div class="acc-tbl-wrap">
+            <table class="sk" id="models-tbl">
+              <thead>
+                <tr><th>Model</th><th>Routed UTC</th><th>Visible UTC</th><th></th></tr>
+              </thead>
+              <tbody id="models-body"></tbody>
+            </table>
+          </div>
+          <div id="model-detail" class="acc-tokbox" hidden></div>
+        </div>
+
+        <div class="acc-panel">
+          <div class="acc-panel-h">
+            <h3>Model announcements</h3>
+            <span class="mono">announced_at</span>
+          </div>
+          <div id="ann-empty" class="acc-dim" hidden>No announcements visible for your tier yet.</div>
+          <div id="ann-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>How earning access works</h2>
+    <p class="sub">Access tiers protect compute, prevent premature redistribution of experimental runs, and keep raw archives open to verified researchers and spotters.</p>
+    <div class="grid">
+      <div class="item">
+        <h3>Why are there no payments?</h3>
+        <p>CellScope is an independent weather research project. Paying cannot jump the queue; every tier above Guest is earned through account verification, spotter review, or academic/research verification.</p>
+      </div>
+      <div class="item">
+        <h3>What do applications look for?</h3>
+        <p>Storm Spotter asks about your region, experience, and intended use (plus optional SKYWARN ID). CellScope for Labs asks for your institution, advisor/PI, intended research use, and public profile.</p>
+      </div>
+      <div class="item">
+        <h3>How long do reviews and renewals take?</h3>
+        <p>Applications from verified .edu or .gov emails enter a priority pre-verified queue; others undergo manual review. Labs verification expires after 12 months and can be renewed cleanly.</p>
+      </div>
+      <div class="item">
+        <h3>How are delayed runs enforced?</h3>
+        <p>Every gated endpoint checks your server-side tier against <code>routed_at + delay(tier)</code>, and raw files on cstor.cellscope.live require a short-lived Ed25519 token issued for your tier.</p>
+      </div>
+    </div>
+    <p class="limits"><b>Terms &amp; verification:</b> Access tiers are manually reviewed where needed. Experimental model outputs are never for life-safety decisions or commercial redistribution.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>CellScope tools are automated and experimental. Don't rely on them for safety decisions. For warnings and emergencies, use the National Weather Service and your local officials.</span>
+  <span>&copy; 2026 CellScope</span>
+</div></footer>
+<script src="access.js?v=20261206" defer></script>
+</body>
+</html>

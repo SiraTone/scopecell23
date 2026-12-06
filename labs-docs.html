@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CellScope for Labs Docs - CellScope</title>
+<meta name="description" content="Gated technical documentation, training dives, and confidentiality notes for verified CellScope for Labs researchers.">
+<meta property="og:title" content="CellScope for Labs Docs - CellScope">
+<meta property="og:image" content="https://cellscope.live/og.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="access.css?v=20261206">
+</head>
+<body data-initial-slug="" data-api-base="https://access.cellscope.live" data-route-mode="site">
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="CellScope"><img src="cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="kycast">Research</a><a href="kycast-viewer">Live model</a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="fred">FRED</a><a href="access" id="nav-access" class="on">Access</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="page">
+    <div class="mono"><span class="dot"></span>Gated documentation &middot; CellScope for Labs</div>
+    <h1>CS-TOR training dives and methods</h1>
+    <p class="lede">Internal technical notes for verified CellScope for Labs researchers and reviewers. Protected under the 12-month Labs verification and non-redistribution agreement.</p>
+    <div class="acc-status-bar">
+      <span class="mono">Current tier</span>
+      <span id="hdr-tier" class="acc-badge tier-guest">GUEST</span>
+      <span id="hdr-ver" class="acc-badge warn" hidden>UNVERIFIED</span>
+      <span class="spacer"></span>
+      <a href="account" id="back-account" class="mono">Account &rarr;</a>
+      <a href="apply-labs" id="back-apply-labs" class="mono">Apply Labs &rarr;</a>
+    </div>
+  </section>
+
+  <section style="border-top:0;padding-top:0">
+    <div id="docs-gate-panel" class="acc-panel" hidden>
+      <div class="acc-panel-h">
+        <h3>Labs tier required</h3>
+        <span class="acc-badge warn">GATED</span>
+      </div>
+      <div id="docs-gate-msg" class="acc-msg err"></div>
+    </div>
+
+    <div id="docs-layout" class="acc-docs-grid" hidden>
+      <aside class="acc-panel">
+        <div class="acc-panel-h">
+          <h3>Notes</h3>
+          <span class="mono">Labs only</span>
+        </div>
+        <div id="doc-list"></div>
+      </aside>
+      <article class="acc-panel">
+        <div class="acc-panel-h">
+          <h3>Document viewer</h3>
+          <span id="doc-slug-badge" class="mono">-</span>
+        </div>
+        <div id="doc-body" class="acc-prose"></div>
+      </article>
+    </div>
+
+    <p id="docs-terms" class="limits"></p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>CellScope tools are automated and experimental. Don't rely on them for safety decisions. For warnings and emergencies, use the National Weather Service and your local officials.</span>
+  <span>&copy; 2026 CellScope</span>
+</div></footer>
+<script src="access-docs.js?v=20261206" defer></script>
+</body>
+</html>

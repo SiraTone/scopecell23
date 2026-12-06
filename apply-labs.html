@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for CellScope for Labs - CellScope</title>
+<meta name="description" content="Apply for CellScope for Labs (2h CS-TOR routing, gated historical datasets on request, and training documentation).">
+<meta property="og:title" content="Apply for CellScope for Labs - CellScope">
+<meta property="og:image" content="https://cellscope.live/og.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="access.css?v=20261206">
+</head>
+<body data-apply-track="labs" data-turnstile-site-key="" data-api-base="https://access.cellscope.live" data-route-mode="site">
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="CellScope"><img src="cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="kycast">Research</a><a href="kycast-viewer">Live model</a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="fred">FRED</a><a href="access" id="nav-access" class="on">Access</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="page">
+    <div class="mono"><span class="dot"></span>Application &middot; CellScope for Labs (2h routing)</div>
+    <h1>Apply for CellScope for Labs</h1>
+    <p class="lede">Labs is a parallel research track that includes Member access, 2-hour CS-TOR routing, gated training documentation, and dataset request eligibility. Verification renews every 12 months.</p>
+    <div class="acc-status-bar">
+      <span class="mono">Current tier</span>
+      <span id="hdr-tier" class="acc-badge tier-guest">GUEST</span>
+      <span id="hdr-ver" class="acc-badge warn" hidden>UNVERIFIED</span>
+      <span class="spacer"></span>
+      <a href="account" id="back-account" class="mono">Account &rarr;</a>
+      <a href="access" id="back-access" class="mono">Tiers &rarr;</a>
+    </div>
+  </section>
+
+  <section style="border-top:0;padding-top:0">
+    <div id="apply-auth-warn" class="acc-panel" hidden>
+      <div class="acc-panel-h">
+        <h3>Application status</h3>
+        <span class="acc-badge warn">NOTICE</span>
+      </div>
+      <p id="apply-auth-msg" class="acc-dim"></p>
+      <a id="apply-auth-link" class="btn sm" href="account">Open Account</a>
+    </div>
+
+    <div id="apply-existing" class="acc-panel" hidden></div>
+
+    <div id="apply-card" class="acc-panel">
+      <div class="acc-panel-h">
+        <h3>Labs research &amp; verification application</h3>
+        <span class="mono">.edu / .gov priority loop</span>
+      </div>
+      <form id="form-apply-labs">
+        <label class="acc-fld">Institution or organization (3-200 characters)
+          <input id="lb-inst" type="text" required placeholder="e.g., University of Oklahoma School of Meteorology">
+        </label>
+        <label class="acc-fld">Research role
+          <select id="lb-role">
+            <option value="faculty">Faculty / Principal Investigator</option>
+            <option value="postdoc">Postdoctoral Researcher</option>
+            <option value="grad_student">Graduate Student (MS / PhD)</option>
+            <option value="research_staff">Research Scientist / Staff</option>
+            <option value="gov_scientist">Government / NWS / Lab Scientist</option>
+            <option value="independent">Independent / Verified Researcher</option>
+          </select>
+        </label>
+        <label class="acc-fld">Advisor / PI name
+          <input id="lb-adv-name" type="text" required placeholder="Full name of faculty advisor, PI, or team lead">
+        </label>
+        <label class="acc-fld">Advisor / PI email
+          <input id="lb-adv-email" type="email" required placeholder="advisor@university.edu">
+        </label>
+        <label class="acc-fld">Research project &amp; intended data use (20-3000 characters)
+          <textarea id="lb-project" required placeholder="Describe your severe-convection research, verification study, or training benchmark and how CS-TOR runs/datasets fit."></textarea>
+        </label>
+        <label class="acc-fld">Expected data volume
+          <select id="lb-vol">
+            <option value="low">Low (&lt; 5 GB / case studies)</option>
+            <option value="medium">Medium (5-25 GB / multi-event benchmarks)</option>
+            <option value="high">High (25-100 GB / seasonal evaluation)</option>
+            <option value="bulk">Bulk (&gt; 100 GB / training runs)</option>
+          </select>
+        </label>
+        <label class="acc-fld">Public lab / ORCID / Google Scholar / institutional profile URL
+          <input id="lb-link" type="url" required placeholder="https://orcid.org/...">
+        </label>
+        <label class="acc-fld">Institutional verification email (.edu, .gov, or allowlisted domain receives confirmation link)
+          <input id="lb-ver-email" type="email" required placeholder="researcher@university.edu">
+        </label>
+        <div id="lb-terms-box" class="limits" style="margin:0 0 14px">CellScope for Labs Terms: non-commercial research use, no premature redistribution of early CS-TOR runs or gated docs, cite CellScope / CS-TOR, 12-month verification renewal.</div>
+        <label class="acc-check">
+          <input id="lb-terms" type="checkbox" required>
+          <span>I agree to the CellScope for Labs citation, confidentiality, 12-month renewal, and non-redistribution terms above.</span>
+        </label>
+        <button id="btn-apply-labs" class="btn solid sm" type="submit">Submit Labs application</button>
+      </form>
+      <div id="apply-msg" class="acc-msg" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>CellScope tools are automated and experimental. Don't rely on them for safety decisions. For warnings and emergencies, use the National Weather Service and your local officials.</span>
+  <span>&copy; 2026 CellScope</span>
+</div></footer>
+<script src="access-apply.js?v=20261206" defer></script>
+</body>
+</html>
