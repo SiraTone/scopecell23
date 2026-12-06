@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Access Queue - CellScope</title>
+<meta name="description" content="CellScope Admin queue for Spotter and Labs applications, dataset grants, manual tiers, invites, newsletters, and audit log.">
+<meta property="og:title" content="Admin Access Queue - CellScope">
+<meta property="og:image" content="https://cellscope.live/og.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="access.css?v=20261206">
+</head>
+<body data-api-base="https://access.cellscope.live" data-route-mode="site">
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="CellScope"><img src="cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="kycast">Research</a><a href="kycast-viewer">Live model</a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="fred">FRED</a><a href="access" id="nav-access" class="on">Access</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="page">
+    <div class="mono"><span class="dot"></span>Admin Operations &middot; Tier Review Queue</div>
+    <h1>Access review queue</h1>
+    <p class="lede">Review Spotter and Labs applications, issue or revoke dataset grants, adjust user tiers, manage invite codes, export/send newsletters, route CS-TOR models, and inspect audit history.</p>
+    <div class="acc-status-bar">
+      <span class="mono">Current tier</span>
+      <span id="hdr-tier" class="acc-badge tier-guest">GUEST</span>
+      <span class="spacer"></span>
+      <a href="account" id="back-account" class="mono">Account &rarr;</a>
+      <a href="labs-docs" id="back-docs" class="mono">Labs Docs &rarr;</a>
+    </div>
+  </section>
+
+  <section id="admin-section" style="border-top:0;padding-top:0">
+    <div id="admin-gate-panel" class="acc-panel" hidden>
+      <div class="acc-panel-h">
+        <h3>Admin authentication required</h3>
+        <span class="acc-badge tier-admin">ADMIN</span>
+      </div>
+      <div id="admin-gate-msg" class="acc-msg err"></div>
+    </div>
+
+    <div id="admin-content" hidden>
+      <div id="admin-apps-panel" class="acc-panel">
+        <div class="acc-panel-h">
+          <h3>Spotter &amp; Labs applications</h3>
+          <button id="btn-apps-refresh" class="btn sm" type="button">Refresh</button>
+        </div>
+        <div class="acc-filter">
+          <label class="mono">Status
+            <select id="flt-app-status">
+              <option value="all">all</option>
+              <option value="pre_verified">pre_verified</option>
+              <option value="pending">pending</option>
+              <option value="approved">approved</option>
+              <option value="denied">denied</option>
+            </select>
+          </label>
+          <label class="mono">Track
+            <select id="flt-app-track">
+              <option value="all">all</option>
+              <option value="spotter">spotter</option>
+              <option value="labs">labs</option>
+            </select>
+          </label>
+        </div>
+        <div id="admin-apps-msg" class="acc-msg" hidden></div>
+        <div id="admin-apps-empty" class="acc-dim" hidden>No applications match the selected filter.</div>
+        <div style="overflow-x:auto">
+          <table class="sk" id="admin-apps-tbl">
+            <thead><tr><th>ID</th><th>User / Track</th><th>Submission</th><th>Status</th><th>Decision</th></tr></thead>
+            <tbody id="admin-apps-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="admin-datasets-panel" class="acc-panel">
+        <div class="acc-panel-h">
+          <h3>Dataset requests, grants &amp; downloads</h3>
+          <span class="mono">Labs only</span>
+        </div>
+        <div id="admin-ds-req-empty" class="acc-dim" hidden>No dataset requests yet.</div>
+        <div style="overflow-x:auto">
+          <table class="sk" id="admin-ds-req-tbl">
+            <thead><tr><th>ID</th><th>User</th><th>Dataset &amp; justification</th><th>Status</th><th>Decision</th></tr></thead>
+            <tbody id="admin-ds-req-body"></tbody>
+          </table>
+        </div>
+        <form id="form-admin-grant" class="acc-filter" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)">
+          <select id="grant-user-select"></select>
+          <select id="grant-ds-select"></select>
+          <select id="grant-action">
+            <option value="grant">grant</option>
+            <option value="revoke">revoke</option>
+          </select>
+          <button id="btn-admin-grant" class="btn solid sm" type="submit">Apply grant</button>
+        </form>
+        <div id="admin-ds-msg" class="acc-msg" hidden></div>
+        <div class="two" style="margin-top:16px">
+          <div style="overflow-x:auto">
+            <h3 style="margin-bottom:8px">Active grants</h3>
+            <table class="sk">
+              <thead><tr><th>User</th><th>Dataset</th><th>Granted UTC</th><th></th></tr></thead>
+              <tbody id="admin-ds-grants-body"></tbody>
+            </table>
+          </div>
+          <div style="overflow-x:auto">
+            <h3 style="margin-bottom:8px">Download log</h3>
+            <table class="sk">
+              <thead><tr><th>User</th><th>Dataset</th><th>Downloaded UTC</th></tr></thead>
+              <tbody id="admin-ds-dl-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-users-panel" class="acc-panel">
+        <div class="acc-panel-h">
+          <h3>Users &amp; manual tier overrides</h3>
+          <button id="btn-users-refresh" class="btn sm" type="button">Refresh</button>
+        </div>
+        <div id="admin-users-msg" class="acc-msg" hidden></div>
+        <div style="overflow-x:auto">
+          <table class="sk">
+            <thead><tr><th>ID</th><th>Email</th><th>Effective / Raw</th><th>Labs expires</th><th>Update tier / verified</th></tr></thead>
+            <tbody id="admin-users-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="admin-invites-panel" class="acc-panel">
+        <div class="acc-panel-h">
+          <h3>Invites &amp; feature flags</h3>
+          <span class="mono">Settings</span>
+        </div>
+        <label class="acc-check">
+          <input type="checkbox" id="flag-flight">
+          <span><strong>Flight early access flag</strong> - expose active Flight flag to Member+ accounts.</span>
+        </label>
+        <div class="acc-row" style="margin-bottom:14px">
+          <button id="btn-save-flags" class="btn solid sm" type="button">Save feature flag</button>
+        </div>
+        <form id="form-admin-invite" class="acc-filter" style="padding-top:12px;border-top:1px solid var(--rule)">
+          <select id="inv-tier">
+            <option value="member">member</option>
+            <option value="spotter">spotter</option>
+            <option value="labs">labs</option>
+          </select>
+          <input id="inv-uses" type="number" min="1" max="1000" value="1" style="width:90px">
+          <input id="inv-code" type="text" placeholder="Optional code (auto if blank)">
+          <button id="btn-inv-create" class="btn solid sm" type="submit">Create invite</button>
+        </form>
+        <div id="admin-flags-msg" class="acc-msg" hidden></div>
+        <div style="overflow-x:auto">
+          <table class="sk">
+            <thead><tr><th>Code</th><th>Tier</th><th>Uses left</th><th></th></tr></thead>
+            <tbody id="admin-inv-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="admin-nl-panel" class="acc-panel">
+        <div class="acc-panel-h">
+          <h3>Newsletters export &amp; send</h3>
+          <span id="admin-nl-counts" class="mono">-</span>
+        </div>
+        <div class="acc-row" style="margin-bottom:14px">
+          <button id="btn-exp-member-csv" class="btn sm" type="button">Export Member CSV</button>
+          <button id="btn-exp-member-json" class="btn sm" type="button">Export Member JSON</button>
+          <button id="btn-exp-lab-csv" class="btn sm" type="button">Export Lab CSV</button>
+          <button id="btn-exp-lab-json" class="btn sm" type="button">Export Lab JSON</button>
+        </div>
+        <pre id="admin-nl-preview" class="acc-tokbox" hidden></pre>
+        <form id="form-admin-nl-send" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)">
+          <label class="acc-fld">Target list
+            <select id="nl-send-list">
+              <option value="member">member</option>
+              <option value="lab">lab</option>
+            </select>
+          </label>
+          <label class="acc-fld">Subject
+            <input id="nl-send-subject" type="text" required placeholder="CS-TOR update subject">
+          </label>
+          <label class="acc-fld">Body (unsubscribe footer added automatically)
+            <textarea id="nl-send-body" required placeholder="Newsletter message body"></textarea>
+          </label>
+          <button id="btn-nl-send" class="btn solid sm" type="submit">Send newsletter batch</button>
+        </form>
+        <div id="admin-nl-msg" class="acc-msg" hidden></div>
+      </div>
+
+      <div id="admin-models-panel" class="acc-panel">
+        <div class="acc-panel-h">
+          <h3>CS-TOR routing &amp; announcements</h3>
+          <span class="mono">routed_at</span>
+        </div>
+        <div class="two">
+          <form id="form-admin-model">
+            <label class="acc-fld">Model slug
+              <input id="mod-id" type="text" required placeholder="cstor-v02">
+            </label>
+            <label class="acc-fld">Product
+              <select id="mod-product">
+                <option value="cstor">cstor</option>
+                <option value="cssvr">cssvr</option>
+              </select>
+            </label>
+            <label class="acc-fld">Display name
+              <input id="mod-name" type="text" required placeholder="CS-TOR v0.2 Residual">
+            </label>
+            <label class="acc-fld">Routed UTC (blank = now UTC)
+              <input id="mod-routed-at" type="text" placeholder="2026-12-06T00:00:00Z">
+            </label>
+            <label class="acc-fld">Description
+              <input id="mod-desc" type="text" placeholder="Short model routing description">
+            </label>
+            <button id="btn-mod-save" class="btn solid sm" type="submit">Upsert model routing</button>
+            <div id="admin-mod-msg" class="acc-msg" hidden></div>
+          </form>
+
+          <form id="form-admin-ann" style="padding-top:16px;border-top:1px solid var(--rule)">
+            <label class="acc-fld">Announcement slug
+              <input id="ann-slug" type="text" required placeholder="cstor-v02-launch">
+            </label>
+            <label class="acc-fld">Title
+              <input id="ann-title" type="text" required placeholder="CS-TOR v0.2 Routing Live">
+            </label>
+            <label class="acc-fld">Linked model slug (optional)
+              <input id="ann-model-id" type="text" placeholder="cstor-v02">
+            </label>
+            <label class="acc-fld">Body markdown
+              <textarea id="ann-body" required placeholder="Announcement text"></textarea>
+            </label>
+            <button id="btn-ann-save" class="btn solid sm" type="submit">Post announcement</button>
+            <div id="admin-ann-msg" class="acc-msg" hidden></div>
+          </form>
+        </div>
+      </div>
+
+      <div id="admin-audit-panel" class="acc-panel">
+        <div class="acc-panel-h">
+          <h3>Audit log</h3>
+          <div class="acc-row">
+            <input id="flt-audit-action" type="text" placeholder="Filter action" style="padding:5px 9px;background:var(--input);color:var(--ink);border:1px solid var(--rule);font:0.82rem var(--sans)">
+            <button id="btn-audit-refresh" class="btn sm" type="button">Refresh</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="sk">
+            <thead><tr><th>UTC</th><th>Actor</th><th>Action</th><th>Target</th></tr></thead>
+            <tbody id="admin-audit-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>CellScope tools are automated and experimental. Do not rely on them for safety decisions. For warnings and emergencies, use the National Weather Service and your local officials.</span>
+  <span>&copy; 2026 CellScope</span>
+</div></footer>
+<script src="access-admin.js?v=20261206" defer></script>
+</body>
+</html>
