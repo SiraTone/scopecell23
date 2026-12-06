@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for Storm Spotter - CellScope</title>
+<meta name="description" content="Apply for CellScope Storm Spotter tier (24h access to newly routed CS-TOR models). No payments anywhere.">
+<meta property="og:title" content="Apply for Storm Spotter - CellScope">
+<meta property="og:image" content="https://cellscope.live/og.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="access.css?v=20261206">
+</head>
+<body data-apply-track="spotter" data-turnstile-site-key="" data-api-base="https://access.cellscope.live" data-route-mode="site">
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="CellScope"><img src="cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="kycast">Research</a><a href="kycast-viewer">Live model</a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="fred">FRED</a><a href="access" id="nav-access" class="on">Access</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="page">
+    <div class="mono"><span class="dot"></span>Application &middot; Storm Spotter (24h routing)</div>
+    <h1>Apply for Storm Spotter</h1>
+    <p class="lede">Storm Spotter unlocks newly routed CS-TOR models 24 hours after routing, includes Flight early access eligibility, and stays free. Denied applications have a 30-day cooldown.</p>
+    <div class="acc-status-bar">
+      <span class="mono">Current tier</span>
+      <span id="hdr-tier" class="acc-badge tier-guest">GUEST</span>
+      <span id="hdr-ver" class="acc-badge warn" hidden>UNVERIFIED</span>
+      <span class="spacer"></span>
+      <a href="account" id="back-account" class="mono">Account &rarr;</a>
+      <a href="access" id="back-access" class="mono">Tiers &rarr;</a>
+    </div>
+  </section>
+
+  <section style="border-top:0;padding-top:0">
+    <div id="apply-auth-warn" class="acc-panel" hidden>
+      <div class="acc-panel-h">
+        <h3>Application status</h3>
+        <span class="acc-badge warn">NOTICE</span>
+      </div>
+      <p id="apply-auth-msg" class="acc-dim"></p>
+      <a id="apply-auth-link" class="btn sm" href="account">Open Account</a>
+    </div>
+
+    <div id="apply-existing" class="acc-panel" hidden></div>
+
+    <div id="apply-card" class="acc-panel">
+      <div class="acc-panel-h">
+        <h3>Spotter application</h3>
+        <span class="mono">Manual review queue</span>
+      </div>
+      <form id="form-apply-spotter">
+        <label class="acc-fld">Why are you applying for Storm Spotter access? (15-2000 characters)
+          <textarea id="sp-why" required placeholder="Describe your severe-weather spotting or chasing background and why 24h CS-TOR routing is useful for your workflow."></textarea>
+        </label>
+        <label class="acc-fld">Spotting / severe weather experience
+          <select id="sp-exp">
+            <option value="beginner">Beginner (learning radar &amp; storm structure)</option>
+            <option value="1_3y">1-3 years active spotting / chasing</option>
+            <option value="3_5y">3-5 years active spotting / chasing</option>
+            <option value="5plus">5+ years experienced spotter / chaser</option>
+            <option value="nws_skywarn">Certified NWS SKYWARN / EM coordinator</option>
+          </select>
+        </label>
+        <label class="acc-fld">Primary forecasting / spotting region
+          <input id="sp-region" type="text" required placeholder="e.g., Ohio Valley / Western KY / Central Plains">
+        </label>
+        <label class="acc-fld">Intended use (10-2000 characters)
+          <textarea id="sp-use" required placeholder="How will you use CS-TOR outputs (case study verification, storm environment evaluation, field logistics)?"></textarea>
+        </label>
+        <label class="acc-fld">Public links / SKYWARN ID (optional)
+          <input id="sp-links" type="text" placeholder="Optional SKYWARN ID, SpotterNetwork profile, or weather portfolio URL">
+        </label>
+        <label class="acc-check">
+          <input id="sp-terms" type="checkbox" required>
+          <span>I agree not to redistribute gated early CS-TOR runs publicly, and I understand outputs are experimental and never for life-safety decisions.</span>
+        </label>
+        <button id="btn-apply-spotter" class="btn solid sm" type="submit">Submit Spotter application</button>
+      </form>
+      <div id="apply-msg" class="acc-msg" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>CellScope tools are automated and experimental. Don't rely on them for safety decisions. For warnings and emergencies, use the National Weather Service and your local officials.</span>
+  <span>&copy; 2026 CellScope</span>
+</div></footer>
+<script src="access-apply.js?v=20261206" defer></script>
+</body>
+</html>
