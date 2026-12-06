@@ -104,6 +104,8 @@
     el.className = 'acc-msg ' + (kind || '');
   }
 
+  var resetFlow = false;
+
   function showAuthTab(name) {
     var tabs = document.querySelectorAll('[data-auth-tab]');
     Array.prototype.forEach.call(tabs, function (btn) {
@@ -231,8 +233,11 @@
 
   function renderAccount() {
     var loggedIn = S.authenticated && S.user;
-    $('auth-card').hidden = !!loggedIn;
-    $('account-card').hidden = !loggedIn;
+    var resetOnly = !!loggedIn && resetFlow;
+    $('auth-card').hidden = !!loggedIn && !resetFlow;
+    $('auth-tabs').hidden = resetOnly;
+    $('auth-title').textContent = resetOnly ? 'Reset password' : 'Sign in or create an account';
+    $('account-card').hidden = !loggedIn || resetFlow;
     if (loggedIn) {
       $('acc-email').textContent = S.user.email || '-';
       $('acc-tier').textContent = S.tier;
@@ -701,8 +706,11 @@
       password: $('reset-pw').value,
     }).then(function (j) {
       $('reset-pw').value = '';
+      var wasLoggedIn = S.authenticated && S.user;
+      resetFlow = false;
       showAuthTab('login');
       setMsg($('auth-msg'), j.message || 'Password updated.', 'ok');
+      if (wasLoggedIn) setMsg($('account-msg'), j.message || 'Password updated.', 'ok');
       return refreshAll();
     }).catch(function (err) {
       recordErr(err.message);
@@ -710,7 +718,23 @@
     });
   });
 
+  $('btn-reset-pw').addEventListener('click', function () {
+    setMsg($('account-msg'), '');
+    api('POST', '/api/access/password-reset/request', {
+      email: S.user.email,
+    }).then(function (j) {
+      resetFlow = true;
+      showAuthTab('reset-confirm');
+      renderAccount();
+      setMsg($('auth-msg'), j.message || 'Reset link sent. Paste the token from your email.', 'ok');
+    }).catch(function (err) {
+      recordErr(err.message);
+      setMsg($('account-msg'), err.message, 'err');
+    });
+  });
+
   $('btn-logout').addEventListener('click', function () {
+    resetFlow = false;
     verifiedNotice = false;
     labsVerifyNotice = false;
     unsubNotice = false;
@@ -808,6 +832,7 @@
 
   if (initialView === 'reset' && actionToken) {
     $('reset-token').value = actionToken;
+    resetFlow = true;
     showAuthTab('reset-confirm');
   } else if (initialView === 'verify' && actionToken) {
     $('manual-verify-token').value = actionToken;
