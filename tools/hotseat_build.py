@@ -27,6 +27,8 @@ OUT = ROOT / "hotseat"
 UA = {"User-Agent": "Mozilla/5.0 (hotseat-build)"}
 N = 800          # image size, px
 HALF_KM = 240.0  # half-width of the square map, km
+SCORE_KM = 200.0  # reports farther out are dropped: the lowest beam overshoots storms there
+GRACE_MIN = 10.0  # reports in the first minutes after the first scan cannot be warned for
 
 SCENARIOS = [
     dict(id="alabama-2007", title="Tornadoes and Severe Thunderstorms sweep across Alabama",
@@ -44,7 +46,7 @@ SCENARIOS = [
     dict(id="chicago-2008", title="Severe storms strike Chicago",
          blurb="Evening storms with damaging winds and tornadoes move through the Chicago area.",
          level="Hard", radar="KLOT", office="Chicago, IL",
-         start="2008-08-04T22:45", end="2008-08-05T02:45", play=20, tz=-5, tzname="CDT"),
+         start="2008-08-04T23:02", end="2008-08-05T02:45", play=20, tz=-5, tzname="CDT"),
     dict(id="fay-2008", title="Tornadoes from the remnants of Tropical Storm Fay",
          blurb="Small, quick tropical rainband cells spin up brief tornadoes across Georgia and the Carolinas.",
          level="Hard", radar="KFFC", office="Peachtree City, GA",
@@ -254,7 +256,9 @@ def build(sc, cache, counties, states, places):
     for r in reports(sc):
         x, y = proj.px(r["lon"], r["lat"])
         x, y = float(x), float(y)
-        if not (0 <= x < N and 0 <= y < N):
+        if math.hypot(x - N / 2, y - N / 2) * 2 * HALF_KM / N > SCORE_KM:
+            continue
+        if (r["t"] - t0).total_seconds() / 60 < max(0.0, scans[0]["t"]) + GRACE_MIN:
             continue
         reps.append(dict(k=r["k"], t=round((r["t"] - t0).total_seconds() / 60, 2), utc=f"{r['t']:%H%M}",
                          mag=magtext(r), loc=r["loc"], county=r["county"], st=r["st"],
@@ -283,7 +287,7 @@ def build(sc, cache, counties, states, places):
             break
 
     meta = {k: sc[k] for k in ("id", "title", "blurb", "level", "radar", "office", "start", "end", "play", "tz", "tzname")}
-    meta.update(size=N, km=HALF_KM, lat=round(lat0, 4), lon=round(lon0, 4),
+    meta.update(size=N, km=HALF_KM, score_km=SCORE_KM, lat=round(lat0, 4), lon=round(lon0, 4),
                 minutes=round((dt.datetime.fromisoformat(sc["end"]) - t0).total_seconds() / 60, 2),
                 scans=scans, reports=reps, counties=cty, states=sts, cities=cities)
     (odir / "meta.json").write_text(json.dumps(meta, separators=(",", ":")))

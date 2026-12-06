@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261206">
-<link rel="stylesheet" href="hotseat/hotseat.css?v=20261206">
+<link rel="stylesheet" href="hotseat/hotseat.css?v=20261207">
 </head>
 <body class="hs">
 <header><div class="wrap">
@@ -86,7 +86,7 @@
     </table>
   </section>
 
-  <p class="hs-note">HotSeat is a revival of the HotSeat warning decision simulator first built by the National Weather Service office in Peachtree City, Georgia, which is no longer online. This version is rebuilt by CellScope and is not affiliated with or endorsed by NOAA or the National Weather Service. Every scenario replays a real past event: base reflectivity (0.5&deg;) from archived NOAA WSR-88D Level II data and storm reports from the NOAA Storm Prediction Center's preliminary report logs, which are unfiltered and can contain errors or duplicates. It is a training game, not current weather. For real warnings, use <a href="https://www.weather.gov/">weather.gov</a>.</p>
+  <p class="hs-note">HotSeat is a revival of the HotSeat warning decision simulator first built by the National Weather Service office in Peachtree City, Georgia, which is no longer online. This version is rebuilt by CellScope and is not affiliated with or endorsed by NOAA or the National Weather Service. Every scenario replays a real past event: base reflectivity (0.5&deg;) from archived NOAA WSR-88D Level II data and storm reports from the NOAA Storm Prediction Center's preliminary report logs, which are unfiltered and can contain errors or duplicates. Only reports within the dashed 200 km ring around the radar are scored, where the lowest radar beam still sees the storms, and none in the first 10 minutes of radar, so every report can be warned for. It is a training game, not current weather. For real warnings, use <a href="https://www.weather.gov/">weather.gov</a>.</p>
 </div>
 
 <!-- ================= game ================= -->
@@ -179,6 +179,6 @@
   <span>HotSeat replays past events for training. It is not current weather. For warnings and emergencies, use the National Weather Service and your local officials.</span>
   <span>&copy; 2026 CellScope</span>
 </div></footer>
-<script src="hotseat/hotseat.js?v=20261206"></script>
+<script src="hotseat/hotseat.js?v=20261207"></script>
 </body>
 </html>

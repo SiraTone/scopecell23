@@ -457,6 +457,14 @@
     // radar site
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5 / k;
     ctx.beginPath(); ctx.moveTo(400 - 6 / k, 400); ctx.lineTo(400 + 6 / k, 400); ctx.moveTo(400, 400 - 6 / k); ctx.lineTo(400, 400 + 6 / k); ctx.stroke();
+    // reports only count inside this range
+    if (S.score_km) {
+      var rr = S.score_km / S.km * 400;
+      ctx.strokeStyle = "#8a8a8a"; ctx.lineWidth = 1 / k; ctx.setLineDash([6 / k, 5 / k]);
+      ctx.beginPath(); ctx.arc(400, 400, rr, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.font = "600 " + (10 / k) + "px Inter, system-ui, sans-serif"; ctx.textBaseline = "bottom";
+      ctx.fillStyle = "#8a8a8a"; ctx.fillText(S.score_km + " km", 400 + 4 / k, 400 - rr - 2 / k);
+    }
     // cities
     ctx.font = "600 " + (11 / k) + "px Inter, system-ui, sans-serif";
     ctx.textBaseline = "middle";
