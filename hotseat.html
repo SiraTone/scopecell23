@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HotSeat Warning Simulator - CellScope</title>
+<meta name="description" content="Sit in the radar operator's seat. Watch archived WSR-88D radar from real severe weather events and decide when and where to issue severe thunderstorm and tornado warnings. A revival of the NWS HotSeat simulator.">
+<meta property="og:title" content="HotSeat Warning Simulator - CellScope">
+<meta property="og:description" content="Be the radar operator: issue severe thunderstorm and tornado warnings on real archived radar. A revival of the NWS HotSeat simulator.">
+<meta property="og:image" content="https://cellscope.live/og.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="hotseat/hotseat.css?v=20261206">
+</head>
+<body class="hs">
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="CellScope"><img src="cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="kycast">Research</a><a href="kycast-viewer">Live model</a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="hotseat" class="on" aria-current="page">HotSeat</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="fred">FRED</a><a href="access">Access</a></nav>
+</div></header>
+
+<main class="hs-main">
+
+<!-- ================= landing ================= -->
+<div class="hs-landing">
+  <div class="hs-banner">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" fill="#0b2a6b"/><path d="M8 34h28v4H8z" fill="#c9c9a0"/><path d="M19 22h6l3 12H16z" fill="#dfe9f7"/><circle cx="22" cy="15" r="9" fill="#fff"/><path d="M22 6v18M13 15h18" stroke="#0b2a6b" stroke-width="1.5"/><path d="M5 9l4 4M39 9l-4 4" stroke="#ffd400" stroke-width="2"/></svg>
+    <h1>HotSeat Simulations</h1>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" fill="#0b2a6b"/><path d="M8 34h28v4H8z" fill="#c9c9a0"/><path d="M19 22h6l3 12H16z" fill="#dfe9f7"/><circle cx="22" cy="15" r="9" fill="#fff"/><path d="M22 6v18M13 15h18" stroke="#0b2a6b" stroke-width="1.5"/><path d="M5 9l4 4M39 9l-4 4" stroke="#ffd400" stroke-width="2"/></svg>
+  </div>
+
+  <p class="hs-intro">This page has various scenarios (see below) that require you to be the radar operator and determine when and where to issue severe thunderstorm and tornado warnings. Timing is critical. Try some of the easy scenarios first and work your way up. Read the HotSeat Tips and Tricks as well as the scoring rules below. You are going to quickly discover that being a radar operator during severe weather is an extremely difficult task. And don't forget, people's lives depend on your quick thinking.</p>
+
+  <div class="hs-cols">
+    <section class="hs-box" aria-labelledby="tips-h">
+      <h2 id="tips-h">HotSeat Tips and Tricks</h2>
+      <ul class="hs-tips">
+        <li>HotSeat runs in any current web browser. No plug-ins are needed.</li>
+        <li>Use a screen at least 1024 pixels wide to see the radar and warning panels side by side. You can set your browser to full screen mode (F11) to get as much screen real estate as possible.</li>
+        <li>When the scenario begins, there are no warnings in effect. Get your warning out as quickly as possible BEFORE worrying about the path of the storms.</li>
+        <li>Once you have the initial warnings issued and reports start coming in, place warnings out in front of the storms for leadtime bonus points.</li>
+        <li>Because warnings do cost you 50 points per minute, be sure to cancel them after the storm has passed. The key word here is "AFTER".</li>
+        <li>Make sure that you're looking at the most recent radar scan when you are about to issue a warning.</li>
+        <li>You can overlap warnings. The earliest warning you placed will be the one that verifies, thus giving you the largest possible leadtime bonus.</li>
+        <li>Warnings that only cover several square miles will bring a few false alarms. Remember that a missed event will cost you way more than a couple of false alarms.</li>
+        <li>After the scenario is over, you can cursor through the entire event to see which cells actually led to damage reports.</li>
+        <li>Just because there was no damage report for a certain cell, it doesn't mean there was no damage. It could mean that no one lives in that part of the state.</li>
+        <li>After you've played a HotSeat scenario a few times, you may notice that things become rather... predictable. Try a different scenario.</li>
+      </ul>
+    </section>
+
+    <section class="hs-box" aria-labelledby="score-h">
+      <h2 id="score-h">Scoring</h2>
+      <div class="hs-score">
+        <div>
+          <h3>Severe Thunderstorm Warning (SVR)</h3>
+          <p>Issuing a SVR costs 2000 points plus 50 points for every minute the warning is in effect.</p>
+          <p>A SVR verified by hail damage earns 10,000 points plus 100 points per minute of leadtime.</p>
+          <p>A SVR verified by wind damage earns 10,000 points plus 100 points per minute of leadtime.</p>
+          <p>A SVR verified by a tornado earns 20,000 points plus 50 points per minute of leadtime.</p>
+          <p>Wind damage or hail where no warning was issued is a miss and costs 10,000 points.</p>
+        </div>
+        <div>
+          <h3>Tornado Warning (TOR)</h3>
+          <p>Issuing a TOR costs 4000 points plus 50 points for every minute the warning is in effect.</p>
+          <p>A TOR verified by hail damage earns 10,000 points plus 100 points per minute of leadtime.</p>
+          <p>A TOR verified by wind damage earns 10,000 points plus 100 points per minute of leadtime.</p>
+          <p>A TOR verified by a tornado earns 20,000 points plus 200 points per minute of leadtime.</p>
+          <p>A tornado where no warning was issued is a miss and costs 20,000 points.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="hs-choose">Choose your scenario and begin your simulation!</p>
+
+  <section class="hs-box hs-scen" aria-labelledby="scen-h">
+    <h2 id="scen-h">Scenarios</h2>
+    <table>
+      <thead><tr><th>Scenario</th><th>Radar</th><th class="hide">Date</th><th>Play time</th><th>Level</th><th></th></tr></thead>
+      <tbody id="scen-rows"><tr><td colspan="6">Loading scenarios&hellip;</td></tr></tbody>
+    </table>
+  </section>
+
+  <p class="hs-note">HotSeat is a revival of the HotSeat warning decision simulator first built by the National Weather Service office in Peachtree City, Georgia, which is no longer online. This version is rebuilt by CellScope and is not affiliated with or endorsed by NOAA or the National Weather Service. Every scenario replays a real past event: base reflectivity (0.5&deg;) from archived NOAA WSR-88D Level II data and storm reports from the NOAA Storm Prediction Center's preliminary report logs, which are unfiltered and can contain errors or duplicates. It is a training game, not current weather. For real warnings, use <a href="https://www.weather.gov/">weather.gov</a>.</p>
+</div>
+
+<!-- ================= game ================= -->
+<div class="hs-game" aria-live="polite">
+  <div class="g-top">
+    <div><span class="lab" id="g-office">Radar</span><span class="ttl" id="g-title">Scenario</span></div>
+    <div><span class="lab">Event time</span><span class="val" id="g-clock">--:--</span></div>
+    <div><span class="lab">Time left</span><span class="val" id="g-left">--:--</span></div>
+    <div class="score"><span class="lab">Score</span><span class="val" id="g-score">0</span></div>
+  </div>
+  <div class="g-body">
+    <div>
+      <div class="g-mapwrap">
+        <canvas class="g-map" id="g-map" aria-label="Radar map. Click to place warning points."></canvas>
+        <div class="g-flag" id="g-flag">OLDER SCAN</div>
+        <div class="g-hint" id="g-hint"></div>
+        <div class="g-zoom"><button id="z-in" title="Zoom in (+)">+</button><button id="z-out" title="Zoom out (-)">&minus;</button><button id="z-home" title="Full view (0)">&#9633;</button></div>
+      </div>
+      <div class="g-scanbar">
+        <button class="sb" id="s-prev" title="Previous scan (Left arrow)">&#9664; Prev</button>
+        <button class="sb" id="s-next" title="Next scan (Right arrow)">Next &#9654;</button>
+        <button class="sb" id="s-last" title="Most recent scan (End)">Latest</button>
+        <span class="st" id="s-time">--</span>
+        <div class="g-legend" id="g-legend"></div>
+      </div>
+      <div class="g-timeline" id="g-timeline" role="slider" aria-label="Review timeline" tabindex="0"></div>
+    </div>
+
+    <div class="g-side">
+      <section class="panel" id="p-tools">
+        <h3>Issue a warning</h3>
+        <div class="tools">
+          <button class="tool svr" id="t-svr">Severe T-Storm<small>SVR &middot; 2000 pts</small></button>
+          <button class="tool tor" id="t-tor">Tornado<small>TOR &middot; 4000 pts</small></button>
+        </div>
+        <div class="toolrow">
+          <button id="d-undo" disabled>Undo point</button>
+          <button id="d-clear" disabled>Clear</button>
+          <button id="d-issue" class="go" disabled>Issue</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h3>Warnings in effect <small id="w-count">0</small></h3>
+        <ul class="list" id="w-list"><li class="empty">No warnings in effect.</li></ul>
+      </section>
+      <section class="panel">
+        <h3>Storm reports <small id="r-count">0</small></h3>
+        <ul class="list reports" id="r-list"><li class="empty">No reports yet.</li></ul>
+      </section>
+      <section class="panel">
+        <h3>Score</h3>
+        <table class="tally" id="tally"></table>
+        <div class="keys">Enter issue &middot; Esc cancel &middot; Backspace undo &middot; &larr; &rarr; scans &middot; wheel zoom &middot; drag pan</div>
+        <div class="toolrow"><button id="g-quit">Quit to scenarios</button></div>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<div class="g-over" id="o-brief"><div class="g-card">
+  <h2 id="b-title">Scenario</h2>
+  <div class="in">
+    <p id="b-blurb"></p>
+    <div class="facts" id="b-facts"></div>
+    <p>When the scenario begins, there are no warnings in effect. The event clock runs on its own: a new radar scan arrives every few minutes of event time, and storm reports come in as they happened. Choose SVR or TOR, click points on the map around the area to warn, then click the first point (or press Enter) to issue.</p>
+    <div class="bar"><i id="b-bar"></i></div>
+    <p id="b-load" style="font:.78rem var(--mono);color:#c3d1ee">Loading radar scans&hellip;</p>
+    <div class="btns"><button class="hs-btn alt" id="b-back">Back</button><button class="hs-btn" id="b-go" disabled>Begin simulation</button></div>
+  </div>
+</div></div>
+
+<div class="g-over" id="o-end"><div class="g-card">
+  <h2>Scenario over</h2>
+  <div class="in">
+    <div class="final" id="e-score"><small>FINAL SCORE</small>0</div>
+    <table class="tally" id="e-tally"></table>
+    <div id="e-warn"></div>
+    <div class="btns"><button class="hs-btn alt" id="e-menu">Choose another scenario</button><button class="hs-btn alt" id="e-again">Play again</button><button class="hs-btn" id="e-review">Review the event</button></div>
+  </div>
+</div></div>
+
+<div class="g-over" id="o-quit"><div class="g-card">
+  <h2>Quit this scenario?</h2>
+  <div class="in"><p>Your warnings and score for this run will be lost.</p>
+  <div class="btns"><button class="hs-btn alt" id="q-no">Keep playing</button><button class="hs-btn" id="q-yes">Quit</button></div></div>
+</div></div>
+
+<footer><div class="wrap">
+  <span>HotSeat replays past events for training. It is not current weather. For warnings and emergencies, use the National Weather Service and your local officials.</span>
+  <span>&copy; 2026 CellScope</span>
+</div></footer>
+<script src="hotseat/hotseat.js?v=20261206"></script>
+</body>
+</html>

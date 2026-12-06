@@ -1,0 +1,92 @@
+[
+ {
+  "id": "alabama-2007",
+  "title": "Tornadoes and Severe Thunderstorms sweep across Alabama",
+  "blurb": "A line of supercells crosses central Alabama during the afternoon.",
+  "level": "Easy",
+  "radar": "KBMX",
+  "office": "Birmingham, AL",
+  "start": "2007-03-01T19:30",
+  "end": "2007-03-01T23:00",
+  "play": 15,
+  "tz": -6,
+  "tzname": "CST",
+  "reports": {
+   "T": 20,
+   "W": 21,
+   "H": 20
+  }
+ },
+ {
+  "id": "iowa-2005",
+  "title": "A rare November tornado outbreak in central Iowa",
+  "blurb": "Fast-moving supercells produce tornadoes across central Iowa late in the season.",
+  "level": "Moderate",
+  "radar": "KDMX",
+  "office": "Des Moines, IA",
+  "start": "2005-11-12T20:30",
+  "end": "2005-11-13T00:15",
+  "play": 20,
+  "tz": -6,
+  "tzname": "CST",
+  "reports": {
+   "T": 25,
+   "W": 1,
+   "H": 11
+  }
+ },
+ {
+  "id": "atlanta-2008",
+  "title": "Large hail and tornadoes across the Atlanta metro",
+  "blurb": "Rounds of supercells bring tornadoes, then widespread large hail, to north Georgia.",
+  "level": "Moderate",
+  "radar": "KFFC",
+  "office": "Peachtree City, GA",
+  "start": "2008-03-15T15:45",
+  "end": "2008-03-15T20:45",
+  "play": 20,
+  "tz": -4,
+  "tzname": "EDT",
+  "reports": {
+   "T": 15,
+   "W": 13,
+   "H": 52
+  }
+ },
+ {
+  "id": "chicago-2008",
+  "title": "Severe storms strike Chicago",
+  "blurb": "Evening storms with damaging winds and tornadoes move through the Chicago area.",
+  "level": "Hard",
+  "radar": "KLOT",
+  "office": "Chicago, IL",
+  "start": "2008-08-04T22:45",
+  "end": "2008-08-05T02:45",
+  "play": 20,
+  "tz": -5,
+  "tzname": "CDT",
+  "reports": {
+   "T": 6,
+   "W": 71,
+   "H": 4
+  }
+ },
+ {
+  "id": "fay-2008",
+  "title": "Tornadoes from the remnants of Tropical Storm Fay",
+  "blurb": "Small, quick tropical rainband cells spin up brief tornadoes across Georgia and the Carolinas.",
+  "level": "Hard",
+  "radar": "KFFC",
+  "office": "Peachtree City, GA",
+  "start": "2008-08-26T15:30",
+  "end": "2008-08-26T21:00",
+  "play": 20,
+  "tz": -4,
+  "tzname": "EDT",
+  "reports": {
+   "T": 23,
+   "W": 7,
+   "H": 1
+  }
+ }
+]
