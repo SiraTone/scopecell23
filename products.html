@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="uptime.css?v=2">
 <style>.pv{display:grid;grid-template-columns:1fr;gap:14px}.pv img{width:100%;display:block;border:1px solid var(--rule);background:#0a1020}.pvbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pvbar button{background:var(--panel);color:var(--mute);border:1px solid var(--rule);padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}.pvbar button.on{color:var(--ink);border-color:var(--accent)}.sched{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}.sched div{border:1px solid var(--rule);background:var(--panel);padding:14px 16px}.sched b{display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}.sched span{font-size:1.15rem}.stale{color:#f59a1c}@media(max-width:640px){.sched{grid-template-columns:1fr}}</style>
 </head>
 <body>
@@ -41,6 +42,9 @@
     <div><b>Next run (est.)</b><span id="p-next">-</span></div>
     <div><b>Schedule</b><span>00, 06, 12, 18Z cycles</span></div>
   </div>
+  <div data-uptime="cstor-archive" data-label="CS-TOR tornado" data-cycles="0,6,12,18" data-since="2026-11-12T00"></div>
+  <div data-uptime="svr-archive" data-label="CS-TOR wind and hail" data-cycles="0,6,12,18"></div>
+  <p class="sub" style="font-size:.8rem;margin:-6px 0 14px">Uptime counts each scheduled run that was not published within 6 hours as downtime. Times are UTC.</p>
   <p id="p-warn" class="stale" hidden></p>
   <div class="pv"><img id="p-img" alt="CS-TOR tornado probability map"></div>
   <div class="pvbar" id="p-bar"></div>
@@ -61,5 +65,6 @@
   <span>&copy; 2026 CellScope</span>
 </div></footer>
 <script src="products.js?v=9" defer></script>
+<script src="uptime.js?v=2" defer></script>
 </body>
 </html>
