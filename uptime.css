@@ -1,0 +1,28 @@
+/* Status bars: vanilla port of the Obsidian UI "status bars" component (daily bars, one per UTC day). */
+.sbars{--up:#22c55e;--degraded:#f59e0b;--down:#ef4444;--empty:#1b2740;margin:14px 0 26px;position:relative}
+.sbars-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:.92rem}
+.sbars-name{font-weight:600}
+.sbars-state{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.sbars-dot{position:relative;width:9px;height:9px;border-radius:50%;background:var(--up)}
+.sbars[data-status=degraded] .sbars-dot{background:var(--degraded)}
+.sbars[data-status=down] .sbars-dot{background:var(--down)}
+.sbars[data-status=none] .sbars-dot{background:var(--empty)}
+.sbars[data-status=down] .sbars-dot::after,.sbars[data-status=degraded] .sbars-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:sbping 1.6s ease-out infinite}
+@keyframes sbping{to{transform:scale(2.8);opacity:0}}
+.sbars-grid{display:flex;gap:2px;height:34px;outline:none}
+.sbars-bar{flex:1 1 0;min-width:0;border-radius:2px;background:var(--empty);transition:transform .12s ease;transform-origin:bottom}
+.sbars-bar[data-s=up]{background:var(--up)}
+.sbars-bar[data-s=degraded]{background:var(--degraded)}
+.sbars-bar[data-s=down]{background:var(--down)}
+.sbars-bar.on{transform:scaleY(1.14)}
+.sbars-grid:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sbars-foot{display:flex;align-items:center;gap:10px;margin-top:8px;font-family:var(--mono);font-size:.72rem;color:var(--mute)}
+.sbars-foot i{flex:1;height:1px;background:var(--rule)}
+.sbars-tip{position:absolute;z-index:5;bottom:calc(100% - 26px);left:0;min-width:190px;max-width:260px;padding:9px 11px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;font-size:.8rem;line-height:1.45;pointer-events:none;box-shadow:0 8px 24px #0009;opacity:0;transition:opacity .12s ease,left .12s ease}
+.sbars-tip.on{opacity:1}
+.sbars-tip b{display:block;margin-bottom:2px}
+.sbars-tip span{color:var(--mute)}
+.sbars-note{margin:6px 0 0;font-size:.78rem;color:var(--mute)}
+.sbars.loading .sbars-bar{animation:sbpulse 1.4s ease-in-out infinite}
+@keyframes sbpulse{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.sbars *,.sbars *::after{animation:none!important;transition:none!important}}
