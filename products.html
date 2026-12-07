@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261207b">
 <link rel="stylesheet" href="uptime.css?v=2">
-<style>.pv{display:grid;grid-template-columns:1fr;gap:14px}.pv img{width:100%;display:block;border:1px solid var(--rule);background:#0a1020}.pvbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pvbar button{background:var(--panel);color:var(--mute);border:1px solid var(--rule);padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}.pvbar button.on{color:var(--ink);border-color:var(--accent)}.sched{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}.sched div{border:1px solid var(--rule);background:var(--panel);padding:14px 16px}.sched b{display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}.sched span{font-size:1.15rem}.stale{color:#f59a1c}@media(max-width:640px){.sched{grid-template-columns:1fr}}</style>
+<style>.pv{display:grid;grid-template-columns:1fr;gap:14px}.pv img{width:100%;height:auto;object-fit:contain;display:block;border:1px solid var(--rule);background:#0a1020}.pvbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pvbar button{background:var(--panel);color:var(--mute);border:1px solid var(--rule);padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}.pvbar button.on{color:var(--ink);border-color:var(--accent)}.sched{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}.sched div{border:1px solid var(--rule);background:var(--panel);padding:14px 16px}.sched b{display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}.sched span{font-size:1.15rem}.stale{color:#f59a1c}.vbadge{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 8px;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--accent);color:var(--ink);background:var(--panel)}.diag-box{border:1px solid var(--rule);background:var(--panel);padding:12px 16px;margin:12px 0 18px}.diag-box h3{margin:0 0 8px;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}.diag-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;font-size:.86rem}.diag-item{display:flex;align-items:baseline;gap:8px;line-height:1.4}.diag-sev{font-family:var(--mono);font-size:.7rem;font-weight:600;padding:1px 6px;border:1px solid var(--rule);flex-shrink:0}.diag-sev.high{border-color:#e05252;color:#ff8a8a}.diag-sev.mod{border-color:#f59a1c;color:#ffd08a}.diag-sev.low{border-color:var(--rule);color:var(--mute)}.bench-card{border:1px solid var(--rule);background:#fff;margin:16px 0;overflow:hidden}.bench-card img{width:100%;height:auto;display:block}.v22-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}.v22-card{border:1px solid var(--rule);background:var(--panel);padding:14px 16px}.v22-card h3{margin:0 0 8px;font-size:1rem}.v22-card ul{margin:0;padding-left:18px;font-size:.9rem;line-height:1.55;color:var(--mute)}@media(max-width:640px){.sched,.diag-list,.v22-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -28,15 +28,15 @@
 <section class="page"><h1>Products</h1>
   <p class="lede" style="max-width:52ch">Everything CellScope publishes, with what each one is and when it updates.</p>
   <div class="cards" style="grid-template-columns:repeat(2,1fr)">
-    <a class="card" href="#cstor"><h3>CS-TOR</h3><p>Tornado probability from HRRR (Nadocast 2021 weights), plus wind and hail from REFS (Nadocast 2022 weights).</p><span class="go">View below</span></a>
+    <a class="card" href="#cstor"><h3>CS-TOR <span class="vbadge">v2.2</span></h3><p>ConvNeXt-Attention UNet CONUS tornado probabilities (F06, F12, F15) with Failure-Mode Diagnostics HUD, plus wind and hail from REFS.</p><span class="go">View below</span></a>
     <a class="card" href="kycast-viewer"><h3>KyCast</h3><p>1-3 day severe weather forecasts and a 0-2 hour nowcast.</p><span class="go">Open the viewer</span></a>
     <a class="card" href="fred"><h3>FRED</h3><p>Automated weather video from SPC outlooks.</p><span class="go">Learn more</span></a>
     <a class="card" href="flight"><h3>Flight</h3><p>Aviation weather awareness. In development.</p><span class="go">Coming soon</span></a>
   </div>
 </section>
 
-<section id="cstor"><h2>CS-TOR</h2>
-  <p class="sub">Chance of a tornado within 25 miles of a point, with wind and hail maps below. Research product, not an NWS or SPC forecast. <a href="access">Access tiers &amp; early CS-TOR routing &rarr;</a></p>
+<section id="cstor"><h2>CS-TOR <span class="vbadge" id="p-ver">v2.2</span></h2>
+  <p class="sub">Chance of a tornado within 25 miles of a point (F06, F12, F15), with wind and hail maps below. Experimental research model; not an official NWS or SPC forecast product. <a href="access">Access tiers &amp; early CS-TOR routing &rarr;</a></p>
   <div class="sched">
     <div><b>Latest run</b><span id="p-run">loading</span></div>
     <div><b>Next run (est.)</b><span id="p-next">-</span></div>
@@ -48,8 +48,41 @@
   <p id="p-warn" class="stale" hidden></p>
   <div class="pv"><img id="p-img" alt="CS-TOR tornado probability map"></div>
   <div class="pvbar" id="p-bar"></div>
+  <div class="diag-box" id="p-diag">
+    <h3>Failure-Mode Diagnostics HUD</h3>
+    <div class="diag-list" id="p-diag-body">
+      <div class="diag-item"><span class="diag-sev low">HUD</span><span><b>CAP HOLD RISK</b> &mdash; Strong CIN suppression without boundary erosion</span></div>
+      <div class="diag-item"><span class="diag-sev low">HUD</span><span><b>INITIATION UNCERTAINTY</b> &mdash; Low convective initiation confidence in target corridor</span></div>
+      <div class="diag-item"><span class="diag-sev low">HUD</span><span><b>MOISTURE MIX-OUT / HIGH LCL</b> &mdash; Boundary-layer drying or elevated LCL bases</span></div>
+      <div class="diag-item"><span class="diag-sev low">HUD</span><span><b>MESSY / LINEAR MODE</b> &mdash; High-coverage linear convection with weak discrete UH</span></div>
+    </div>
+  </div>
   <p class="sub" id="s-note" style="margin:18px 0 8px" hidden></p>
   <div class="pvbar" id="s-bar"></div>
+</section>
+<section id="cstor-v22"><h2>CS-TOR v2.2 &mdash; Model Info, Benchmarks &amp; Release Notes</h2>
+  <p class="sub">Experimental ConvNeXt-Attention UNet trained on 2017&ndash;2023 HRRR cycles with hard-negative bust-day mining. Not an official NWS/SPC forecast product.</p>
+  <div class="v22-grid">
+    <div class="v22-card">
+      <h3>What's New in v2.2</h3>
+      <ul>
+        <li><b>ConvNeXt-Attention UNet:</b> 31-channel physics tensor with 7&times;7 depthwise blocks and an ASPP multi-scale bottleneck.</li>
+        <li><b>Data-Scaled + Bust-Day Mining:</b> 7 years (2017&ndash;2023) across 00Z/06Z/12Z/18Z cycles with hard-negative loaded-gun bust mining.</li>
+        <li><b>Failure-Mode Diagnostics HUD:</b> Automated corner panel flagging Cap Hold, Initiation Uncertainty, Moisture Mix-Out / High LCL, and Messy / Linear Mode.</li>
+        <li><b>Lead-Time Skill (F03&ndash;F18):</b> Retains positive skill out to F18 (Mean ROC-AUC 0.984&ndash;0.991, Mean BSS +0.121 to +0.219).</li>
+      </ul>
+    </div>
+    <div class="v22-card">
+      <h3>2024&ndash;2025 Out-of-Year Verification</h3>
+      <ul>
+        <li><b>Outbreak Precision:</b> 7/9 major outbreaks achieved 1/1 (100%) 10% blob precision, including all 3 unseen 2025 outbreaks.</li>
+        <li><b>Null-Day Discipline:</b> 0/0 false 10% blobs (MaxP 2.8%, BSS +0.0238) on the quiet/null day check.</li>
+        <li><b>Peak 2025 Outbreak (2025-03-14 MO/AR/IL):</b> ROC-AUC 0.9930, PR-AUC 0.6175, BSS +0.3450, 100% capture at 5%.</li>
+        <li><b>Known Caveat:</b> Upper-tail isotonic calibration can saturate at 100.0% on extreme-environment days.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bench-card"><img src="cstor-v22-benchmarks.svg" alt="CS-TOR v2.2 out-of-year benchmark comparison"></div>
 </section>
 <section id="archive"><h2>Past runs</h2>
   <p class="sub">Every CS-TOR run since publishing began, with the wind and hail maps. Pick a day, then a map.</p>
@@ -64,7 +97,7 @@
   <span>CellScope tools are automated and experimental. Don't rely on them for safety decisions. For flight planning, use an official weather briefing. For warnings and emergencies, use the National Weather Service and your local officials.</span>
   <span>&copy; 2026 CellScope</span>
 </div></footer>
-<script src="products.js?v=9" defer></script>
+<script src="products.js?v=10" defer></script>
 <script src="uptime.js?v=2" defer></script>
 <script src="reveal.js?v=2" defer></script>
 </body>

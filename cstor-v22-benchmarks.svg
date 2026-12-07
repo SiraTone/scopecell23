@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880">
+<defs><style>
+text { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; }
+</style></defs>
+<rect width="1440" height="880" fill="#FFFFFF"/>
+<rect x="646.0" y="128.0" width="173.0" height="684.0" fill="#9EC8F8"/>
+<text x="176" y="84.0" font-size="18" fill="#3C4043" font-weight="400">Benchmark</text>
+<text x="732.5" y="70.0" font-size="18" fill="#202124" font-weight="600" text-anchor="middle">CS-TOR</text>
+<text x="732.5" y="94.0" font-size="18" fill="#202124" font-weight="600" text-anchor="middle">v2.2</text>
+<text x="925.5" y="70.0" font-size="18" fill="#202124" font-weight="400" text-anchor="middle">Internal</text>
+<text x="925.5" y="94.0" font-size="18" fill="#202124" font-weight="400" text-anchor="middle">Model</text>
+<text x="1118.5" y="70.0" font-size="18" fill="#202124" font-weight="400" text-anchor="middle">CS-TOR</text>
+<text x="1118.5" y="94.0" font-size="18" fill="#202124" font-weight="400" text-anchor="middle">v2.1</text>
+<text x="1311.5" y="70.0" font-size="18" fill="#202124" font-weight="400" text-anchor="middle">CS-TOR</text>
+<text x="1311.5" y="94.0" font-size="18" fill="#202124" font-weight="400" text-anchor="middle">v2.1 (P1)</text>
+<line x1="32" y1="128.0" x2="1408" y2="128.0" stroke="#DADCE0" stroke-width="1.2"/>
+<text x="32" y="155.1" font-size="14" fill="#70757A">Overall</text>
+<text x="32" y="173.1" font-size="14" fill="#70757A">skill</text>
+<text x="176" y="165.1" font-size="17" fill="#202124" font-weight="500">2024 Outbreak ROC-AUC</text>
+<text x="608" y="164.1" font-size="13.5" fill="#70757A" text-anchor="end">6-case mean</text>
+<text x="732.5" y="165.1" font-size="17" fill="#202124" font-weight="600" text-anchor="middle">0.9885</text>
+<text x="925.5" y="165.1" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.9886</text>
+<text x="1118.5" y="165.1" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.9899</text>
+<text x="1311.5" y="165.1" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.9899</text>
+<line x1="176" y1="190.2" x2="1408" y2="190.2" stroke="#EEF0F2" stroke-width="1"/>
+<text x="176" y="227.3" font-size="17" fill="#202124" font-weight="500">2024 Outbreak PR-AUC</text>
+<text x="608" y="226.3" font-size="13.5" fill="#70757A" text-anchor="end">Avg. precision</text>
+<text x="732.5" y="227.3" font-size="17" fill="#202124" font-weight="600" text-anchor="middle">0.2823</text>
+<text x="925.5" y="227.3" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.3663</text>
+<text x="1118.5" y="227.3" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.3141</text>
+<text x="1311.5" y="227.3" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.3152</text>
+<line x1="176" y1="252.4" x2="1408" y2="252.4" stroke="#EEF0F2" stroke-width="1"/>
+<text x="176" y="289.5" font-size="17" fill="#202124" font-weight="500">2024 Outbreak BSS</text>
+<text x="608" y="288.5" font-size="13.5" fill="#70757A" text-anchor="end">Brier skill</text>
+<text x="732.5" y="289.5" font-size="17" fill="#202124" font-weight="600" text-anchor="middle">+0.1580</text>
+<text x="925.5" y="289.5" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">+0.1841</text>
+<text x="1118.5" y="289.5" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">+0.1783</text>
+<text x="1311.5" y="289.5" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">+0.1976</text>
+<line x1="32" y1="314.5" x2="1408" y2="314.5" stroke="#DADCE0" stroke-width="1.2"/>
+<text x="32" y="341.6" font-size="14" fill="#70757A">2025</text>
+<text x="32" y="359.6" font-size="14" fill="#70757A">out-of-year</text>
+<text x="176" y="351.6" font-size="17" fill="#202124" font-weight="500">2025-03-14 MO / AR / IL</text>
+<text x="608" y="350.6" font-size="13.5" fill="#70757A" text-anchor="end">PR-AUC · 77 tor</text>
+<text x="732.5" y="351.6" font-size="17" fill="#202124" font-weight="600" text-anchor="middle">0.6175</text>
+<text x="925.5" y="351.6" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.5859</text>
+<text x="1118.5" y="351.6" font-size="17" fill="#70757A" font-weight="400" text-anchor="middle">—</text>
+<text x="1311.5" y="351.6" font-size="17" fill="#70757A" font-weight="400" text-anchor="middle">—</text>
+<line x1="176" y1="376.7" x2="1408" y2="376.7" stroke="#EEF0F2" stroke-width="1"/>
+<text x="176" y="413.8" font-size="17" fill="#202124" font-weight="500">2025-04-02 Mid-South</text>
+<text x="608" y="412.8" font-size="13.5" fill="#70757A" text-anchor="end">PR-AUC · 65 tor</text>
+<text x="732.5" y="413.8" font-size="17" fill="#202124" font-weight="600" text-anchor="middle">0.4564</text>
+<text x="925.5" y="413.8" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.3990</text>
+<text x="1118.5" y="413.8" font-size="17" fill="#70757A" font-weight="400" text-anchor="middle">—</text>
+<text x="1311.5" y="413.8" font-size="17" fill="#70757A" font-weight="400" text-anchor="middle">—</text>
+<line x1="176" y1="438.9" x2="1408" y2="438.9" stroke="#EEF0F2" stroke-width="1"/>
+<text x="176" y="476.0" font-size="17" fill="#202124" font-weight="500">2025 Outbreak Capture</text>
+<text x="608" y="475.0" font-size="13.5" fill="#70757A" text-anchor="end">At 5% contour</text>
+<text x="732.5" y="476.0" font-size="17" fill="#202124" font-weight="600" text-anchor="middle">100.0%</text>
+<text x="925.5" y="476.0" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">89.7%</text>
+<text x="1118.5" y="476.0" font-size="17" fill="#70757A" font-weight="400" text-anchor="middle">—</text>
+<text x="1311.5" y="476.0" font-size="17" fill="#70757A" font-weight="400" text-anchor="middle">—</text>
+<line x1="32" y1="501.1" x2="1408" y2="501.1" stroke="#DADCE0" stroke-width="1.2"/>
+<text x="32" y="528.2" font-size="14" fill="#70757A">Outbreak</text>
+<text x="32" y="546.2" font-size="14" fill="#70757A">precision</text>
+<text x="176" y="538.2" font-size="17" fill="#202124" font-weight="500">10% Blob Precision</text>
+<text x="608" y="537.2" font-size="13.5" fill="#70757A" text-anchor="end">1/1 hit rate</text>
+<text x="732.5" y="538.2" font-size="17" fill="#202124" font-weight="600" text-anchor="middle">7/9 (78%)</text>
+<text x="925.5" y="538.2" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">4/9 (44%)</text>
+<text x="1118.5" y="538.2" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">4/6 (67%)</text>
+<text x="1311.5" y="538.2" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">3/6 (50%)</text>
+<line x1="176" y1="563.3" x2="1408" y2="563.3" stroke="#EEF0F2" stroke-width="1"/>
+<text x="176" y="600.4" font-size="17" fill="#202124" font-weight="500">Barnsdall OK EF4</text>
+<text x="608" y="599.4" font-size="13.5" fill="#70757A" text-anchor="end">PR-AUC · 30 tor</text>
+<text x="732.5" y="600.4" font-size="17" fill="#202124" font-weight="600" text-anchor="middle">0.3556</text>
+<text x="925.5" y="600.4" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.2608</text>
+<text x="1118.5" y="600.4" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.4120</text>
+<text x="1311.5" y="600.4" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.3916</text>
+<line x1="176" y1="625.5" x2="1408" y2="625.5" stroke="#EEF0F2" stroke-width="1"/>
+<text x="176" y="662.5" font-size="17" fill="#202124" font-weight="500">Memorial Day Outbreak</text>
+<text x="608" y="661.5" font-size="13.5" fill="#70757A" text-anchor="end">PR-AUC · 26 tor</text>
+<text x="732.5" y="662.5" font-size="17" fill="#202124" font-weight="600" text-anchor="middle">0.4615</text>
+<text x="925.5" y="662.5" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.4531</text>
+<text x="1118.5" y="662.5" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.3915</text>
+<text x="1311.5" y="662.5" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.3704</text>
+<line x1="32" y1="687.6" x2="1408" y2="687.6" stroke="#DADCE0" stroke-width="1.2"/>
+<text x="32" y="714.7" font-size="14" fill="#70757A">Null-day</text>
+<text x="32" y="732.7" font-size="14" fill="#70757A">discipline</text>
+<text x="176" y="724.7" font-size="17" fill="#202124" font-weight="500">Quiet / Null Day Check</text>
+<text x="608" y="723.7" font-size="13.5" fill="#70757A" text-anchor="end">MaxP · 0/0 blobs</text>
+<text x="732.5" y="724.7" font-size="17" fill="#202124" font-weight="600" text-anchor="middle">2.8%</text>
+<text x="925.5" y="724.7" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">0.1%</text>
+<text x="1118.5" y="724.7" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">3.0%</text>
+<text x="1311.5" y="724.7" font-size="17" fill="#202124" font-weight="400" text-anchor="middle">3.0%</text>
+<line x1="32" y1="749.8" x2="1408" y2="749.8" stroke="#DADCE0" stroke-width="1.2"/>
+<text x="32" y="776.9" font-size="14" fill="#70757A">Lead-time</text>
+<text x="32" y="794.9" font-size="14" fill="#70757A">skill</text>
+<text x="176" y="786.9" font-size="17" fill="#202124" font-weight="500">F06 → F18 Retention</text>
+<text x="608" y="785.9" font-size="13.5" fill="#70757A" text-anchor="end">5-event mean BSS</text>
+<text x="732.5" y="786.9" font-size="15" fill="#202124" font-weight="600" text-anchor="middle">+0.219 → +0.154</text>
+<text x="925.5" y="786.9" font-size="17" fill="#70757A" font-weight="400" text-anchor="middle">—</text>
+<text x="1118.5" y="786.9" font-size="17" fill="#70757A" font-weight="400" text-anchor="middle">—</text>
+<text x="1311.5" y="786.9" font-size="17" fill="#70757A" font-weight="400" text-anchor="middle">—</text>
+<line x1="32" y1="812.0" x2="1408" y2="812.0" stroke="#DADCE0" stroke-width="1.2"/>
+<rect x="646.0" y="28.0" width="173.0" height="784.0" fill="none" stroke="#4A7BB7" stroke-width="2"/>
+<text x="32" y="852" font-size="13.5" fill="#70757A">Methodology: cellscope.live · 0.25° CONUS 6h / 40 km neighborhood tornado verification (NOAA/SPC reports, 18Z F06)</text>
+<text x="1408" y="852" font-size="13.5" fill="#9AA0A6" text-anchor="end">CS-TOR v2.2 Release Candidate · 2026-12-07</text>
+</svg>
