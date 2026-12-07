@@ -10,8 +10,14 @@
   };
 
   // Mobile drawer
-  const sideBtn = $('#sideBtn'), side = $('#side');
-  if (sideBtn && side) sideBtn.onclick = () => side.classList.toggle('open');
+  const sideBtn = $('#sideBtn');
+  if (sideBtn) {
+    sideBtn.onclick = () => {
+      const o = document.body.classList.toggle('sideopen');
+      sideBtn.setAttribute('aria-expanded', o);
+      setTimeout(() => map.invalidateSize(), 200);
+    };
+  }
 
   // Map setup
   const BASES = {
@@ -20,6 +26,7 @@
     street: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
   };
   const map = L.map('map', { zoomSnap: 0.25, minZoom: 3, maxZoom: 11, zoomControl: true, attributionControl: false }).setView([38.5, -96.0], 4.5);
+  map.on('click', () => document.body.classList.remove('sideopen'));
   let baseLayer = null;
   function setBase(k) {
     if (baseLayer) map.removeLayer(baseLayer);
