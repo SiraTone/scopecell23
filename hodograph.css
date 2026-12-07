@@ -403,3 +403,13 @@ html { color-scheme: dark; }
 #chipCycle i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.15); }
 #chipSup i { width: 8px; height: 8px; border-radius: 50%; }
 @media (max-width: 900px) { #crumbs { display: none; } #brand .bn i { display: none; } }
+
+/* Custom dark scrollbars */
+@supports not selector(::-webkit-scrollbar){
+  *{scrollbar-width:thin;scrollbar-color:#263759 #05070d}
+}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#05070d}
+::-webkit-scrollbar-thumb{background:#1b2740;border-radius:999px;border:2px solid #05070d}
+::-webkit-scrollbar-thumb:hover{background:#3b82f6}
+::-webkit-scrollbar-corner{background:#05070d}

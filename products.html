@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261207b">
+<link rel="stylesheet" href="style.css?v=20261207c">
 <link rel="stylesheet" href="uptime.css?v=2">
-<style>.pv-wrap{position:relative}.pv-head{display:flex;justify-content:flex-end;margin-bottom:8px}.pv-open{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--accent);text-decoration:none;transition:background .15s}.pv-open:hover{background:rgba(92,160,255,.15)}.pv{display:grid;grid-template-columns:1fr;gap:14px}.pv img{width:100%;height:auto;object-fit:contain;display:block;border:1px solid var(--rule);background:#0a1020}.pvbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pvbar button{background:var(--panel);color:var(--mute);border:1px solid var(--rule);padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}.pvbar button.on{color:var(--ink);border-color:var(--accent)}.sched{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}.sched div{border:1px solid var(--rule);background:var(--panel);padding:14px 16px}.sched b{display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}.sched span{font-size:1.15rem}.stale{color:#f59a1c}.vbadge{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 8px;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--accent);color:var(--ink);background:var(--panel)}.diag-box{border:1px solid var(--rule);background:var(--panel);padding:12px 16px;margin:12px 0 18px}.diag-box h3{margin:0 0 8px;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}.diag-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;font-size:.86rem}.diag-item{display:flex;align-items:baseline;gap:8px;line-height:1.4}.diag-sev{font-family:var(--mono);font-size:.7rem;font-weight:600;padding:1px 6px;border:1px solid var(--rule);flex-shrink:0}.diag-sev.high{border-color:#e05252;color:#ff8a8a}.diag-sev.mod{border-color:#f59a1c;color:#ffd08a}.diag-sev.low{border-color:var(--rule);color:var(--mute)}.bench-card{border:1px solid var(--rule);background:#fff;margin:16px 0;overflow:hidden}.bench-card img{width:100%;height:auto;display:block}.v22-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}.v22-card{border:1px solid var(--rule);background:var(--panel);padding:14px 16px}.v22-card h3{margin:0 0 8px;font-size:1rem}.v22-card ul{margin:0;padding-left:18px;font-size:.9rem;line-height:1.55;color:var(--mute)}.arch-wall{border:1px solid var(--rule);background:var(--panel);padding:22px 24px;margin:12px 0;text-align:center}.arch-wall h3{margin:0 0 8px;font-size:1.05rem}.arch-wall .sub{margin:0 auto 14px;max-width:48ch}.pvbar button.locked{border-style:dashed;opacity:.8}@media(max-width:640px){.sched,.diag-list,.v22-grid{grid-template-columns:1fr}}</style>
+<style>.pv-wrap{position:relative}.pv-head{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:8px}.pv-open{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--accent);text-decoration:none;transition:background .15s}.pv-open:hover{background:rgba(92,160,255,.15)}.pv{display:grid;grid-template-columns:1fr;gap:14px}.pv img{width:100%;height:auto;object-fit:contain;display:block;border:1px solid var(--rule);background:#0a1020}.pv img[hidden]{display:none}.pvbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pvbar button{background:var(--panel);color:var(--mute);border:1px solid var(--rule);padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}.pvbar button.on{color:var(--ink);border-color:var(--accent)}.sched{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}.sched div{border:1px solid var(--rule);background:var(--panel);padding:14px 16px}.sched b{display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}.sched span{font-size:1.15rem}.stale{color:#f59a1c}.vbadge{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 8px;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--accent);color:var(--ink);background:var(--panel)}.diag-box{border:1px solid var(--rule);background:var(--panel);padding:12px 16px;margin:12px 0 18px}.diag-box h3{margin:0 0 8px;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}.diag-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;font-size:.86rem}.diag-item{display:flex;align-items:baseline;gap:8px;line-height:1.4}.diag-sev{font-family:var(--mono);font-size:.7rem;font-weight:600;padding:1px 6px;border:1px solid var(--rule);flex-shrink:0}.diag-sev.high{border-color:#e05252;color:#ff8a8a}.diag-sev.mod{border-color:#f59a1c;color:#ffd08a}.diag-sev.low{border-color:var(--rule);color:var(--mute)}.arch-wall{border:1px solid var(--rule);background:var(--panel);padding:22px 24px;margin:12px 0;text-align:center}.arch-wall h3{margin:0 0 8px;font-size:1.05rem}.arch-wall .sub{margin:0 auto 14px;max-width:48ch}.pvbar button.locked{border-style:dashed;opacity:.8}@media(max-width:640px){.sched,.diag-list{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -47,7 +47,7 @@
   <p class="sub" style="font-size:.8rem;margin:-6px 0 14px">Uptime counts each scheduled run that was not published within 6 hours as downtime. Times are UTC.</p>
   <p id="p-warn" class="stale" hidden></p>
   <div class="pv-wrap">
-    <div class="pv-head"><a class="pv-open" href="cstor-viewer">Open interactive map &rarr;</a></div>
+    <div class="pv-head"><a class="pv-open" href="cstor-benchmarks">v2.2 Benchmarks &rarr;</a><a class="pv-open" href="cstor-viewer">Open interactive map &rarr;</a></div>
     <div class="pv"><img id="p-img" alt="CS-TOR tornado probability map"></div>
   </div>
   <div class="pvbar" id="p-bar"></div>
@@ -62,30 +62,6 @@
   </div>
   <p class="sub" id="s-note" style="margin:18px 0 8px" hidden></p>
   <div class="pvbar" id="s-bar"></div>
-</section>
-<section id="cstor-v22"><h2>CS-TOR v2.2 &mdash; Model Info, Benchmarks &amp; Release Notes</h2>
-  <p class="sub">Experimental CONUS severe-weather guidance. Not an official NWS/SPC forecast product.</p>
-  <div class="v22-grid">
-    <div class="v22-card">
-      <h3>What's New in v2.2</h3>
-      <ul>
-        <li><b>Expanded Lead-Time Coverage:</b> Forecast maps for F06, F12, and F15, with positive verification skill retained across F03&ndash;F18.</li>
-        <li><b>Improved Null-Day Discipline:</b> Stronger suppression of false-alarm areas on quiet and marginal days.</li>
-        <li><b>Failure-Mode Diagnostics HUD:</b> Automated corner panel flagging Cap Hold Risk, Initiation Uncertainty, Moisture Mix-Out / High LCL, and Messy / Linear Mode.</li>
-        <li><b>Out-of-Year Verification:</b> Independently evaluated on unseen 2024 and 2025 severe-weather outbreaks.</li>
-      </ul>
-    </div>
-    <div class="v22-card">
-      <h3>2024&ndash;2025 Out-of-Year Verification</h3>
-      <ul>
-        <li><b>Outbreak Precision:</b> 7/9 major outbreaks achieved 1/1 (100%) 10% blob precision, including all 3 unseen 2025 outbreaks.</li>
-        <li><b>Null-Day Discipline:</b> 0/0 false 10% blobs (MaxP 2.8%, BSS +0.0238) on the quiet/null day check.</li>
-        <li><b>Peak 2025 Outbreak (2025-03-14 MO/AR/IL):</b> ROC-AUC 0.9930, PR-AUC 0.6175, BSS +0.3450, 100% capture at 5%.</li>
-        <li><b>Known Caveat:</b> On extreme-environment days, upper-end probabilities can saturate at 100.0%.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="bench-card"><img src="cstor-v22-benchmarks.svg" alt="CS-TOR v2.2 out-of-year benchmark comparison"></div>
 </section>
 <section id="archive"><h2>Past runs</h2>
   <p class="sub">CS-TOR v2.2 archive runs are public for everyone. Previous CS-TOR archives require a free CellScope sign-in. Pick a day, then a map.</p>

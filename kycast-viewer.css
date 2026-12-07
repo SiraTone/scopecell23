@@ -191,3 +191,13 @@ select optgroup option { color: var(--text); font-weight: 400; }
 #satRef { background: var(--panel2); border: 0; border-radius: 6px; width: 24px; height: 22px; cursor: pointer; color: var(--muted); font-size: 14px; line-height: 1; }
 #satRef:hover { color: var(--text); background: #24384f; }
 @keyframes satpulse { 50% { opacity: .35; } }
+
+/* Custom dark scrollbars */
+@supports not selector(::-webkit-scrollbar){
+  *{scrollbar-width:thin;scrollbar-color:#263759 #05070d}
+}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#05070d}
+::-webkit-scrollbar-thumb{background:#1b2740;border-radius:999px;border:2px solid #05070d}
+::-webkit-scrollbar-thumb:hover{background:#3b82f6}
+::-webkit-scrollbar-corner{background:#05070d}
