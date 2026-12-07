@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-TOR v2.2 Interactive Viewer - CellScope</title>
+<meta name="description" content="Interactive CONUS viewer for CS-TOR v2.2 tornado probabilities with SPC outlooks and NWS warnings.">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="kycast-viewer.css?v=3">
+<style>
+  .lead-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .lead-row button{flex:1;min-width:72px;background:var(--bg);color:var(--muted);border:1px solid var(--line);padding:6px 8px;border-radius:6px;font:600 12px var(--mono);cursor:pointer}
+  .lead-row button.on{color:var(--ink);border-color:var(--accent);background:rgba(92,160,255,.14)}
+  .cstor-leg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:11.5px var(--mono);color:var(--muted)}
+  .cstor-leg i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-right:3px}
+  .diag-mini{font-size:12px;line-height:1.45;color:var(--muted)}
+  .diag-mini div{margin-top:4px}
+  .diag-mini b{color:var(--ink)}
+  .warn-note{font-size:11.5px;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<header id="top">
+  <div id="brand"><span class="mark"></span><b>CS-TOR v2.2</b><i>CONUS tornado forecast viewer</i></div>
+  <nav id="views"><a class="on" href="cstor-viewer">Interactive map</a><a href="products#cstor">Products</a><a href="kycast-viewer">KyCast</a></nav>
+  <a id="home" href="/" style="font-size:12.5px;color:var(--muted);text-decoration:none">CellScope home</a>
+  <button id="sideBtn" type="button" aria-controls="side">Layers</button>
+</header>
+<div id="banner"><b>EXPERIMENTAL - NOT AN OFFICIAL FORECAST - NOT FOR SAFETY DECISIONS</b><span>For warnings use the National Weather Service.</span></div>
+<div id="app">
+  <aside id="side">
+    <div class="card">
+      <h3>Forecast lead</h3>
+      <div id="runInfo" class="muted">Loading latest run...</div>
+      <div class="lead-row" id="leadBtns"></div>
+    </div>
+
+    <div class="card">
+      <h3>Layers</h3>
+      <div class="layer">
+        <label class="sw"><input type="checkbox" id="lyTor" checked><span></span>CS-TOR v2.2 Tornado Prob</label>
+        <input type="range" id="opTor" min="10" max="100" value="82" title="opacity">
+      </div>
+      <div class="layer">
+        <label class="sw"><input type="checkbox" id="lyWarn" checked><span></span>NWS Warnings &amp; Watches</label>
+        <input type="range" id="opWarn" min="10" max="100" value="80" title="opacity">
+        <div class="warn-note" id="warnInfo">Loading active NWS alerts...</div>
+      </div>
+      <hr>
+      <div class="layer">
+        <label class="sw nobox">Basemap</label>
+        <select id="baseSel"><option value="dark">Dark</option><option value="light">Light</option><option value="street">Streets</option></select>
+      </div>
+    </div>
+
+    <div class="card" id="spcCard">
+      <h3>SPC outlook <span class="tag">NWS</span></h3>
+      <div class="spcrow">
+        <button id="spcPrev" type="button" title="previous outlook" aria-label="previous outlook">&#9664;</button>
+        <select id="spcSel" aria-label="SPC outlook">
+          <option value="">Off</option>
+          <optgroup label="Day 1">
+            <option value="day1otlk_cat">Day 1 - Categorical</option>
+            <option value="day1otlk_torn">Day 1 - Tornado</option>
+            <option value="day1otlk_wind">Day 1 - Wind</option>
+            <option value="day1otlk_hail">Day 1 - Hail</option>
+          </optgroup>
+          <optgroup label="Day 2">
+            <option value="day2otlk_cat">Day 2 - Categorical</option>
+            <option value="day2otlk_torn">Day 2 - Tornado</option>
+            <option value="day2otlk_wind">Day 2 - Wind</option>
+            <option value="day2otlk_hail">Day 2 - Hail</option>
+          </optgroup>
+          <optgroup label="Day 3">
+            <option value="day3otlk_cat">Day 3 - Categorical</option>
+            <option value="day3otlk_prob">Day 3 - Severe probability</option>
+          </optgroup>
+        </select>
+        <button id="spcNext" type="button" title="next outlook" aria-label="next outlook">&#9654;</button>
+      </div>
+      <div class="oprow"><span>Opacity</span><input type="range" id="opSpc" min="10" max="100" value="60" title="opacity"></div>
+      <div id="spcKey"></div>
+      <div id="spcInfo" class="muted">Choose an outlook to draw it on the map.</div>
+    </div>
+
+    <div class="card">
+      <h3>Failure-Mode Diagnostics HUD</h3>
+      <div class="diag-mini" id="diagBox">
+        <div><b>CAP HOLD RISK</b> &mdash; CIN suppression</div>
+        <div><b>INITIATION UNCERTAINTY</b> &mdash; CI confidence</div>
+        <div><b>MOISTURE MIX-OUT / HIGH LCL</b> &mdash; BL drying</div>
+        <div><b>MESSY / LINEAR MODE</b> &mdash; Linear coverage</div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="stage">
+    <div id="map"></div>
+    <div id="bar">
+      <div class="cstor-leg">
+        <span>Tornado prob (40 km / 6h):</span>
+        <span><i style="background:#2f7a4d"></i>2%</span>
+        <span><i style="background:#8b5a2b"></i>5%</span>
+        <span><i style="background:#e6c229"></i>10%</span>
+        <span><i style="background:#e04f3e"></i>15%</span>
+        <span><i style="background:#d63af9"></i>30%</span>
+        <span><i style="background:#7d3ac1"></i>45%</span>
+        <span><i style="background:#2b1055"></i>60%+</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="cstor-viewer.js?v=1"></script>
+</body>
+</html>
