@@ -120,8 +120,27 @@
       }
       return { base: null, idx: [] };
     }
-    const [T, S] = await Promise.all([load('cstor-archive'), load('svr-archive')]);
-    const days = $('a-days'), runs = $('a-runs'), svr = $('a-svr'), img = $('a-img');
+    async function checkAuth() {
+      try {
+        const r = await fetch('https://access.cellscope.live/api/access/me', {
+          credentials: 'include',
+          headers: { 'X-Requested-With': 'cellscope-access' },
+        });
+        if (!r.ok) return false;
+        const data = await r.json();
+        return Boolean(data && data.authenticated);
+      } catch (e) {
+        return false;
+      }
+    }
+    const isV22Run = (r) => Boolean(
+      (r.version && /^v?2\.2/i.test(r.version)) ||
+      (r.model && /v2\.2/i.test(r.model)) ||
+      (r.id && /v22/i.test(r.id)) ||
+      (r.run_utc && r.run_utc >= '2026-12-07T13:00:00Z')
+    );
+    const [T, S, isSignedIn] = await Promise.all([load('cstor-archive'), load('svr-archive'), checkAuth()]);
+    const days = $('a-days'), runs = $('a-runs'), svr = $('a-svr'), img = $('a-img'), wall = $('a-wall');
     const NAMES = { wind: 'Wind', hail: 'Hail', sig_wind: 'Sig wind', sig_hail: 'Sig hail' };
     const byDay = {}, add = (r, kind) => { const d = r.run_utc.slice(0, 10); (byDay[d] = byDay[d] || { t: [], s: [] })[kind].push(r); };
     T.idx.filter((r) => r.run_utc >= '2026-11-12T00').forEach((r) => add(r, 't'));
@@ -131,19 +150,29 @@
     const pickMap = (el) => [...runs.children, ...svr.children].forEach((x) => x.classList.toggle('on', x === el));
     function showDay(d, btn) {
       pick(btn, days); runs.innerHTML = ''; svr.innerHTML = '';
+      if (wall) wall.hidden = true;
+      let firstUnlocked = null;
       byDay[d].t.forEach((r) => {
         const b = document.createElement('button');
-        b.textContent = r.run_utc.slice(11, 13) + 'Z tornado';
-        b.onclick = () => { pickMap(b); img.hidden = false; img.src = T.base + '/runs/' + r.id + '.png'; };
+        const locked = !isSignedIn && !isV22Run(r);
+        if (locked) {
+          b.className = 'locked';
+          b.textContent = r.run_utc.slice(11, 13) + 'Z tornado (sign in)';
+          b.onclick = () => { pickMap(b); img.hidden = true; img.removeAttribute('src'); if (wall) wall.hidden = false; };
+        } else {
+          b.textContent = r.run_utc.slice(11, 13) + 'Z tornado';
+          b.onclick = () => { pickMap(b); if (wall) wall.hidden = true; img.hidden = false; img.src = T.base + '/runs/' + r.id + '.png'; };
+          firstUnlocked = b;
+        }
         runs.appendChild(b);
       });
       byDay[d].s.forEach((r) => ['wind', 'hail', 'sig_wind', 'sig_hail'].filter((k) => r.hazards.includes(k)).forEach((k) => {
         const b = document.createElement('button');
         b.textContent = r.run_utc.slice(11, 13) + 'Z ' + NAMES[k];
-        b.onclick = () => { pickMap(b); img.hidden = false; img.src = S.base + '/runs/' + r.id + '_' + k + '.png'; };
+        b.onclick = () => { pickMap(b); if (wall) wall.hidden = true; img.hidden = false; img.src = S.base + '/runs/' + r.id + '_' + k + '.png'; };
         svr.appendChild(b);
       }));
-      const first = runs.lastElementChild || svr.firstElementChild;
+      const first = firstUnlocked || runs.lastElementChild || svr.firstElementChild;
       if (first) first.click();
     }
     Object.keys(byDay).sort().reverse().forEach((d, i) => {
