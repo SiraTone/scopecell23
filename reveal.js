@@ -149,11 +149,18 @@
       }
     );
 
+    var aboveFoldIdx = 0;
+
     targets.forEach(function (el) {
       el.classList.add('sr');
       var rect = el.getBoundingClientRect();
-      // Elements already in the initial viewport animate in smoothly on the next frame
-      if (rect.top < vh * 0.96 && rect.bottom > 0) {
+      // Elements already in the initial viewport cascade in smoothly on page/tab load
+      if (rect.top < vh * 0.96 && rect.bottom > 0 && !el.hidden) {
+        if (!el.style.transitionDelay) {
+          el.style.transitionDelay = Math.min(aboveFoldIdx * 65, 390) + 'ms';
+        }
+        aboveFoldIdx++;
+        void el.offsetWidth;
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
             el.classList.add('is-visible');
@@ -163,6 +170,27 @@
         observer.observe(el);
       }
     });
+
+    // Also animate in-page tab panels / sections when they are unhidden
+    var main = document.querySelector('main');
+    if (main && 'MutationObserver' in window) {
+      var mo = new MutationObserver(function (mutations) {
+        mutations.forEach(function (m) {
+          if (m.type === 'attributes' && m.attributeName === 'hidden') {
+            var node = m.target;
+            if (node.nodeType === 1 && !node.hidden) {
+              node.classList.add('sr');
+              node.classList.remove('is-visible');
+              void node.offsetWidth;
+              requestAnimationFrame(function () {
+                node.classList.add('is-visible');
+              });
+            }
+          }
+        });
+      });
+      mo.observe(main, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
+    }
   }
 
   if (document.readyState === 'loading') {

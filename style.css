@@ -186,6 +186,7 @@ nav a.on{color:var(--ink);border-bottom-color:var(--accent)}
 }
 
 /* scroll reveal */
+@view-transition{navigation:auto}
 .sr{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
 .sr.is-visible{opacity:1;transform:none;will-change:auto}
 @media(prefers-reduced-motion:reduce){.sr,.sr.is-visible{opacity:1;transform:none;transition:none;will-change:auto}}
