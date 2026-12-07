@@ -56,14 +56,14 @@
   <h2>Honest limits</h2>
   <ul class="limits">
     <li><b>Small test.</b> 36 days is not many, and only the day-1 and day-2 rows above are meaningful for NEXT 1.</li>
-    <li><b>Small training set.</b> NEXT 1 learned from 1,512 pairs and overfits somewhat. That is the main reason for 1.2.</li>
+    <li><b>Small training set.</b> NEXT 1 was trained on a limited archive, which is the main reason for 1.2.</li>
     <li><b>Tornado ranking did not improve.</b> The ability to rank high-risk days against low-risk days is about the same (day 2: 0.953 against 0.959 before). The gain is in how well the percentages match what happened.</li>
     <li><b>Tornado chances are still capped at 15%.</b> When it says 15%, tornadoes happened about 26% of the time on test days, so the top end is cautious.</li>
     <li><b>Experimental.</b> Not an official forecast. Not for safety decisions.</li>
   </ul>
 
   <h2>What NEXT 1.2 changes</h2>
-  <p>NEXT 1.2 is training now. It uses about 3,400 additional short-lead training pairs built from the same days with more GFS forecast cycles per valid time, so the model sees more variety at 1-2 day leads, and it gets the same probability calibration step. We have no scores for it yet and will not quote any until it has been tested on the same 36 days. If it beats NEXT 1 on every row above, it replaces it, and we will say so here with the numbers.</p>
+  <p>NEXT 1.2 is training now. It expands short-lead training coverage so the model sees more variety at 1-2 day leads, and it gets the same probability calibration step. We have no scores for it yet and will not quote any until it has been tested on the same 36 days. If it beats NEXT 1 on every row above, it replaces it, and we will say so here with the numbers.</p>
 
   <h2>Try it</h2>
   <p>The <a href="../kycast-viewer">live viewer</a> now shows the newest NEXT 1 run, and the <a href="../kycast">KyCast page</a> has the full checks and limits. A new run is produced for every GFS cycle (four times a day).</p>

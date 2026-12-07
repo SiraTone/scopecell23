@@ -16,11 +16,41 @@
       if (t > now) return t;
     }
   }
+  const DEFAULT_DIAG = [
+    ['CAP HOLD RISK', 'low', 'Strong CIN suppression without boundary erosion'],
+    ['INITIATION UNCERTAINTY', 'low', 'Low convective initiation confidence in target corridor'],
+    ['MOISTURE MIX-OUT / HIGH LCL', 'low', 'Boundary-layer drying or elevated LCL bases'],
+    ['MESSY / LINEAR MODE', 'low', 'High-coverage linear convection with weak discrete UH'],
+  ];
+  function renderDiagnostics(list) {
+    const el = $('p-diag-body');
+    if (!el) return;
+    el.innerHTML = '';
+    const items = Array.isArray(list) && list.length ? list : DEFAULT_DIAG;
+    const isRef = !Array.isArray(list) || !list.length;
+    items.forEach((item) => {
+      const name = Array.isArray(item) ? item[0] : (item.name || item.flag || 'DIAGNOSTIC');
+      const sev = String(Array.isArray(item) ? item[1] : (item.severity || item.level || 'LOW')).toUpperCase();
+      const detail = Array.isArray(item) ? item[2] : (item.detail || item.reason || '');
+      const row = document.createElement('div');
+      row.className = 'diag-item';
+      const badge = document.createElement('span');
+      badge.className = 'diag-sev ' + (sev === 'HIGH' ? 'high' : sev === 'MOD' ? 'mod' : 'low');
+      badge.textContent = isRef ? 'HUD' : sev;
+      const txt = document.createElement('span');
+      txt.innerHTML = '<b>' + name + '</b>' + (detail ? ' &mdash; ' + detail : '');
+      row.appendChild(badge);
+      row.appendChild(txt);
+      el.appendChild(row);
+    });
+  }
   (async function () {
     try {
       const { b, v: m } = await get('latest.json', true);
       const run = new Date(m.run_utc), now = new Date();
       $('p-run').textContent = run.getUTCDate() + ' ' + MON[run.getUTCMonth()] + ' ' + String(run.getUTCHours()).padStart(2, '0') + 'Z';
+      const ver = $('p-ver');
+      if (ver) ver.textContent = m.version || (m.model && /v2\.2/i.test(m.model) ? 'v2.2' : 'v2.2');
       const nxt = nextRun(m, now), nel = $('p-next');
       const tick = () => {
         const s = Math.max(0, Math.floor((nxt - new Date()) / 1000)), p = (n) => String(n).padStart(2, '0');
@@ -30,17 +60,34 @@
       const age = (now - run) / 3600e3;
       if (age > 9) { $('p-warn').hidden = false; $('p-warn').textContent = 'This run is ' + Math.round(age) + ' hours old. The model PC may be offline; newer data will appear here when it is back.'; }
       const bar = $('p-bar'), img = $('p-img');
-      const show = (f, btn) => { img.src = b + '/' + f + '?v=' + m.published; [...bar.children, ...$('s-bar').children].forEach((x) => x.classList.toggle('on', x === btn)); };
-      m.frames.forEach((f, i) => {
+      const show = (f, btn, diag) => {
+        img.src = b + '/' + f + '?v=' + (m.published || '');
+        [...bar.children, ...$('s-bar').children].forEach((x) => x.classList.toggle('on', x === btn));
+        renderDiagnostics(diag);
+      };
+      m.frames.forEach((entry, i) => {
+        const isObj = entry && typeof entry === 'object';
+        const f = isObj ? entry.file : entry;
+        const match = f.match(/f(\d+)/i);
+        let label = isObj && entry.label ? entry.label : null;
+        if (!label) {
+          if (/day\.png$/i.test(f)) label = 'Whole period';
+          else if (match) {
+            const h = parseInt(match[1], 10);
+            label = /v22|_F\d+/i.test(f) ? ('F' + String(h).padStart(2, '0') + ' (+' + h + 'h)') : ('+' + match[1] + 'h');
+          } else label = f;
+        }
+        const diag = (isObj && entry.diagnostics) || (m.diagnostics && !Array.isArray(m.diagnostics) ? m.diagnostics[f] : m.diagnostics);
         const btn = document.createElement('button');
-        btn.textContent = i === 0 ? 'Whole period' : '+' + f.match(/f(\d+)/)[1] + 'h';
-        btn.onclick = () => show(f, btn);
+        btn.textContent = label;
+        btn.onclick = () => show(f, btn, diag);
         bar.appendChild(btn);
-        if (i === 0) show(f, btn);
+        if (i === 0) show(f, btn, diag);
       });
     } catch (e) {
       $('p-run').textContent = 'not published yet';
       $('p-img').remove();
+      renderDiagnostics(null);
     }
   })();
 
@@ -73,8 +120,27 @@
       }
       return { base: null, idx: [] };
     }
-    const [T, S] = await Promise.all([load('cstor-archive'), load('svr-archive')]);
-    const days = $('a-days'), runs = $('a-runs'), svr = $('a-svr'), img = $('a-img');
+    async function checkAuth() {
+      try {
+        const r = await fetch('https://access.cellscope.live/api/access/me', {
+          credentials: 'include',
+          headers: { 'X-Requested-With': 'cellscope-access' },
+        });
+        if (!r.ok) return false;
+        const data = await r.json();
+        return Boolean(data && data.authenticated);
+      } catch (e) {
+        return false;
+      }
+    }
+    const isV22Run = (r) => Boolean(
+      (r.version && /^v?2\.2/i.test(r.version)) ||
+      (r.model && /v2\.2/i.test(r.model)) ||
+      (r.id && /v22/i.test(r.id)) ||
+      (r.run_utc && r.run_utc >= '2026-12-07T13:00:00Z')
+    );
+    const [T, S, isSignedIn] = await Promise.all([load('cstor-archive'), load('svr-archive'), checkAuth()]);
+    const days = $('a-days'), runs = $('a-runs'), svr = $('a-svr'), img = $('a-img'), wall = $('a-wall');
     const NAMES = { wind: 'Wind', hail: 'Hail', sig_wind: 'Sig wind', sig_hail: 'Sig hail' };
     const byDay = {}, add = (r, kind) => { const d = r.run_utc.slice(0, 10); (byDay[d] = byDay[d] || { t: [], s: [] })[kind].push(r); };
     T.idx.filter((r) => r.run_utc >= '2026-11-12T00').forEach((r) => add(r, 't'));
@@ -84,19 +150,29 @@
     const pickMap = (el) => [...runs.children, ...svr.children].forEach((x) => x.classList.toggle('on', x === el));
     function showDay(d, btn) {
       pick(btn, days); runs.innerHTML = ''; svr.innerHTML = '';
+      if (wall) wall.hidden = true;
+      let firstUnlocked = null;
       byDay[d].t.forEach((r) => {
         const b = document.createElement('button');
-        b.textContent = r.run_utc.slice(11, 13) + 'Z tornado';
-        b.onclick = () => { pickMap(b); img.hidden = false; img.src = T.base + '/runs/' + r.id + '.png'; };
+        const locked = !isSignedIn && !isV22Run(r);
+        if (locked) {
+          b.className = 'locked';
+          b.textContent = r.run_utc.slice(11, 13) + 'Z tornado (sign in)';
+          b.onclick = () => { pickMap(b); img.hidden = true; img.removeAttribute('src'); if (wall) wall.hidden = false; };
+        } else {
+          b.textContent = r.run_utc.slice(11, 13) + 'Z tornado';
+          b.onclick = () => { pickMap(b); if (wall) wall.hidden = true; img.hidden = false; img.src = T.base + '/runs/' + r.id + '.png'; };
+          firstUnlocked = b;
+        }
         runs.appendChild(b);
       });
       byDay[d].s.forEach((r) => ['wind', 'hail', 'sig_wind', 'sig_hail'].filter((k) => r.hazards.includes(k)).forEach((k) => {
         const b = document.createElement('button');
         b.textContent = r.run_utc.slice(11, 13) + 'Z ' + NAMES[k];
-        b.onclick = () => { pickMap(b); img.hidden = false; img.src = S.base + '/runs/' + r.id + '_' + k + '.png'; };
+        b.onclick = () => { pickMap(b); if (wall) wall.hidden = true; img.hidden = false; img.src = S.base + '/runs/' + r.id + '_' + k + '.png'; };
         svr.appendChild(b);
       }));
-      const first = runs.lastElementChild || svr.firstElementChild;
+      const first = firstUnlocked || runs.lastElementChild || svr.firstElementChild;
       if (first) first.click();
     }
     Object.keys(byDay).sort().reverse().forEach((d, i) => {

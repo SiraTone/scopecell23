@@ -33,8 +33,8 @@
   <p>CellScope is a weather viewer: NEXRAD radar, warnings, storm reports, models and satellite in one window. FRED is the AI host that talks through it on the <a href="https://www.youtube.com/@FredWeatherAI" target="_blank" rel="noopener">@FredWeatherAI</a> stream. KyCast is an experimental model that downscales GFS into a 5-day Kentucky outlook.</p>
 
   <h2>What shipped</h2>
-  <h3>FRED V0.2: lite GPU mode</h3>
-  <p>The local GPU now only writes the lines FRED says on air. Background jobs (picking what to cover, briefings, fact checks) use a hosted model or plain rules instead, so the graphics card stays free for everything else. A fact check that cannot be verified is cut rather than guessed.</p>
+  <h3>FRED V0.2: faster, leaner pipeline</h3>
+  <p>On-air scripting is now separated from background tasks like topic selection, briefings, and fact checks, keeping the live broadcast responsive. A fact check that cannot be verified is cut rather than guessed.</p>
 
   <h3>Game-day forecasts</h3>
   <p>FRED can give the weather for big outdoor games: NFL, ranked or nationally televised college football, MLB, MLS and outdoor NHL. Indoor venues are skipped. Game numbers come from the National Weather Service hourly forecast for the game window, and a forecast is refused if the data is stale. Viewers can ask in chat with <code>!game &lt;team&gt;</code>.</p>

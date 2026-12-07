@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-TOR v2.2 Benchmarks - CellScope</title>
+<meta name="description" content="CS-TOR v2.2 out-of-year 2024-2025 verification benchmarks, lead-time skill, and release notes.">
+<meta property="og:title" content="CS-TOR v2.2 Benchmarks - CellScope">
+<meta property="og:description" content="CS-TOR v2.2 out-of-year 2024-2025 verification benchmarks, lead-time skill, and release notes.">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261207c">
+<style>
+  .vbadge{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 8px;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--accent);color:var(--ink);background:var(--panel)}
+  .top-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .pv-open{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--accent);text-decoration:none;transition:background .15s}
+  .pv-open:hover{background:rgba(92,160,255,.15)}
+  .back-link{font-family:var(--mono);font-size:.8rem;color:var(--mute);text-decoration:none}
+  .back-link:hover{color:var(--ink)}
+  .bench-card{border:1px solid var(--rule);background:#fff;margin:18px 0;overflow:hidden}
+  .bench-card img{width:100%;height:auto;display:block}
+  .table-wrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--rule);background:var(--panel)}
+  .table-wrap table.sk{margin:0;min-width:760px}
+  .table-wrap table.sk th,.table-wrap table.sk td{padding:9px 12px;font-size:.86rem}
+  .table-wrap table.sk th{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:rgba(255,255,255,.02)}
+  .table-wrap table.sk td:last-child,.table-wrap table.sk th:last-child{text-align:left;font-family:var(--mono);font-size:.78rem}
+  .table-wrap table.sk td:nth-child(2),.table-wrap table.sk th:nth-child(2){text-align:left}
+  .v22-list{margin:12px 0 22px;padding-left:20px;color:var(--mute)}
+  .v22-list li{margin:8px 0;line-height:1.55}
+  .v22-list b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="CellScope"><img src="cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="kycast">Research</a><a href="kycast-viewer">Live model</a><a href="products" class="on" aria-current="page">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="fred">FRED</a><a href="access">Access</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="page">
+  <div class="top-actions">
+    <a class="back-link" href="products#cstor">&larr; Back to CS-TOR</a>
+    <a class="pv-open" href="cstor-viewer">Open interactive map &rarr;</a>
+  </div>
+  <h1>CS-TOR v2.2 Benchmarks <span class="vbadge">v2.2</span></h1>
+  <p class="lede" style="max-width:58ch">Out-of-year 2024&ndash;2025 verification benchmarks and lead-time skill results for CS-TOR v2.2. Experimental research model; not an official NWS or SPC forecast product.</p>
+
+  <div class="tiles">
+    <div class="tile"><b>7 / 9</b><span>Major outbreaks with 100% (1/1) 10% blob precision, including all 3 unseen 2025 outbreaks</span></div>
+    <div class="tile"><b>0 / 0</b><span>False 10% blobs on quiet/null day check (MaxP 2.8%, BSS +0.0238)</span></div>
+    <div class="tile"><b>0.9930</b><span>Peak 2025 outbreak ROC-AUC (2025-03-14: PR-AUC 0.6175, BSS +0.3450, 100% Cap@5%)</span></div>
+    <div class="tile"><b>F03&ndash;F18</b><span>Positive verification skill retained across lead times (Mean ROC-AUC &gt; 0.984)</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Summary Benchmark Card</h2>
+  <p class="sub">Out-of-year verification overview for CS-TOR v2.2.</p>
+  <div class="bench-card">
+    <img src="cstor-v22-benchmarks.svg" alt="CS-TOR v2.2 out-of-year benchmark summary card">
+  </div>
+</section>
+
+<section>
+  <h2>2024&ndash;2025 Out-of-Year Verification (18Z F06, +6h window)</h2>
+  <p class="sub">Evaluated on unseen 2024 and 2025 severe-weather outbreaks plus a quiet/null day check.</p>
+  <div class="table-wrap">
+    <table class="sk">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Case</th>
+          <th>MaxP</th>
+          <th>Tor</th>
+          <th>Blobs@10%</th>
+          <th>ROC-AUC</th>
+          <th>PR-AUC</th>
+          <th>BSS</th>
+          <th>Cap@5%</th>
+          <th>Cap@10%</th>
+          <th>Top Failure-Mode Flag</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2024-04-26</td><td>Omaha / Minden NE-IA Outbreak</td><td>12.6%</td><td>19</td><td>1/1</td><td>0.9961</td><td>0.2077</td><td>+0.0993</td><td>100.0%</td><td>84.2%</td><td>[MOD] INITIATION UNCERTAINTY</td></tr>
+        <tr><td>2024-04-27</td><td>Sulphur / Marietta OK Outbreak</td><td>16.7%</td><td>23</td><td>1/2</td><td>0.9930</td><td>0.2432</td><td>+0.1599</td><td>100.0%</td><td>100.0%</td><td>[MOD] INITIATION UNCERTAINTY</td></tr>
+        <tr><td>2024-05-06</td><td>Barnsdall OK EF4 Outbreak</td><td>44.1%</td><td>30</td><td>1/1</td><td>0.9789</td><td>0.3556</td><td>+0.2397</td><td>96.7%</td><td>96.7%</td><td>[HIGH] INITIATION UNCERTAINTY</td></tr>
+        <tr><td>2024-05-21</td><td>Greenfield IA EF4 Outbreak</td><td>28.2%</td><td>13</td><td>1/1</td><td>0.9936</td><td>0.3318</td><td>+0.1662</td><td>100.0%</td><td>92.3%</td><td>[MOD] CAP HOLD RISK</td></tr>
+        <tr><td>2024-05-25</td><td>Valley View TX / Claremore OK</td><td>16.7%</td><td>12</td><td>1/2</td><td>0.9822</td><td>0.0940</td><td>+0.0368</td><td>66.7%</td><td>25.0%</td><td>[HIGH] INITIATION UNCERTAINTY</td></tr>
+        <tr><td>2024-05-26</td><td>KY / AR / MO Memorial Day</td><td>44.1%</td><td>26</td><td>1/1</td><td>0.9871</td><td>0.4615</td><td>+0.2464</td><td>96.2%</td><td>84.6%</td><td>[HIGH] INITIATION UNCERTAINTY</td></tr>
+        <tr><td>2024-08-15</td><td>Quiet / Null Day Check</td><td>2.8%</td><td>2</td><td>0/0</td><td>0.9965</td><td>0.0618</td><td>+0.0238</td><td>&mdash;</td><td>&mdash;</td><td>[LOW] NO MAJOR BUST FLAGS</td></tr>
+        <tr><td>2025-03-14</td><td>2025-03-14 MO / AR / IL Outbreak</td><td>76.9%</td><td>77</td><td>1/1</td><td>0.9930</td><td>0.6175</td><td>+0.3450</td><td>100.0%</td><td>83.1%</td><td>[HIGH] INITIATION UNCERTAINTY</td></tr>
+        <tr><td>2025-04-02</td><td>2025-04-02 Mid-South / OH Valley</td><td>100.0%</td><td>65</td><td>1/1</td><td>0.9918</td><td>0.4564</td><td>+0.0631</td><td>100.0%</td><td>100.0%</td><td>[LOW] NO MAJOR BUST FLAGS</td></tr>
+        <tr><td>2025-05-16</td><td>2025-05-16 St. Louis / KY Outbreak</td><td>100.0%</td><td>13</td><td>1/1</td><td>0.9903</td><td>0.1403</td><td>-0.8796</td><td>100.0%</td><td>100.0%</td><td>[MOD] INITIATION UNCERTAINTY</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <img class="shot" src="cstor-v22-benchmarks.png" alt="CS-TOR v2.2 2024-2025 out-of-year verification benchmark chart">
+  <p class="cap">CS-TOR v2.2 out-of-year verification across 2024&ndash;2025 severe-weather outbreaks and quiet/null day check.</p>
+</section>
+
+<section>
+  <h2>Lead-Time Skill Degradation (F03 &rarr; F18, 00Z&ndash;06Z Valid Window)</h2>
+  <p class="sub">Mean verification metrics across 5 major outbreaks (2024-04-26, 2024-05-06, 2024-05-21, 2024-05-26, 2025-03-14).</p>
+  <div class="table-wrap">
+    <table class="sk">
+      <thead>
+        <tr>
+          <th>Lead</th>
+          <th>Init</th>
+          <th>Mean ROC-AUC</th>
+          <th>Mean PR-AUC</th>
+          <th>Mean BSS</th>
+          <th>Mean Cap@5%</th>
+          <th>Mean Cap@10%</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>F03</td><td>21Z</td><td>0.9899</td><td>0.4218</td><td>+0.1816</td><td>97.5%</td><td>85.7%</td></tr>
+        <tr><td>F06</td><td>18Z</td><td>0.9897</td><td>0.3949</td><td>+0.2193</td><td>98.6%</td><td>88.2%</td></tr>
+        <tr><td>F12</td><td>12Z</td><td>0.9906</td><td>0.3954</td><td>+0.1998</td><td>98.6%</td><td>88.5%</td></tr>
+        <tr><td>F15</td><td>09Z</td><td>0.9843</td><td>0.2528</td><td>+0.1209</td><td>95.7%</td><td>63.3%</td></tr>
+        <tr><td>F18</td><td>06Z</td><td>0.9878</td><td>0.3087</td><td>+0.1536</td><td>98.0%</td><td>84.5%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <img class="shot" src="cstor-v22-lead-degradation.png" alt="CS-TOR v2.2 lead-time skill degradation from F03 to F18">
+  <p class="cap">CS-TOR v2.2 maintains positive skill (Mean ROC-AUC &gt; 0.984, Mean BSS &gt; +0.12, Mean Cap@5% &gt; 95%) through F18.</p>
+</section>
+
+<section>
+  <h2>Recent Verification Case (2026-12-06)</h2>
+  <p class="sub">Live-cycle verification snapshot for CS-TOR v2.2.</p>
+  <img class="shot" src="cstor-v22-2026-12-06-verification.png" alt="CS-TOR v2.2 2026-12-06 verification snapshot">
+  <p class="cap">CS-TOR v2.2 verification output for 2026-12-06.</p>
+</section>
+
+<section>
+  <h2>What's New in v2.2 &amp; Known Caveats</h2>
+  <ul class="v22-list">
+    <li><b>Expanded Lead-Time Coverage:</b> Forecast maps for F06, F12, and F15, with positive verification skill retained across F03&ndash;F18.</li>
+    <li><b>Improved Null-Day Discipline:</b> Stronger suppression of false-alarm areas on quiet and marginal days.</li>
+    <li><b>Failure-Mode Diagnostics HUD:</b> Automated corner panel flagging Cap Hold Risk, Initiation Uncertainty, Moisture Mix-Out / High LCL, and Messy / Linear Mode.</li>
+    <li><b>Out-of-Year Verification:</b> Independently evaluated on unseen 2024 and 2025 severe-weather outbreaks.</li>
+  </ul>
+  <ul class="limits">
+    <li><b>Known Caveat:</b> On extreme-environment days, upper-end probabilities can saturate at 100.0%, which can cause localized over-forecasting when tornado counts are concentrated.</li>
+    <li><b>Experimental Status:</b> CS-TOR v2.2 is an experimental research model and is not an official NWS or SPC forecast product.</li>
+  </ul>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>CellScope tools are automated and experimental. Don't rely on them for safety decisions. For flight planning, use an official weather briefing. For warnings and emergencies, use the National Weather Service and your local officials.</span>
+  <span>&copy; 2026 CellScope</span>
+</div></footer>
+<script src="reveal.js?v=2" defer></script>
+</body>
+</html>
