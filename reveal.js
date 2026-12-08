@@ -21,7 +21,10 @@
     '.sched',
     '.timeline',
     '.limits',
-    '.lock .cd'
+    '.lock .cd',
+    '.acc-tier-grid',
+    '.acc-faq-grid',
+    '.acc-rank-timeline'
   ].join(',');
 
   // Tags that should never be animated as reveal targets
@@ -326,5 +329,76 @@
     document.addEventListener('DOMContentLoaded', initChristmasDecor);
   } else {
     initChristmasDecor();
+  }
+})();
+
+(function () {
+  function initNavAuth() {
+    var wrap = document.querySelector('header .wrap');
+    var nav = wrap ? wrap.querySelector('nav') : null;
+    if (!wrap || !nav || document.getElementById('nav-auth-btn')) return;
+
+    var path = window.location.pathname || '/';
+    var isNested = path.indexOf('/case-studies/') !== -1 || path.indexOf('/newsletter/') !== -1;
+    var prefix = isNested ? '../' : '';
+    var isAccountPage = /\/account(\.html)?\/?$/.test(path) ||
+      (document.body && document.body.getAttribute('data-initial-view') === 'account');
+
+    var btn = document.createElement('a');
+    btn.id = 'nav-auth-btn';
+    btn.className = 'nav-auth';
+    btn.href = prefix + 'access';
+    btn.title = 'Sign in or view access tiers';
+    btn.textContent = 'Sign in';
+    wrap.appendChild(btn);
+
+    window.__updateNavAuth = function (me) {
+      var el = document.getElementById('nav-auth-btn');
+      if (!el) return;
+      if (me && me.authenticated && me.user && me.user.email) {
+        var tier = String(me.tier || 'guest').toLowerCase();
+        el.href = prefix + 'account';
+        el.title = me.user.email + ' (' + tier.toUpperCase() + ')';
+        el.className = 'nav-auth is-signed-in tier-' + tier + (isAccountPage ? ' on' : '');
+        el.textContent = '';
+        var dot = document.createElement('span');
+        dot.className = 'nav-auth-dot';
+        var lbl = document.createElement('span');
+        lbl.className = 'nav-auth-label';
+        lbl.textContent = me.user.email;
+        el.appendChild(dot);
+        el.appendChild(lbl);
+      } else {
+        el.href = prefix + 'access';
+        el.title = 'Sign in or view access tiers';
+        el.className = 'nav-auth';
+        el.textContent = 'Sign in';
+      }
+    };
+
+    var qp = new URLSearchParams(window.location.search || '');
+    var apiParam = qp.get('api');
+    var bodyBase = document.body ? (document.body.getAttribute('data-api-base') || '') : '';
+    var apiBase = (apiParam !== null ? apiParam : (bodyBase || 'https://access.cellscope.live')).replace(/\/+$/, '');
+
+    fetch(apiBase + '/api/access/me', {
+      method: 'GET',
+      credentials: 'include',
+      headers: { 'X-Requested-With': 'cellscope-access' },
+    })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      })
+      .then(function (data) {
+        window.__updateNavAuth(data);
+      })
+      .catch(function () {});
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNavAuth);
+  } else {
+    initNavAuth();
   }
 })();

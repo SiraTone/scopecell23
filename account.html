@@ -147,6 +147,7 @@
             <b>Effective tier</b><span id="acc-tier">-</span>
             <b>Account tier</b><span id="acc-raw-tier">-</span>
             <b>Verified</b><span id="acc-verified">-</span>
+            <b>Account age</b><span id="acc-age">-</span>
             <b>Labs expires</b><span id="acc-labs-exp">-</span>
             <b>Flight flag</b><span id="acc-flight">Member+ only</span>
           </div>
@@ -158,6 +159,23 @@
             </div>
             <div id="archive-token-box" class="acc-tokbox tok-raw" hidden></div>
           </div>
+        </div>
+
+        <div id="devices-card" class="acc-panel" hidden>
+          <div class="acc-panel-h">
+            <h3>Signed-in devices</h3>
+            <span class="mono">Active sessions</span>
+          </div>
+          <div id="devices-list"></div>
+          <div id="devices-msg" class="acc-msg" hidden></div>
+        </div>
+
+        <div id="rank-history-card" class="acc-panel" hidden>
+          <div class="acc-panel-h">
+            <h3>Rank history</h3>
+            <span class="mono">Tier progression</span>
+          </div>
+          <div id="rank-history-list" class="acc-rank-timeline"></div>
         </div>
 
         <div id="applications-card" class="acc-panel" hidden>

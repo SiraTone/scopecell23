@@ -76,60 +76,163 @@
   </div>
 
   <section id="tiers">
-    <h2>Four tiers, one schedule</h2>
-    <p class="sub">Every new CS-TOR model carries one <code>routed_at</code> timestamp. Each tier unlocks runs after its configured delay. Labs is a parallel research track that includes Member and may skip Spotter.</p>
+    <div class="acc-sec-head">
+      <h2>Four tiers, one schedule</h2>
+      <p class="sub">When a new CS-TOR model goes live, each tier unlocks access after a set wait time. Labs is a separate research track that includes Member benefits without requiring Storm Spotter.</p>
+    </div>
 
-    <div class="tiles">
-      <div class="tile">
-        <span class="t-title">Guest</span>
-        <b id="tile-delay-guest">72h</b>
-        <span>No account needed. Sounding viewer and public CS-TOR models.</span>
-      </div>
-      <div class="tile">
-        <span class="t-title">Member</span>
-        <b id="tile-delay-member">72h</b>
-        <span>Free sign-up + email verification. Flight early access flag and member newsletter.</span>
-      </div>
-      <div class="tile">
-        <span class="t-title">Storm Spotter</span>
-        <b id="tile-delay-spotter">24h</b>
-        <span>Sign-up + short spotter application. 24h access to new CS-TOR routing.</span>
-      </div>
-      <div class="tile">
-        <span class="t-title">CellScope for Labs</span>
-        <b id="tile-delay-labs">2h</b>
-        <span>Sign-up + lab application &amp; verification. Datasets on request and training dives.</span>
-      </div>
+    <div class="acc-tier-grid">
+      <article class="acc-tier-card tier-guest">
+        <div class="acc-tier-top">
+          <span class="acc-tier-name">Guest</span>
+          <span class="acc-tier-req">No account</span>
+        </div>
+        <div class="acc-tier-delay">
+          <b id="tile-delay-guest">72h</b>
+          <span>routing delay</span>
+        </div>
+        <p class="acc-tier-desc">Open public access to the sounding viewer and released CS-TOR models.</p>
+        <ul class="acc-tier-perks">
+          <li>Sounding viewer</li>
+          <li>Public CS-TOR models</li>
+          <li>New model news at public release</li>
+        </ul>
+      </article>
+
+      <article class="acc-tier-card tier-member">
+        <div class="acc-tier-top">
+          <span class="acc-tier-name">Member</span>
+          <span class="acc-tier-req">Free + verify</span>
+        </div>
+        <div class="acc-tier-delay">
+          <b id="tile-delay-member">72h</b>
+          <span>routing delay</span>
+        </div>
+        <p class="acc-tier-desc">Free account with email verification. Unlocks Flight early access and updates.</p>
+        <ul class="acc-tier-perks">
+          <li>Everything in Guest</li>
+          <li>Flight early access (when available)</li>
+          <li>Member newsletter &amp; release notes</li>
+        </ul>
+      </article>
+
+      <article class="acc-tier-card tier-spotter">
+        <div class="acc-tier-top">
+          <span class="acc-tier-name">Storm Spotter</span>
+          <span class="acc-tier-req">Application</span>
+        </div>
+        <div class="acc-tier-delay">
+          <b id="tile-delay-spotter">24h</b>
+          <span>routing delay</span>
+        </div>
+        <p class="acc-tier-desc">For active storm spotters and chasers. Cuts new CS-TOR model delay to 24 hours.</p>
+        <ul class="acc-tier-perks">
+          <li>Everything in Member</li>
+          <li>24h access to new CS-TOR routing</li>
+          <li>Priority spotter review queue</li>
+        </ul>
+      </article>
+
+      <article class="acc-tier-card tier-labs">
+        <div class="acc-tier-top">
+          <span class="acc-tier-name">CellScope for Labs</span>
+          <span class="acc-tier-req">Lab verify</span>
+        </div>
+        <div class="acc-tier-delay">
+          <b id="tile-delay-labs">2h</b>
+          <span>routing delay</span>
+        </div>
+        <p class="acc-tier-desc">For academic and research teams. Near-real-time routing, archives, and training dives.</p>
+        <ul class="acc-tier-perks">
+          <li>Everything in Member</li>
+          <li>2h access &amp; immediate model news</li>
+          <li>Old CS-TOR datasets on request</li>
+          <li>Lab newsletter &amp; training dives</li>
+        </ul>
+      </article>
     </div>
 
     <div class="acc-timeline">
       <div class="acc-panel-h" style="margin-bottom:10px;padding-bottom:8px">
         <span class="mono">New CS-TOR model routing timeline</span>
-        <span class="mono">visible_at = routed_at + delay(tier)</span>
+        <span class="mono">Wait time after release</span>
       </div>
       <div id="delay-bars"></div>
     </div>
 
-    <div class="acc-tbl-wrap">
-      <table class="sk">
+    <div class="acc-matrix-wrap">
+      <table class="acc-matrix">
         <thead>
           <tr>
             <th>Capability</th>
-            <th>Guest</th>
-            <th>Member</th>
-            <th>Storm Spotter</th>
-            <th>CellScope for Labs</th>
+            <th class="col-guest">Guest</th>
+            <th class="col-member">Member</th>
+            <th class="col-spotter">Storm Spotter</th>
+            <th class="col-labs">CellScope for Labs</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Sounding viewer</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
-          <tr><td>Public CS-TOR models</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
-          <tr><td>New CS-TOR model routing</td><td class="hl">72h after routing</td><td class="hl">72h</td><td class="hl">24h</td><td class="hl">2h</td></tr>
-          <tr><td>Flight (early access, when available)</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
-          <tr><td>Member newsletter (CS-TOR updates etc.)</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
-          <tr><td>New model news</td><td class="hl">at public announcement</td><td class="hl">at public announcement</td><td class="hl">at public announcement</td><td class="y">as soon as announced</td></tr>
-          <tr><td>Old CS-TOR datasets</td><td class="n">no</td><td class="n">no</td><td class="n">no</td><td class="hl">on request, per app + verify</td></tr>
-          <tr><td>Lab newsletter, CS-TOR training dives, new methods</td><td class="n">no</td><td class="n">no</td><td class="n">no</td><td class="y">yes</td></tr>
+          <tr class="acc-matrix-group"><td colspan="5">Core Tools</td></tr>
+          <tr>
+            <td><strong>Sounding viewer</strong><span>Interactive atmospheric profile &amp; hodograph tools</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+          </tr>
+          <tr>
+            <td><strong>Public CS-TOR models</strong><span>Released baseline model outputs</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+          </tr>
+
+          <tr class="acc-matrix-group"><td colspan="5">Model Routing &amp; Early Access</td></tr>
+          <tr>
+            <td><strong>New CS-TOR model routing</strong><span>Wait time before new model runs unlock</span></td>
+            <td><span class="acc-cell-pill">72h</span></td>
+            <td><span class="acc-cell-pill">72h</span></td>
+            <td><span class="acc-cell-pill warn">24h</span></td>
+            <td><span class="acc-cell-pill ok">2h</span></td>
+          </tr>
+          <tr>
+            <td><strong>Flight</strong><span>Early access when available</span></td>
+            <td><span class="acc-cell-no">&mdash;</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+          </tr>
+
+          <tr class="acc-matrix-group"><td colspan="5">Updates &amp; Research Archives</td></tr>
+          <tr>
+            <td><strong>Member newsletter</strong><span>CS-TOR updates &amp; release notes</span></td>
+            <td><span class="acc-cell-no">&mdash;</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+          </tr>
+          <tr>
+            <td><strong>New model news</strong><span>When model announcements become visible</span></td>
+            <td><span class="acc-cell-pill">Public release</span></td>
+            <td><span class="acc-cell-pill">Public release</span></td>
+            <td><span class="acc-cell-pill">Public release</span></td>
+            <td><span class="acc-cell-pill ok">Immediate</span></td>
+          </tr>
+          <tr>
+            <td><strong>Old CS-TOR datasets</strong><span>Historical archive downloads</span></td>
+            <td><span class="acc-cell-no">&mdash;</span></td>
+            <td><span class="acc-cell-no">&mdash;</span></td>
+            <td><span class="acc-cell-no">&mdash;</span></td>
+            <td><span class="acc-cell-pill ok">On request</span></td>
+          </tr>
+          <tr>
+            <td><strong>Lab newsletter &amp; training dives</strong><span>CS-TOR calibration notes &amp; new methods</span></td>
+            <td><span class="acc-cell-no">&mdash;</span></td>
+            <td><span class="acc-cell-no">&mdash;</span></td>
+            <td><span class="acc-cell-no">&mdash;</span></td>
+            <td><span class="acc-cell-yes">&#10003; Yes</span></td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -139,22 +242,22 @@
   <section id="faq">
     <h2>How earning access works</h2>
     <p class="sub">Access tiers protect compute, prevent premature redistribution of experimental runs, and keep raw archives open to verified researchers and spotters.</p>
-    <div class="grid">
-      <div class="item">
+    <div class="acc-faq-grid">
+      <div class="acc-faq-card">
         <h3>Why are there no payments?</h3>
         <p>CellScope is an independent weather research project. Paying cannot jump the queue; every tier above Guest is earned through account verification, spotter review, or academic/research verification.</p>
       </div>
-      <div class="item">
+      <div class="acc-faq-card">
         <h3>What do applications look for?</h3>
         <p>Storm Spotter asks about your region, experience, and intended use (plus optional SKYWARN ID). CellScope for Labs asks for your institution, advisor/PI, intended research use, and public profile.</p>
       </div>
-      <div class="item">
+      <div class="acc-faq-card">
         <h3>How long do reviews and renewals take?</h3>
         <p>Applications from verified .edu or .gov emails enter a priority pre-verified queue; others undergo manual review. Labs verification expires after 12 months and can be renewed cleanly.</p>
       </div>
-      <div class="item">
-        <h3>How are delayed runs enforced?</h3>
-        <p>Every gated endpoint checks your server-side tier against <code>routed_at + delay(tier)</code>, and raw files on cstor.cellscope.live require a short-lived Ed25519 token issued for your tier.</p>
+      <div class="acc-faq-card">
+        <h3>How does delayed access work?</h3>
+        <p>Access is checked automatically on the server based on your account tier, so new model runs unlock as soon as your tier's wait window passes.</p>
       </div>
     </div>
     <p class="limits"><b>Terms &amp; verification:</b> Access tiers are manually reviewed where needed. Experimental model outputs are never for life-safety decisions or commercial redistribution.</p>

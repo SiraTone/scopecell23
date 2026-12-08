@@ -235,6 +235,13 @@
     }
     var navAcc = $('nav-account');
     if (navAcc) navAcc.href = routeHref('/account', 'account');
+    if (typeof window.__updateNavAuth === 'function') {
+      window.__updateNavAuth({
+        authenticated: S.authenticated,
+        tier: S.tier,
+        user: S.user,
+      });
+    }
   }
 
   function addLinkBtn(host, href, label, primary) {
@@ -243,6 +250,42 @@
     a.className = 'btn sm' + (primary ? ' solid' : '');
     a.textContent = label;
     host.appendChild(a);
+  }
+
+  function formatAccountAge(isoStr) {
+    if (!isoStr) return '-';
+    var created = new Date(isoStr);
+    if (isNaN(created.getTime())) return isoStr;
+    var diffMs = Math.max(0, Date.now() - created.getTime());
+    var days = Math.floor(diffMs / 86400000);
+    var joined = isoStr.slice(0, 10);
+    if (days < 1) return 'Today (joined ' + joined + ')';
+    if (days === 1) return '1 day (joined ' + joined + ')';
+    if (days < 30) return days + ' days (joined ' + joined + ')';
+    var months = Math.floor(days / 30);
+    if (months < 12) return months + (months === 1 ? ' month' : ' months') + ' (joined ' + joined + ')';
+    var years = Math.floor(days / 365);
+    var remMonths = Math.floor((days % 365) / 30);
+    var label = years + (years === 1 ? ' year' : ' years');
+    if (remMonths > 0) label += ', ' + remMonths + (remMonths === 1 ? ' month' : ' months');
+    return label + ' (joined ' + joined + ')';
+  }
+
+  function detectCurrentDevice() {
+    var ua = (navigator.userAgent || '').toLowerCase();
+    var browser = 'Web browser';
+    if (ua.indexOf('edg/') !== -1) browser = 'Edge';
+    else if (ua.indexOf('chrome/') !== -1 && ua.indexOf('chromium') === -1) browser = 'Chrome';
+    else if (ua.indexOf('firefox/') !== -1) browser = 'Firefox';
+    else if (ua.indexOf('safari/') !== -1 && ua.indexOf('chrome/') === -1) browser = 'Safari';
+
+    var os = 'Unknown OS';
+    if (ua.indexOf('windows') !== -1) os = 'Windows';
+    else if (ua.indexOf('mac os x') !== -1 || ua.indexOf('macintosh') !== -1) os = 'macOS';
+    else if (ua.indexOf('android') !== -1) os = 'Android';
+    else if (ua.indexOf('iphone') !== -1 || ua.indexOf('ipad') !== -1) os = 'iOS';
+    else if (ua.indexOf('linux') !== -1) os = 'Linux';
+    return browser + ' on ' + os;
   }
 
   function renderAccount() {
@@ -259,6 +302,7 @@
       $('acc-tier').textContent = S.tier;
       $('acc-raw-tier').textContent = S.user.account_tier || '-';
       $('acc-verified').textContent = S.verified ? 'yes' : 'no (verify email)';
+      if ($('acc-age')) $('acc-age').textContent = formatAccountAge(S.user.created_at);
       $('acc-labs-exp').textContent = S.user.labs_expires_at
         ? (S.user.labs_expires_at + (S.labs_renewal_due ? ' (renewal available)' : ''))
         : '-';
@@ -298,6 +342,144 @@
     });
     $('verify-labs-banner').hidden = !(labsVerifyNotice || initialView === 'verify-labs' || hasPendingLabsLoop);
     $('unsub-banner').hidden = !(unsubNotice || initialView === 'unsubscribe');
+  }
+
+  function renderDevices() {
+    var card = $('devices-card');
+    var list = $('devices-list');
+    if (!card || !list) return;
+    var show = S.authenticated && S.user;
+    card.hidden = !show;
+    if (!show) return;
+
+    list.textContent = '';
+    var row = document.createElement('div');
+    row.className = 'acc-device-row';
+
+    var info = document.createElement('div');
+    var title = document.createElement('div');
+    title.className = 'acc-device-title';
+    title.textContent = detectCurrentDevice();
+    var badge = document.createElement('span');
+    badge.className = 'acc-badge ok';
+    badge.textContent = 'CURRENT DEVICE';
+    title.appendChild(document.createTextNode(' '));
+    title.appendChild(badge);
+
+    var meta = document.createElement('div');
+    meta.className = 'acc-device-meta';
+    meta.textContent = 'HttpOnly session cookie · Signed in as ' + (S.user.email || 'user');
+
+    info.appendChild(title);
+    info.appendChild(meta);
+
+    var outBtn = document.createElement('button');
+    outBtn.type = 'button';
+    outBtn.className = 'btn sm';
+    outBtn.textContent = 'Log out';
+    outBtn.onclick = function () {
+      var logoutBtn = $('btn-logout');
+      if (logoutBtn) logoutBtn.click();
+    };
+
+    row.appendChild(info);
+    row.appendChild(outBtn);
+    list.appendChild(row);
+  }
+
+  function renderRankHistory() {
+    var card = $('rank-history-card');
+    var list = $('rank-history-list');
+    if (!card || !list) return;
+    var show = S.authenticated && S.user;
+    card.hidden = !show;
+    if (!show) return;
+
+    list.textContent = '';
+    var events = [];
+    if (S.user.created_at) {
+      events.push({
+        tier: 'guest',
+        title: 'Account created',
+        badge: 'GUEST',
+        date: S.user.created_at.slice(0, 10),
+        note: 'Registered ' + (S.user.email || ''),
+      });
+    }
+    if (S.verified) {
+      events.push({
+        tier: 'member',
+        title: 'Email verified',
+        badge: 'MEMBER',
+        date: (S.user.created_at || '').slice(0, 10) || 'Verified',
+        note: 'Member tier unlocked (72h CS-TOR routing + Flight early access).',
+      });
+    }
+    S.applications.forEach(function (a) {
+      var trackName = a.track === 'labs' ? 'CellScope for Labs' : 'Storm Spotter';
+      var tierKey = a.track === 'labs' ? 'labs' : 'spotter';
+      var note = a.reviewer_note ? ('Reviewer note: ' + a.reviewer_note) : '';
+      events.push({
+        tier: a.status === 'approved' ? tierKey : 'guest',
+        title: trackName + ' application (' + a.status + ')',
+        badge: a.status.toUpperCase(),
+        date: (a.decided_at || a.created_at || '').slice(0, 10),
+        note: note || ('Submitted #' + a.id),
+      });
+    });
+    if (S.user.labs_verified_at) {
+      events.push({
+        tier: 'labs',
+        title: 'Labs institutional verification',
+        badge: 'LABS',
+        date: S.user.labs_verified_at.slice(0, 10),
+        note: S.user.labs_expires_at ? ('Valid until ' + S.user.labs_expires_at.slice(0, 10)) : '',
+      });
+    }
+    events.push({
+      tier: S.tier,
+      title: 'Current effective rank',
+      badge: S.tier.toUpperCase(),
+      date: 'Active now',
+      note: 'Server-enforced tier for CS-TOR routing and gated endpoints.',
+    });
+
+    events.forEach(function (ev) {
+      var item = document.createElement('div');
+      item.className = 'acc-rank-item';
+
+      var dot = document.createElement('span');
+      dot.className = 'acc-rank-dot tier-' + ev.tier;
+
+      var body = document.createElement('div');
+      body.className = 'acc-rank-body';
+
+      var top = document.createElement('div');
+      top.className = 'acc-rank-top';
+      var ttl = document.createElement('strong');
+      ttl.textContent = ev.title;
+      var b = document.createElement('span');
+      b.className = 'acc-badge tier-' + ev.tier;
+      b.textContent = ev.badge;
+      var dt = document.createElement('span');
+      dt.className = 'mono';
+      dt.textContent = ev.date;
+      top.appendChild(ttl);
+      top.appendChild(b);
+      top.appendChild(dt);
+      body.appendChild(top);
+
+      if (ev.note) {
+        var n = document.createElement('div');
+        n.className = 'acc-dim';
+        n.textContent = ev.note;
+        body.appendChild(n);
+      }
+
+      item.appendChild(dot);
+      item.appendChild(body);
+      list.appendChild(item);
+    });
   }
 
   function renderApplications() {
@@ -581,6 +763,8 @@
         renderHeader();
         renderHeroCtas();
         renderAccount();
+        renderDevices();
+        renderRankHistory();
         renderApplications();
         renderNewsletters();
         renderDatasets();
@@ -601,6 +785,8 @@
       renderHeader();
       renderHeroCtas();
       renderAccount();
+      renderDevices();
+      renderRankHistory();
       renderApplications();
       renderNewsletters();
       renderDatasets();
