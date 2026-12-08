@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-TOR - CellScope</title>
+<meta name="description" content="CS-TOR CONUS tornado probabilities, wind and hail maps, diagnostics, and past runs.">
+<meta property="og:title" content="CS-TOR - CellScope">
+<meta property="og:description" content="CS-TOR CONUS tornado probabilities, wind and hail maps, diagnostics, and past runs.">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261207c">
+<link rel="stylesheet" href="uptime.css?v=2">
+<style>.pv-wrap{position:relative}.pv-head{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:8px}.pv-open{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--accent);text-decoration:none;transition:background .15s}.pv-open:hover{background:rgba(92,160,255,.15)}.pv{display:grid;grid-template-columns:1fr;gap:14px}.pv img{width:100%;height:auto;object-fit:contain;display:block;border:1px solid var(--rule);background:#0a1020}.pv img[hidden]{display:none}.pvbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pvbar button{background:var(--panel);color:var(--mute);border:1px solid var(--rule);padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}.pvbar button.on{color:var(--ink);border-color:var(--accent)}.sched{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}.sched div{border:1px solid var(--rule);background:var(--panel);padding:14px 16px}.sched b{display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}.sched span{font-size:1.15rem}.stale{color:#f59a1c}.vbadge{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 8px;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--accent);color:var(--ink);background:var(--panel)}.diag-box{border:1px solid var(--rule);background:var(--panel);padding:12px 16px;margin:12px 0 18px}.diag-box h3{margin:0 0 8px;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}.diag-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;font-size:.86rem}.diag-item{display:flex;align-items:baseline;gap:8px;line-height:1.4}.diag-sev{font-family:var(--mono);font-size:.7rem;font-weight:600;padding:1px 6px;border:1px solid var(--rule);flex-shrink:0}.diag-sev.high{border-color:#e05252;color:#ff8a8a}.diag-sev.mod{border-color:#f59a1c;color:#ffd08a}.diag-sev.low{border-color:var(--rule);color:var(--mute)}.arch-wall{border:1px solid var(--rule);background:var(--panel);padding:22px 24px;margin:12px 0;text-align:center}.arch-wall h3{margin:0 0 8px;font-size:1.05rem}.arch-wall .sub{margin:0 auto 14px;max-width:48ch}.pvbar button.locked{border-style:dashed;opacity:.8}@media(max-width:640px){.sched,.diag-list{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="CellScope"><img src="cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="kycast">Research</a><a href="kycast-viewer">Live model</a><a href="products" class="on" aria-current="page">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="team">Meet The Team</a><a href="access">Access</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="page" style="padding-bottom:0">
+  <p style="margin:0 0 12px"><a href="products" style="font-family:var(--mono);font-size:.82rem">&larr; All products</a></p>
+</section>
+
+<section id="cstor"><h2>CS-TOR <span class="vbadge" id="p-ver">v2.2</span></h2>
+  <p class="sub">Chance of a tornado within 25 miles of a point (F06, F12, F15), with wind and hail maps below. Experimental research model; not an official NWS or SPC forecast product. <a href="access">Access tiers &amp; early CS-TOR routing &rarr;</a></p>
+  <div class="sched">
+    <div><b>Latest run</b><span id="p-run">loading</span></div>
+    <div><b>Next run (est.)</b><span id="p-next">-</span></div>
+    <div><b>Schedule</b><span>00, 06, 12, 18Z cycles</span></div>
+  </div>
+  <div data-uptime="cstor-archive" data-label="CS-TOR tornado" data-cycles="0,6,12,18" data-since="2026-11-12T00"></div>
+  <div data-uptime="svr-archive" data-label="CS-TOR wind and hail" data-cycles="0,6,12,18"></div>
+  <p class="sub" style="font-size:.8rem;margin:-6px 0 14px">Uptime counts each scheduled run that was not published within 6 hours as downtime. Times are UTC.</p>
+  <p id="p-warn" class="stale" hidden></p>
+  <div class="pv-wrap">
+    <div class="pv-head"><a class="pv-open" href="cstor-benchmarks">v2.2 Benchmarks &rarr;</a><a class="pv-open" href="cstor-viewer">Open interactive map &rarr;</a></div>
+    <div class="pv"><img id="p-img" alt="CS-TOR tornado probability map"></div>
+  </div>
+  <div class="pvbar" id="p-bar"></div>
+  <div class="diag-box" id="p-diag">
+    <h3>Failure-Mode Diagnostics HUD</h3>
+    <div class="diag-list" id="p-diag-body">
+      <div class="diag-item"><span class="diag-sev low">HUD</span><span><b>CAP HOLD RISK</b> &mdash; Strong CIN suppression without boundary erosion</span></div>
+      <div class="diag-item"><span class="diag-sev low">HUD</span><span><b>INITIATION UNCERTAINTY</b> &mdash; Low convective initiation confidence in target corridor</span></div>
+      <div class="diag-item"><span class="diag-sev low">HUD</span><span><b>MOISTURE MIX-OUT / HIGH LCL</b> &mdash; Boundary-layer drying or elevated LCL bases</span></div>
+      <div class="diag-item"><span class="diag-sev low">HUD</span><span><b>MESSY / LINEAR MODE</b> &mdash; High-coverage linear convection with weak discrete UH</span></div>
+    </div>
+  </div>
+  <p class="sub" id="s-note" style="margin:18px 0 8px" hidden></p>
+  <div class="pvbar" id="s-bar"></div>
+</section>
+<section id="archive"><h2>Past runs</h2>
+  <p class="sub">CS-TOR v2.2 archive runs are public for everyone. Previous CS-TOR archives require a free CellScope sign-in. Pick a day, then a map.</p>
+  <div class="pvbar" id="a-days"></div>
+  <div class="pvbar" id="a-runs"></div>
+  <div class="pvbar" id="a-svr"></div>
+  <div class="arch-wall" id="a-wall" hidden>
+    <h3>Previous CS-TOR archives require sign-in</h3>
+    <p class="sub">CS-TOR v2.2 runs are public for everyone. Sign in with a free CellScope account to browse earlier CS-TOR archive runs.</p>
+    <a class="btn solid" href="account">Sign in or create free account</a>
+  </div>
+  <div class="pv"><img id="a-img" alt="Archived CS-TOR map" hidden></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>CellScope tools are automated and experimental. Don't rely on them for safety decisions. For flight planning, use an official weather briefing. For warnings and emergencies, use the National Weather Service and your local officials.</span>
+  <span>&copy; 2026 CellScope</span>
+</div></footer>
+<script src="products.js?v=11" defer></script>
+<script src="uptime.js?v=2" defer></script>
+<script src="reveal.js?v=2" defer></script>
+</body>
+</html>
