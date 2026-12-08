@@ -3,6 +3,7 @@
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
+  function on(id, ev, fn) { var el = $(id); if (el) el.addEventListener(ev, fn); }
   var body = document.body;
   var initialView = body.getAttribute('data-initial-view') || 'access';
   var actionToken = body.getAttribute('data-action-token') || '';
@@ -107,6 +108,7 @@
   var resetFlow = false;
 
   function showAuthTab(name) {
+    if (!$('form-login')) return;
     var tabs = document.querySelectorAll('[data-auth-tab]');
     Array.prototype.forEach.call(tabs, function (btn) {
       btn.classList.toggle('on', btn.getAttribute('data-auth-tab') === name);
@@ -160,15 +162,27 @@
     s.className = 'btn';
 
     if (!S.authenticated) {
-      p.href = '#account-section';
-      p.textContent = 'Sign up or log in';
-      s.href = '#tiers';
-      s.textContent = 'Compare tiers';
+      if (initialView !== 'account') {
+        p.href = routeHref('/account', 'account');
+        p.textContent = 'Sign up or log in';
+      } else {
+        p = null;
+      }
+      if (initialView !== 'access') {
+        s.href = routeHref('/access', 'access');
+        s.textContent = 'View access tiers';
+      } else {
+        s = null;
+      }
     } else if (!S.verified) {
       p.href = '#verify-banner';
       p.textContent = 'Verify email to unlock Member';
-      s.href = '#tiers';
-      s.textContent = 'Compare tiers';
+      if (initialView !== 'access') {
+        s.href = routeHref('/access', 'access');
+        s.textContent = 'View access tiers';
+      } else {
+        s = null;
+      }
     } else if (S.tier === 'admin') {
       p.href = routeHref('/admin/access', 'admin-access');
       p.textContent = 'Open Admin Queue';
@@ -182,7 +196,7 @@
         p.href = routeHref('/labs/docs', 'labs-docs');
         p.textContent = 'Open Labs Docs';
       }
-      s.href = routeHref('/account#datasets-card', 'account#datasets-card');
+      s.href = routeHref('/account', 'account');
       s.textContent = 'Dataset grants';
     } else if (S.tier === 'spotter') {
       p.href = routeHref('/account', 'account');
@@ -195,8 +209,8 @@
       s.href = routeHref('/apply/labs', 'apply-labs');
       s.textContent = 'Apply for Labs';
     }
-    ctas.appendChild(p);
-    ctas.appendChild(s);
+    if (p) ctas.appendChild(p);
+    if (s) ctas.appendChild(s);
   }
 
   function renderHeader() {
@@ -234,11 +248,13 @@
   function renderAccount() {
     var loggedIn = S.authenticated && S.user;
     var resetOnly = !!loggedIn && resetFlow;
-    $('auth-card').hidden = !!loggedIn && !resetFlow;
-    $('auth-tabs').hidden = resetOnly;
-    $('auth-title').textContent = resetOnly ? 'Reset password' : 'Sign in or create an account';
-    $('account-card').hidden = !loggedIn || resetFlow;
-    if (loggedIn) {
+    if ($('auth-card') && $('account-card')) {
+      $('auth-card').hidden = !!loggedIn && !resetFlow;
+      $('auth-tabs').hidden = resetOnly;
+      $('auth-title').textContent = resetOnly ? 'Reset password' : 'Sign in or create an account';
+      $('account-card').hidden = !loggedIn || resetFlow;
+    }
+    if (loggedIn && $('acc-email')) {
       $('acc-email').textContent = S.user.email || '-';
       $('acc-tier').textContent = S.tier;
       $('acc-raw-tier').textContent = S.user.account_tier || '-';
@@ -311,7 +327,7 @@
 
     var tbody = $('app-body');
     tbody.textContent = '';
-    $('app-empty').hidden = S.applications.length > 0;
+    if (!$('app-empty')) return; $('app-empty').hidden = S.applications.length > 0;
     $('app-tbl').hidden = S.applications.length === 0;
     S.applications.forEach(function (a) {
       var tr = document.createElement('tr');
@@ -337,7 +353,7 @@
     if (!show) return;
     var byName = {};
     S.newsletters.forEach(function (item) { byName[item.list] = !!item.subscribed; });
-    $('nl-member').checked = !!byName.member;
+    if (!$('nl-member')) return; $('nl-member').checked = !!byName.member;
     var showLab = S.tier === 'labs' || S.tier === 'admin';
     $('nl-lab-wrap').hidden = !showLab;
     $('nl-lab').checked = showLab ? !!byName.lab : false;
@@ -426,7 +442,7 @@
         sel.appendChild(opt);
       }
     });
-    $('form-ds-req').hidden = sel.options.length === 0;
+    if (!$('form-ds-req')) return; $('form-ds-req').hidden = sel.options.length === 0;
   }
 
   function loadModelDetail(modelId) {
@@ -446,7 +462,7 @@
   function renderModels() {
     var tbody = $('models-body');
     tbody.textContent = '';
-    $('models-empty').hidden = S.models.length > 0;
+    if (!$('models-empty')) return; $('models-empty').hidden = S.models.length > 0;
     $('models-tbl').hidden = S.models.length === 0;
     S.models.forEach(function (m) {
       var tr = document.createElement('tr');
@@ -486,7 +502,7 @@
   function renderAnnouncements() {
     var host = $('ann-list');
     host.textContent = '';
-    $('ann-empty').hidden = S.announcements.length > 0;
+    if (!$('ann-empty')) return; $('ann-empty').hidden = S.announcements.length > 0;
     S.announcements.forEach(function (a) {
       var box = document.createElement('div');
       box.className = 'acc-msg';
@@ -647,7 +663,7 @@
     });
   });
 
-  $('form-login').addEventListener('submit', function (e) {
+  on('form-login', 'submit', function (e) {
     e.preventDefault();
     verifiedNotice = false;
     labsVerifyNotice = false;
@@ -666,7 +682,7 @@
     });
   });
 
-  $('form-signup').addEventListener('submit', function (e) {
+  on('form-signup', 'submit', function (e) {
     e.preventDefault();
     setMsg($('auth-msg'), '');
     api('POST', '/api/access/signup', {
@@ -684,7 +700,7 @@
     });
   });
 
-  $('form-reset-req').addEventListener('submit', function (e) {
+  on('form-reset-req', 'submit', function (e) {
     e.preventDefault();
     setMsg($('auth-msg'), '');
     api('POST', '/api/access/password-reset/request', {
@@ -698,7 +714,7 @@
     });
   });
 
-  $('form-reset-confirm').addEventListener('submit', function (e) {
+  on('form-reset-confirm', 'submit', function (e) {
     e.preventDefault();
     setMsg($('auth-msg'), '');
     api('POST', '/api/access/password-reset/confirm', {
@@ -718,7 +734,7 @@
     });
   });
 
-  $('btn-reset-pw').addEventListener('click', function () {
+  on('btn-reset-pw', 'click', function () {
     setMsg($('account-msg'), '');
     api('POST', '/api/access/password-reset/request', {
       email: S.user.email,
@@ -733,7 +749,7 @@
     });
   });
 
-  $('btn-logout').addEventListener('click', function () {
+  on('btn-logout', 'click', function () {
     resetFlow = false;
     verifiedNotice = false;
     labsVerifyNotice = false;
@@ -746,11 +762,11 @@
     });
   });
 
-  $('btn-verify-submit').addEventListener('click', function () {
+  on('btn-verify-submit', 'click', function () {
     verifyTokenSubmit($('manual-verify-token').value);
   });
 
-  $('btn-resend-verify').addEventListener('click', function () {
+  on('btn-resend-verify', 'click', function () {
     api('POST', '/api/access/resend-verification', {}).then(function (j) {
       setMsg($('verify-msg'), j.message || 'Verification email sent.', 'ok');
     }).catch(function (err) {
@@ -759,11 +775,11 @@
     });
   });
 
-  $('btn-labs-verify-submit').addEventListener('click', function () {
+  on('btn-labs-verify-submit', 'click', function () {
     verifyLabsSubmit($('labs-verify-token').value);
   });
 
-  $('btn-mint-archive').addEventListener('click', function () {
+  on('btn-mint-archive', 'click', function () {
     var box = $('archive-token-box');
     api('POST', '/api/access/archive-token', {}).then(function (j) {
       S.archive_token = j.token;
@@ -776,7 +792,7 @@
     });
   });
 
-  $('btn-nl-save').addEventListener('click', function () {
+  on('btn-nl-save', 'click', function () {
     var payload = { member: $('nl-member').checked };
     if (S.tier === 'labs' || S.tier === 'admin') {
       payload.lab = $('nl-lab').checked;
@@ -790,7 +806,7 @@
     });
   });
 
-  $('form-ds-req').addEventListener('submit', function (e) {
+  on('form-ds-req', 'submit', function (e) {
     e.preventDefault();
     setMsg($('ds-msg'), '');
     api('POST', '/api/labs/datasets/request', {
@@ -806,7 +822,7 @@
     });
   });
 
-  $('btn-refresh').addEventListener('click', function () {
+  on('btn-refresh', 'click', function () {
     refreshAll();
   });
 
@@ -831,7 +847,7 @@
   };
 
   if (initialView === 'reset' && actionToken) {
-    $('reset-token').value = actionToken;
+    if ($('reset-token')) $('reset-token').value = actionToken;
     resetFlow = true;
     showAuthTab('reset-confirm');
   } else if (initialView === 'verify' && actionToken) {
