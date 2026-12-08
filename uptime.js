@@ -18,16 +18,25 @@
     return null;
   }
 
+  async function getLatest(branch) {
+    try {
+      const r = await fetch('/data/' + branch + '/latest.json?t=' + Math.floor(Date.now() / 60000));
+      if (r.ok) return await r.json();
+    } catch (e) {}
+    return null;
+  }
+
   function buildDays(runs, cycles, startIso, now) {
-    const have = new Set(runs.map((r) => r.run_utc.slice(0, 13)));
+    const runTimes = runs.map((r) => Date.parse(r.run_utc)).filter(Number.isFinite);
     const cycMin = 1440 / cycles.length;
+    const halfCyc = (cycMin / 2) * 60e3;
     const today = iso(now), days = [];
     for (let d = Date.parse(startIso); iso(d) <= today; d += DAY) {
       const date = iso(d); let down = 0; const incidents = [];
       cycles.forEach((c) => {
         const t = d + c * 3600e3;
         if (t + GRACE_H * 3600e3 > now) return;            // not due yet
-        if (!have.has(new Date(t).toISOString().slice(0, 13))) {
+        if (!runTimes.some((rt) => rt >= t - halfCyc && rt < t + halfCyc)) {
           down += cycMin;
           incidents.push({ title: String(c).padStart(2, '0') + 'Z run not published', minutes: cycMin });
         }
@@ -97,9 +106,15 @@
     const label = host.dataset.label, cycles = host.dataset.cycles.split(',').map(Number);
     host.className = 'sbars loading';
     host.innerHTML = '<div class="sbars-head"><span class="sbars-name">' + label + '</span><span class="sbars-state">Loading</span></div><div class="sbars-grid">' + '<div class="sbars-bar"></div>'.repeat(60) + '</div>';
-    const idx = await getIndex(host.dataset.uptime);
-    if (!idx || !idx.length) { host.className = 'sbars'; host.innerHTML = '<div class="sbars-head"><span class="sbars-name">' + label + '</span><span class="sbars-state">Uptime history unavailable</span></div>'; return; }
-    const runs = host.dataset.since ? idx.filter((r) => r.run_utc >= host.dataset.since) : idx;
+    const [idx, latest] = await Promise.all([
+      getIndex(host.dataset.uptime),
+      host.dataset.latest ? getLatest(host.dataset.latest) : Promise.resolve(null),
+    ]);
+    const combined = (Array.isArray(idx) ? idx.slice() : []);
+    if (latest && latest.run_utc) combined.push({ run_utc: latest.run_utc });
+    if (!combined.length) { host.className = 'sbars'; host.innerHTML = '<div class="sbars-head"><span class="sbars-name">' + label + '</span><span class="sbars-state">Uptime history unavailable</span></div>'; return; }
+    const runs = host.dataset.since ? combined.filter((r) => r.run_utc >= host.dataset.since) : combined;
+    if (!runs.length) { host.className = 'sbars'; host.innerHTML = '<div class="sbars-head"><span class="sbars-name">' + label + '</span><span class="sbars-state">Uptime history unavailable</span></div>'; return; }
     const start = runs.map((r) => r.run_utc).sort()[0].slice(0, 10);
     render(host, label, buildDays(runs, cycles, start, Date.now()), 'A day counts as down for each scheduled run that was not published within ' + GRACE_H + ' hours. Times are UTC.');
   });
