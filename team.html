@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet The Team - CellScope</title>
+<meta name="description" content="Meet the people behind CellScope.">
+<meta property="og:title" content="Meet The Team - CellScope">
+<meta property="og:description" content="Meet the people behind CellScope.">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261207b">
+<style>
+.team-stack{display:grid;grid-template-columns:1fr;gap:16px;margin-top:28px}
+button.team-card{display:flex;align-items:center;gap:24px;width:100%;padding:24px;border:1px solid var(--rule);background:var(--panel);border-radius:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s ease,transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease}
+button.team-card:hover,button.team-card:focus-visible{border-color:var(--accent);transform:translateY(-3px) scale(1.012);box-shadow:0 14px 30px -12px rgba(0,0,0,.7),0 0 0 1px rgba(59,130,246,.2);outline:none}
+@media(prefers-reduced-motion:reduce){button.team-card{transition:none}button.team-card:hover,button.team-card:focus-visible{transform:none}}
+button.team-card.featured{border-color:rgba(59,130,246,.45);background:linear-gradient(135deg,rgba(59,130,246,.08),var(--panel) 55%)}
+button.team-card.featured:hover,button.team-card.featured:focus-visible{border-color:var(--accent)}
+.team-avatar{width:112px;height:112px;flex:0 0 112px;border-radius:12px;border:1px solid var(--rule);overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.team-card.featured .team-avatar{width:136px;height:136px;flex-basis:136px}
+.team-avatar img{width:100%;height:100%;display:block;object-fit:cover;object-position:center top}
+.team-avatar.logo img{padding:16px;object-fit:contain;object-position:center}
+.team-info{flex:1;min-width:0}
+.team-info .role{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.team-info h2{margin:0 0 8px;font-size:1.5rem}
+.team-card.featured .team-info h2{font-size:1.85rem}
+.team-info .go{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.team-anon{padding:24px;border:1px dashed var(--rule);background:var(--panel);border-radius:12px}
+.team-anon .role{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.team-anon h2{margin:0 0 6px;font-size:1.35rem}
+.team-anon p{margin:0;color:var(--mute);font-size:.98rem}
+
+dialog.member-modal{max-width:680px;width:calc(100% - 32px);padding:0;border:1px solid var(--rule);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.75)}
+dialog.member-modal::backdrop{background:rgba(5,7,13,.78);backdrop-filter:blur(4px)}
+.modal-head{display:flex;align-items:center;gap:18px;padding:22px 24px;border-bottom:1px solid var(--rule);position:relative}
+.modal-head .team-avatar{width:76px;height:76px;flex:0 0 76px}
+.modal-head .role{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.modal-head h2{margin:0;font-size:1.55rem}
+.modal-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--mute);font-size:1.2rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{color:var(--ink);border-color:var(--accent)}
+.modal-body{padding:22px 24px 26px}
+.modal-summary{margin:0 0 18px;color:var(--mute);font-size:.98rem}
+.modal-label{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.pos-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pos-item{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:inherit;text-decoration:none;text-align:left;font:inherit;transition:border-color .15s ease,transform .15s ease}
+.pos-item-text{min-width:0}
+.pos-item b{display:block;font-size:.98rem;margin-bottom:2px}
+.pos-item span{display:block;color:var(--mute);font-size:.9rem;line-height:1.5}
+.pos-arrow{flex:0 0 auto;font-family:var(--mono);font-size:.9rem;color:var(--accent);transition:transform .15s ease}
+a.pos-link:hover,a.pos-link:focus-visible,button.pos-toggle:hover,button.pos-toggle:focus-visible{border-color:var(--accent);transform:translateY(-1px);outline:none;cursor:pointer}
+a.pos-link:hover .pos-arrow{transform:translateX(2px)}
+
+/* Focused pop-out overlay with blurred backdrop & SVG fan-out lines */
+.branch-overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,7,13,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.branch-overlay[hidden]{display:none}
+.branch-stage{max-width:660px;width:100%;animation:popIn .22s cubic-bezier(.22,1,.36,1)}
+@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.branch-stage{animation:none}}
+.branch-parent{position:relative;padding:20px 48px 20px 22px;border:1px solid rgba(59,130,246,.6);border-radius:12px;background:var(--panel);box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 0 1px rgba(59,130,246,.18)}
+.branch-parent .role{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.branch-parent h3{margin:0 0 4px;font-family:var(--serif);font-size:1.35rem}
+.branch-parent p{margin:0;color:var(--mute);font-size:.95rem}
+.branch-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--mute);font-size:1.15rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.branch-close:hover{color:var(--ink);border-color:var(--accent)}
+.branch-lines{display:block;width:100%;height:56px;overflow:visible;position:relative;z-index:2;pointer-events:none}
+.branch-lines path{fill:none;stroke:rgba(59,130,246,.45);stroke-width:1.75;transition:stroke .18s ease,stroke-width .18s ease,opacity .18s ease,filter .18s ease}
+.branch-lines circle{fill:var(--accent);stroke:var(--bg);stroke-width:2;transition:transform .18s cubic-bezier(.22,1,.36,1),opacity .18s ease,filter .18s ease}
+.branch-stage[data-hover] .branch-lines path{opacity:.3}
+.branch-stage[data-hover] .branch-lines circle[data-idx]{opacity:.35}
+.branch-stage[data-hover="0"] .branch-lines path[data-idx="0"],
+.branch-stage[data-hover="1"] .branch-lines path[data-idx="1"],
+.branch-stage[data-hover="2"] .branch-lines path[data-idx="2"]{opacity:1;stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 6px rgba(59,130,246,.65))}
+.branch-stage[data-hover="0"] .branch-lines circle[data-idx="0"],
+.branch-stage[data-hover="1"] .branch-lines circle[data-idx="1"],
+.branch-stage[data-hover="2"] .branch-lines circle[data-idx="2"]{opacity:1;transform:translateY(-3px);filter:drop-shadow(0 0 6px rgba(59,130,246,.85))}
+.branch-stage[data-hover] .branch-lines circle[data-hub]{filter:drop-shadow(0 0 6px rgba(59,130,246,.85))}
+.branch-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.branch-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:15px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--panel);text-decoration:none;color:inherit;box-shadow:0 16px 40px rgba(0,0,0,.55);transition:border-color .18s ease,transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s ease}
+.branch-card:hover,.branch-card:focus-visible{border-color:var(--accent);transform:translateY(-3px) scale(1.02);box-shadow:0 20px 44px rgba(0,0,0,.7),0 0 0 1px rgba(59,130,246,.22);outline:none}
+.branch-card b{display:block;font-size:1rem;margin-bottom:3px}
+.branch-card small{display:block;color:var(--mute);font-size:.84rem;line-height:1.4}
+.branch-card span{font-family:var(--mono);font-size:.76rem;color:var(--accent)}
+
+@media(max-width:640px){
+  button.team-card{flex-direction:column;align-items:flex-start;gap:16px}
+  .team-avatar,.team-card.featured .team-avatar{width:96px;height:96px;flex-basis:auto}
+  .branch-lines{display:none}
+  .branch-cards{grid-template-columns:1fr;margin-top:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="CellScope"><img src="cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="kycast">Research</a><a href="kycast-viewer">Live model</a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="team" class="on" aria-current="page">Meet The Team</a><a href="access">Access</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="page">
+  <h1>Meet The Team</h1>
+  <p class="lede" style="max-width:52ch">The people behind CellScope. Click a member to see their positions.</p>
+
+  <div class="team-stack">
+    <button type="button" class="team-card featured" data-member="james">
+      <div class="team-avatar">
+        <img src="james-rothwell.jpg?v=2" alt="James Rothwell">
+      </div>
+      <div class="team-info">
+        <div class="role">Founder &amp; CEO</div>
+        <h2>James Rothwell</h2>
+        <span class="go">About &amp; positions &rarr;</span>
+      </div>
+    </button>
+
+    <button type="button" class="team-card" data-member="brandon">
+      <div class="team-avatar logo">
+        <img src="cellscope-mark.svg" alt="CellScope logo">
+      </div>
+      <div class="team-info">
+        <div class="role">Co-Founder</div>
+        <h2>Brandon L.</h2>
+        <span class="go">About &amp; positions &rarr;</span>
+      </div>
+    </button>
+
+    <article class="team-anon">
+      <div class="role">Core Team</div>
+      <h2>3 Anonymous Members</h2>
+      <p>Three other members of the CellScope team wish to remain anonymous.</p>
+    </article>
+  </div>
+</section>
+</main>
+
+<dialog id="member-modal" class="member-modal" aria-labelledby="m-name">
+  <div class="modal-head">
+    <div id="m-avatar" class="team-avatar">
+      <img id="m-img" src="" alt="">
+    </div>
+    <div>
+      <div id="m-role" class="role"></div>
+      <h2 id="m-name"></h2>
+    </div>
+    <button type="button" class="modal-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="modal-body">
+    <p id="m-summary" class="modal-summary"></p>
+    <div class="modal-label">Positions &amp; Focus Areas</div>
+    <ul id="m-positions" class="pos-list"></ul>
+  </div>
+
+  <div id="branch-overlay" class="branch-overlay" hidden>
+    <div class="branch-stage" role="region" aria-labelledby="b-title">
+      <div class="branch-parent">
+        <div class="role">Focus Area</div>
+        <h3 id="b-title"></h3>
+        <p id="b-desc"></p>
+        <button type="button" id="b-close" class="branch-close" aria-label="Close">&times;</button>
+      </div>
+      <svg class="branch-lines" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true">
+        <path data-idx="0" d="M300 0 C300 28 96 28 96 56"/>
+        <path data-idx="1" d="M300 0 L300 56"/>
+        <path data-idx="2" d="M300 0 C300 28 504 28 504 56"/>
+        <circle data-hub cx="300" cy="0" r="4.5"/>
+        <circle data-idx="0" cx="96" cy="56" r="4.5"/>
+        <circle data-idx="1" cx="300" cy="56" r="4.5"/>
+        <circle data-idx="2" cx="504" cy="56" r="4.5"/>
+      </svg>
+      <div id="b-cards" class="branch-cards"></div>
+    </div>
+  </div>
+</dialog>
+
+<footer><div class="wrap">
+  <span>CellScope tools are automated and experimental. Don't rely on them for safety decisions. For flight planning, use an official weather briefing. For warnings and emergencies, use the National Weather Service and your local officials.</span>
+  <span>&copy; 2026 CellScope</span>
+</div></footer>
+<script>
+(function(){
+  var members = {
+    james: {
+      name: "James Rothwell",
+      role: "Founder & CEO",
+      img: "james-rothwell.jpg?v=2",
+      alt: "James Rothwell",
+      logo: false,
+      summary: "Leads CellScope's weather modeling, pretraining, and meteorological research.",
+      positions: [
+        { title: "Weather Model Pretraining", desc: "Pretraining and developing CellScope's core weather models." },
+        {
+          title: "KyCast & Nowcasting",
+          desc: "1–3 day severe weather forecasts, probability calibration, and 0–2 hour nowcasting.",
+          links: [
+            { title: "KyCast Research", desc: "Model architecture & held-out verification.", href: "kycast" },
+            { title: "Live Model", desc: "Interactive 1–3 day severe weather viewer.", href: "kycast-viewer" },
+            { title: "Nowcast", desc: "0–2 hour short-range storm nowcasting.", href: "kycast-nowcast" }
+          ]
+        },
+        { title: "CS-TOR", desc: "Tornado, wind, and hail probability forecasting (HRRR / REFS / Nadocast weights).", href: "products#cstor" },
+        { title: "Forecasting Tools & Sounding Analysis", desc: "Hodographs, SoundLab, and severe weather analysis tools.", href: "forecasting-tools" },
+        {
+          title: "StormSim, Flight & FRED",
+          desc: "Weather simulation, aviation weather awareness, and automated SPC outlook briefings.",
+          links: [
+            { title: "StormSim", desc: "Interactive storm & weather simulation.", href: "https://wxsim.cellscope.live/" },
+            { title: "Flight", desc: "Aviation weather awareness (in development).", href: "flight" },
+            { title: "FRED", desc: "24/7 live weather chat bot on YouTube.", href: "fred" }
+          ]
+        },
+        { title: "Verification & Case Studies", desc: "Severe weather post-mortems, held-out scoring, and open forecast verification.", href: "case-studies" }
+      ]
+    },
+    brandon: {
+      name: "Brandon L.",
+      role: "Co-Founder",
+      img: "cellscope-mark.svg",
+      alt: "CellScope logo",
+      logo: true,
+      summary: "Specializes in the server and infrastructure technology powering CellScope.",
+      positions: [
+        { title: "Server & Infrastructure Engineering", desc: "Building and maintaining the servers and compute infrastructure behind CellScope." },
+        { title: "Automated Pipeline & Uptime", desc: "Keeping scheduled model runs, data ingestion, and live viewers online and reliable." },
+        { title: "Systems & Platform Architecture", desc: "Backend services, storage, networking, and deployment across CellScope's web and forecast stack." }
+      ]
+    }
+  };
+
+  var modal = document.getElementById("member-modal");
+  var mAvatar = document.getElementById("m-avatar");
+  var mImg = document.getElementById("m-img");
+  var mRole = document.getElementById("m-role");
+  var mName = document.getElementById("m-name");
+  var mSummary = document.getElementById("m-summary");
+  var mPositions = document.getElementById("m-positions");
+
+  var overlay = document.getElementById("branch-overlay");
+  var bStage = overlay.querySelector(".branch-stage");
+  var bTitle = document.getElementById("b-title");
+  var bDesc = document.getElementById("b-desc");
+  var bCards = document.getElementById("b-cards");
+  var bClose = document.getElementById("b-close");
+
+  function makeText(p) {
+    var wrap = document.createElement("div");
+    wrap.className = "pos-item-text";
+    var b = document.createElement("b");
+    b.textContent = p.title;
+    var span = document.createElement("span");
+    span.textContent = p.desc;
+    wrap.appendChild(b);
+    wrap.appendChild(span);
+    return wrap;
+  }
+
+  function openBranches(p) {
+    bTitle.textContent = p.title;
+    bDesc.textContent = p.desc;
+    bCards.innerHTML = "";
+    bStage.removeAttribute("data-hover");
+    p.links.forEach(function(lk, idx){
+      var a = document.createElement("a");
+      a.className = "branch-card";
+      a.href = lk.href;
+      var top = document.createElement("div");
+      var b = document.createElement("b");
+      b.textContent = lk.title;
+      var sm = document.createElement("small");
+      sm.textContent = lk.desc;
+      top.appendChild(b);
+      top.appendChild(sm);
+      a.appendChild(top);
+      a.addEventListener("mouseenter", function(){ bStage.setAttribute("data-hover", String(idx)); });
+      a.addEventListener("focus", function(){ bStage.setAttribute("data-hover", String(idx)); });
+      a.addEventListener("mouseleave", function(){ bStage.removeAttribute("data-hover"); });
+      a.addEventListener("blur", function(){ bStage.removeAttribute("data-hover"); });
+      bCards.appendChild(a);
+    });
+    overlay.hidden = false;
+  }
+
+  function closeBranches() {
+    overlay.hidden = true;
+  }
+
+  document.querySelectorAll("button.team-card[data-member]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var data = members[btn.getAttribute("data-member")];
+      if (!data) return;
+      closeBranches();
+      mImg.src = data.img;
+      mImg.alt = data.alt;
+      mAvatar.className = "team-avatar" + (data.logo ? " logo" : "");
+      mRole.textContent = data.role;
+      mName.textContent = data.name;
+      mSummary.textContent = data.summary;
+      mPositions.innerHTML = "";
+
+      data.positions.forEach(function(p){
+        var li = document.createElement("li");
+
+        if (p.links && p.links.length) {
+          var toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "pos-item pos-toggle";
+          toggle.appendChild(makeText(p));
+          var arrow = document.createElement("span");
+          arrow.className = "pos-arrow";
+          arrow.textContent = "↗";
+          toggle.appendChild(arrow);
+          toggle.addEventListener("click", function(){
+            openBranches(p);
+          });
+          li.appendChild(toggle);
+        } else if (p.href) {
+          var link = document.createElement("a");
+          link.className = "pos-item pos-link";
+          link.href = p.href;
+          link.appendChild(makeText(p));
+          var arrow = document.createElement("span");
+          arrow.className = "pos-arrow";
+          arrow.textContent = "→";
+          link.appendChild(arrow);
+          li.appendChild(link);
+        } else {
+          var box = document.createElement("div");
+          box.className = "pos-item";
+          box.appendChild(makeText(p));
+          li.appendChild(box);
+        }
+
+        mPositions.appendChild(li);
+      });
+
+      modal.showModal();
+    });
+  });
+
+  bClose.addEventListener("click", closeBranches);
+  overlay.addEventListener("click", function(e){
+    if (e.target === overlay) closeBranches();
+  });
+
+  modal.querySelector(".modal-close").addEventListener("click", function(){
+    closeBranches();
+    modal.close();
+  });
+
+  modal.addEventListener("click", function(e){
+    if (e.target === modal) {
+      closeBranches();
+      modal.close();
+    }
+  });
+
+  modal.addEventListener("cancel", function(e){
+    if (!overlay.hidden) {
+      e.preventDefault();
+      closeBranches();
+    }
+  });
+})();
+</script>
+<script src="reveal.js?v=2" defer></script>
+</body>
+</html>
