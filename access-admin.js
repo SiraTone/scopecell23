@@ -357,9 +357,18 @@
       c0.textContent = '#' + u.id;
       var c1 = document.createElement('td');
       c1.textContent = u.email;
+      var cStatus = document.createElement('td');
+      cStatus.className = 'nowrap';
+      var stBadge = document.createElement('span');
+      stBadge.className = u.disabled ? 'acc-badge warn' : 'acc-badge';
+      stBadge.textContent = u.disabled ? 'BANNED' : 'ACTIVE';
+      cStatus.appendChild(stBadge);
       var c2 = document.createElement('td');
       c2.className = 'nowrap';
       c2.textContent = u.effective_tier + ' (raw:' + u.tier + ')';
+      var cSigned = document.createElement('td');
+      cSigned.className = 'nowrap';
+      cSigned.textContent = u.created_at || '-';
       var c3 = document.createElement('td');
       c3.className = 'nowrap';
       c3.textContent = u.labs_expires_at || '-';
@@ -387,6 +396,7 @@
         api('POST', '/api/access/admin/users/' + u.id + '/tier', {
           tier: sel.value,
           verified: !!verCb.checked,
+          disabled: !!u.disabled,
           renew_labs: sel.value === 'labs',
         }).then(function () {
           setMsg($('admin-users-msg'), 'Updated user #' + u.id + ' tier=' + sel.value, 'ok');
@@ -395,13 +405,37 @@
           setMsg($('admin-users-msg'), err.message, 'err');
         });
       });
+      var banBtn = document.createElement('button');
+      banBtn.type = 'button';
+      banBtn.className = 'btn sm';
+      banBtn.textContent = u.disabled ? 'Unban' : 'Ban';
+      banBtn.setAttribute('data-user-ban', String(u.id));
+      banBtn.addEventListener('click', function () {
+        var nextDisabled = !u.disabled;
+        if (nextDisabled && !window.confirm('Ban ' + u.email + '? This will immediately revoke their sessions and block login.')) {
+          return;
+        }
+        api('POST', '/api/access/admin/users/' + u.id + '/tier', {
+          tier: u.tier,
+          verified: !!u.verified,
+          disabled: nextDisabled,
+        }).then(function () {
+          setMsg($('admin-users-msg'), (nextDisabled ? 'Banned ' : 'Unbanned ') + u.email + '.', 'ok');
+          return loadAll();
+        }).catch(function (err) {
+          setMsg($('admin-users-msg'), err.message, 'err');
+        });
+      });
       row.appendChild(sel);
       row.appendChild(verCb);
       row.appendChild(btn);
+      row.appendChild(banBtn);
       c4.appendChild(row);
       tr.appendChild(c0);
       tr.appendChild(c1);
+      tr.appendChild(cStatus);
       tr.appendChild(c2);
+      tr.appendChild(cSigned);
       tr.appendChild(c3);
       tr.appendChild(c4);
       tbody.appendChild(tr);
