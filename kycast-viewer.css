@@ -11,6 +11,10 @@ button, select, input { font: inherit; color: inherit; }
 .muted { color: var(--muted); }
 .hidden { display: none !important; }
 
+.site-bar { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding: 6px 16px; background: #070b12; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.site-bar a { color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 6px; white-space: nowrap; transition: color .15s ease, background-color .15s ease; }
+.site-bar a:hover { color: var(--text); background: rgba(255,255,255,.06); }
+.site-bar a.on { color: var(--text); background: rgba(59,130,246,.16); box-shadow: inset 0 0 0 1px rgba(59,130,246,.35); }
 #top { height: 48px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 16px; background: #0d1520; border-bottom: 1px solid var(--line); }
 #brand { display: flex; align-items: center; gap: 9px; }
 #brand .mark { width: 22px; height: 22px; border-radius: 6px; background:

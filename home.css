@@ -1,7 +1,7 @@
 /* Home (research-lab landing) */
 body.home .wrap{max-width:1120px}
 body.home header{border-bottom:0;position:absolute;left:0;right:0;z-index:5}
-body.home header .wrap{height:76px}
+body.home header .wrap{max-width:1280px;min-height:76px;height:auto}
 .h-hero{position:relative;overflow:hidden;padding:200px 0 120px;background:
   radial-gradient(900px 520px at 78% 12%,rgba(59,130,246,.22),transparent 70%),
   radial-gradient(700px 480px at 12% 90%,rgba(34,197,94,.10),transparent 70%),var(--bg)}
