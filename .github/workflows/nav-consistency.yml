@@ -1,0 +1,16 @@
+name: Navigation consistency check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-nav:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Verify site-wide navigation consistency
+        run: python3 scripts/sync-nav.py --check

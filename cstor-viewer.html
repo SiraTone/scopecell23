@@ -4,60 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CS-TOR v2.2 Interactive Viewer - CellScope</title>
-<meta name="description" content="Interactive CONUS viewer for CS-TOR v2.2 tornado probabilities with SPC outlooks and NWS warnings.">
+<meta name="description" content="CS-TOR v2.2 tornado probability maps for the continental US, with an interactive map showing SPC outlooks and NWS warnings.">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="kycast-viewer.css?v=4">
-<style>
-  .lead-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-  .lead-row button{flex:1;min-width:72px;background:var(--bg);color:var(--muted);border:1px solid var(--line);padding:6px 8px;border-radius:6px;font:600 12px var(--mono);cursor:pointer}
-  .lead-row button.on{color:var(--ink);border-color:var(--accent);background:rgba(92,160,255,.14)}
-  .cstor-leg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:11.5px var(--mono);color:var(--muted)}
-  .cstor-leg i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-right:3px}
-  .diag-mini{font-size:12px;line-height:1.45;color:var(--muted)}
-  .diag-mini div{margin-top:4px}
-  .diag-mini b{color:var(--ink)}
-  #staticView{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0b0e14;overflow:auto;padding:8px}
-  #staticView img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;border:1px solid var(--line)}
-  body.static #staticView{display:flex}
-  body.static #map,body.static #legend{display:none}
-  .view-row{display:flex;gap:6px;margin-top:8px}
-  .view-row button{flex:1;background:var(--bg);color:var(--muted);border:1px solid var(--line);padding:6px 8px;border-radius:6px;font:600 12px var(--sans);cursor:pointer}
-  .view-row button.on{color:var(--ink);border-color:var(--accent);background:rgba(92,160,255,.14)}
-  .warn-note{font-size:11.5px;color:var(--muted);margin-top:4px}
-</style>
+<link rel="stylesheet" href="kycast-viewer.css?v=6">
+<link rel="stylesheet" href="cstor-viewer.css?v=11">
 </head>
 <body>
-<nav class="site-bar" aria-label="Site navigation"><a href="kycast">Research</a><a href="kycast-viewer">Live model</a><a href="products" class="on" aria-current="page">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="team">Meet The Team</a><a href="access">Access</a></nav>
-<header id="top">
-  <div id="brand"><span class="mark"></span><b>CS-TOR v2.2</b><i>CONUS tornado forecast viewer</i></div>
-  <nav id="views"><a class="on" href="cstor-viewer">Interactive map</a><a href="cstor">CS-TOR</a><a href="products">Products</a><a href="kycast-viewer">KyCast</a></nav>
-  <a id="home" href="/" style="font-size:12.5px;color:var(--muted);text-decoration:none">CellScope home</a>
-  <button id="sideBtn" type="button" aria-controls="side">Layers</button>
+<nav class="site-bar" aria-label="Site navigation"><a href="kycast" class="kc-disc">KyCast <em>Discontinued</em></a><a href="products" class="on" aria-current="page">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="team">Meet The Team</a><a href="access">Access</a></nav>
+<header class="cs-head">
+  <div class="cs-title">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>CS-TOR v2.2</h1>
+      <p>6-hour tornado probability for the continental US</p>
+    </div>
+  </div>
+  <div id="runInfo">Loading latest run...</div>
+  <div class="cs-tools">
+    <button type="button" id="archBtn" class="cs-ghost" aria-controls="arch" aria-expanded="false">Archive</button>
+    <a class="cs-link" href="cstor">About CS-TOR</a>
+    <button id="sideBtn" type="button" aria-controls="side" aria-expanded="false">Layers</button>
+  </div>
 </header>
-<div id="banner"><b>EXPERIMENTAL - NOT AN OFFICIAL FORECAST - NOT FOR SAFETY DECISIONS</b><span>For warnings use the National Weather Service.</span></div>
+<div id="banner"><b>Experimental research model. Not an official forecast and not for safety decisions.</b><span>For warnings, use the National Weather Service.</span></div>
 <div id="app">
   <aside id="side">
     <div class="card">
-      <h3>Forecast lead</h3>
-      <div id="runInfo" class="muted">Loading latest run...</div>
-      <div class="lead-row" id="leadBtns"></div>
-      <div class="view-row" id="viewRow"><button type="button" id="vwStatic" class="on">Contour map</button><button type="button" id="vwLive">Interactive</button></div>
-    </div>
-
-    <div class="card">
       <h3>Layers</h3>
       <div class="layer">
-        <label class="sw"><input type="checkbox" id="lyTor" checked><span></span>CS-TOR v2.2 Tornado Prob</label>
-        <input type="range" id="opTor" min="10" max="100" value="82" title="opacity">
+        <label class="sw"><input type="checkbox" id="lyTor" checked><span></span>CS-TOR tornado probability</label>
+        <input type="range" id="opTor" min="10" max="100" value="82" title="Opacity">
       </div>
       <div class="layer">
-        <label class="sw"><input type="checkbox" id="lyWarn" checked><span></span>NWS Warnings &amp; Watches</label>
-        <input type="range" id="opWarn" min="10" max="100" value="80" title="opacity">
+        <label class="sw"><input type="checkbox" id="lyWarn" checked><span></span>NWS warnings and watches</label>
+        <input type="range" id="opWarn" min="10" max="100" value="80" title="Opacity">
         <div class="warn-note" id="warnInfo">Loading active NWS alerts...</div>
       </div>
       <hr>
@@ -70,7 +55,7 @@
     <div class="card" id="spcCard">
       <h3>SPC outlook <span class="tag">NWS</span></h3>
       <div class="spcrow">
-        <button id="spcPrev" type="button" title="previous outlook" aria-label="previous outlook">&#9664;</button>
+        <button id="spcPrev" type="button" title="Previous outlook" aria-label="Previous outlook">&#9664;</button>
         <select id="spcSel" aria-label="SPC outlook">
           <option value="">Off</option>
           <optgroup label="Day 1">
@@ -90,30 +75,47 @@
             <option value="day3otlk_prob">Day 3 - Severe probability</option>
           </optgroup>
         </select>
-        <button id="spcNext" type="button" title="next outlook" aria-label="next outlook">&#9654;</button>
+        <button id="spcNext" type="button" title="Next outlook" aria-label="Next outlook">&#9654;</button>
       </div>
-      <div class="oprow"><span>Opacity</span><input type="range" id="opSpc" min="10" max="100" value="60" title="opacity"></div>
+      <div class="oprow"><span>Opacity</span><input type="range" id="opSpc" min="10" max="100" value="60" title="Opacity"></div>
       <div id="spcKey"></div>
       <div id="spcInfo" class="muted">Choose an outlook to draw it on the map.</div>
     </div>
 
     <div class="card">
-      <h3>Failure-Mode Diagnostics HUD</h3>
+      <h3>Failure-mode flags</h3>
       <div class="diag-mini" id="diagBox">
-        <div><b>CAP HOLD RISK</b> &mdash; CIN suppression</div>
-        <div><b>INITIATION UNCERTAINTY</b> &mdash; CI confidence</div>
-        <div><b>MOISTURE MIX-OUT / HIGH LCL</b> &mdash; BL drying</div>
-        <div><b>MESSY / LINEAR MODE</b> &mdash; Linear coverage</div>
+        <div><b>Cap hold risk</b>: CIN suppresses storms</div>
+        <div><b>Initiation uncertainty</b>: low confidence storms form</div>
+        <div><b>Moisture mix-out / high LCL</b>: boundary layer drying</div>
+        <div><b>Messy / linear mode</b>: storms go linear</div>
       </div>
     </div>
   </aside>
 
   <main id="mapwrap">
-    <div id="staticView"><img id="staticImg" alt="CS-TOR v2.2 tornado probability contour map" decoding="async"></div>
+    <div id="staticView"><a id="fullLink" href="#" target="_blank" rel="noopener" title="Open full size"><img id="staticImg" alt="CS-TOR v2.2 tornado probability contour map" decoding="async"></a></div>
+    <div id="stageMsg" role="status"></div>
+    <div id="archBar"><div><b id="archTitle"></b><span id="archSub"></span></div><button type="button" id="archBack">Back to latest run</button></div>
+    <section id="arch" aria-label="Run archive" hidden>
+      <header class="ar-head"><h2>Run archive</h2><button type="button" id="archClose" aria-label="Close archive">Close</button></header>
+      <div class="ar-filters">
+        <div class="ar-field"><label for="arModel">Model</label><select id="arModel"></select></div>
+        <div class="ar-field"><label for="arSort">Sort</label><select id="arSort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
+      </div>
+      <div class="cs-seg ar-tabs" role="tablist" aria-label="Archive view"><button type="button" id="arTabCal" class="on" role="tab" aria-selected="true">Calendar</button><button type="button" id="arTabList" role="tab" aria-selected="false">List by model</button></div>
+      <div id="arCal">
+        <div class="ar-month"><button type="button" id="arPrev" aria-label="Previous month">&#9664;</button><b id="arMonth"></b><button type="button" id="arNext" aria-label="Next month">&#9654;</button></div>
+        <div class="ar-grid" id="arGrid"></div>
+        <div class="ar-runs" id="arRuns"></div>
+      </div>
+      <div id="arList" hidden></div>
+      <p class="ar-note" id="arNote">Archived runs are saved as images of the +12 h map.</p>
+    </section>
     <div id="map"></div>
     <div id="legend">
       <div class="cstor-leg">
-        <span>Tornado prob (40 km / 6h):</span>
+        <span>Tornado probability within 40 km, 6 h:</span>
         <span><i style="background:#2f7a4d"></i>2%</span>
         <span><i style="background:#8b5a2b"></i>5%</span>
         <span><i style="background:#e6c229"></i>10%</span>
@@ -122,11 +124,20 @@
         <span><i style="background:#7d3ac1"></i>45%</span>
         <span><i style="background:#2b1055"></i>60%+</span>
       </div>
+      <div id="torNote" class="muted"></div>
+    </div>
+    <div id="dock">
+      <span class="dk-label">Forecast hour</span>
+      <div id="leadBtns" role="group" aria-label="Forecast hour"></div>
+      <a class="dk-link" id="dockFull" href="#" target="_blank" rel="noopener">Open full size</a>
     </div>
   </main>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="cstor-viewer.js?v=3"></script>
+<script src="cstor-viewer.js?v=10"></script>
+<script src="cstor-models.js?v=1"></script>
+<script src="cstor-archive.js?v=1"></script>
+<script src="site-nav.js?v=20261209" defer></script>
 </body>
 </html>

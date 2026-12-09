@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="kycast-viewer.css?v=5">
+<link rel="stylesheet" href="kycast-viewer.css?v=6">
 <link rel="stylesheet" href="kycast-nowcast.css?v=3">
 </head>
 <body>
@@ -19,7 +19,7 @@
 <nav class="site-bar" aria-label="Site navigation"><a href="kycast" class="kc-disc on" aria-current="page">KyCast <em>Discontinued</em></a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="team">Meet The Team</a><a href="access">Access</a></nav>
 <header id="top">
   <div id="brand"><span class="mark"></span><b>KYCAST</b><i>Nowcast 0-2 h</i></div>
-  <nav id="views"><a href="kycast-viewer">1-3 day forecast</a><a class="on" href="kycast-nowcast">Nowcast 0-2 h</a></nav>
+  <nav><a href="kycast" class="kc-disc on" aria-current="page">KyCast <em>Discontinued</em></a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="team">Meet The Team</a><a href="access" id="nav-access">Access</a></nav>
   <a id="back" href="kycast">About KyCast</a><a id="home" href="/" style="font-size:12.5px;color:var(--muted);text-decoration:none">CellScope home</a>
 </header>
 <div id="banner"><b>EXPERIMENTAL - NOT AN OFFICIAL FORECAST - NOT FOR SAFETY DECISIONS</b><span>For warnings use the National Weather Service.</span></div>
@@ -62,5 +62,6 @@
 <noscript><p id="noscript">The nowcast needs JavaScript.</p></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="kycast-nowcast.js"></script>
+<script src="site-nav.js?v=20261209" defer></script>
 </body>
 </html>

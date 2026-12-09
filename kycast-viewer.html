@@ -11,14 +11,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="kycast-viewer.css?v=5">
+<link rel="stylesheet" href="kycast-viewer.css?v=6">
 </head>
 <body>
 <div class="kc-banner" role="alert"><b>KyCast is discontinued.</b> It is no longer maintained or updated, its forecasts may be stale or wrong, and it will be removed from this website soon. Do not use it for any decision. For current products, see <a href="cstor" style="color:#fff;text-decoration:underline">CS-TOR</a>.</div>
 <nav class="site-bar" aria-label="Site navigation"><a href="kycast" class="kc-disc on" aria-current="page">KyCast <em>Discontinued</em></a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="team">Meet The Team</a><a href="access">Access</a></nav>
 <header id="top">
   <div id="brand"><span class="mark"></span><b>KYCAST</b><i>Kentucky forecast viewer</i></div>
-  <nav id="views"><a class="on" href="kycast-viewer">1-3 day forecast</a><a href="kycast-nowcast">Nowcast 0-2 h</a></nav>
+  <nav><a href="kycast" class="kc-disc on" aria-current="page">KyCast <em>Discontinued</em></a><a href="products">Products</a><a href="forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="flight">Flight</a><a href="case-studies">Case Studies</a><a href="newsletter">Newsletter</a><a href="team">Meet The Team</a><a href="access" id="nav-access">Access</a></nav>
   <a id="back" href="kycast">About KyCast</a><a id="home" href="/" style="font-size:12.5px;color:var(--muted);text-decoration:none">CellScope home</a>
   <button id="sideBtn" type="button" aria-controls="side">Layers</button>
 </header>
@@ -136,5 +136,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="kycast-viewer.js"></script>
 <script src="kycast-sat.js?v=1"></script>
+<script src="site-nav.js?v=20261209" defer></script>
 </body>
 </html>

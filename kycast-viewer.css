@@ -15,6 +15,18 @@ button, select, input { font: inherit; color: inherit; }
 .site-bar a { color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 6px; white-space: nowrap; transition: color .15s ease, background-color .15s ease; }
 .site-bar a:hover { color: var(--text); background: rgba(255,255,255,.06); }
 .site-bar a.on { color: var(--text); background: rgba(59,130,246,.16); box-shadow: inset 0 0 0 1px rgba(59,130,246,.35); }
+.site-bar a.site-brand { display: inline-flex; align-items: center; padding: 2px 6px 2px 0; margin-right: 4px; }
+.site-bar a.site-brand:hover { background: transparent; }
+.site-bar a.site-brand img { display: block; height: 20px; width: auto; }
+.site-bar a.nav-auth { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; color: var(--text); font-family: var(--mono); font-size: 11.5px; font-weight: 500; padding: 4px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); flex-shrink: 0; }
+.site-bar a.nav-auth:hover { border-color: var(--accent); background: rgba(59,130,246,.14); color: #fff; }
+.site-bar .nav-auth-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.site-bar .nav-auth.tier-guest .nav-auth-dot { background: #64748b; }
+.site-bar .nav-auth.tier-member .nav-auth-dot { background: #3b82f6; }
+.site-bar .nav-auth.tier-spotter .nav-auth-dot { background: #f59a1c; }
+.site-bar .nav-auth.tier-labs .nav-auth-dot { background: #22c55e; }
+.site-bar .nav-auth.tier-admin .nav-auth-dot { background: #ef4444; }
+.site-bar .nav-auth-label { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #top { height: 48px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 16px; background: #0d1520; border-bottom: 1px solid var(--line); }
 #brand { display: flex; align-items: center; gap: 9px; }
 #brand .mark { width: 22px; height: 22px; border-radius: 6px; background:
