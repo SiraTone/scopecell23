@@ -43,6 +43,19 @@
   setBase(savedBase);
   $('#baseSel').onchange = () => setBase($('#baseSel').value);
 
+  // View mode: static CS-SNOW-style contour map (default) or interactive Leaflet map
+  function setView(mode) {
+    const st = mode !== 'live';
+    document.body.classList.toggle('static', st);
+    $('#vwStatic').classList.toggle('on', st);
+    $('#vwLive').classList.toggle('on', !st);
+    store.set('view', st ? 'static' : 'live');
+    if (!st) setTimeout(() => map.invalidateSize(), 50);
+  }
+  $('#vwStatic').onclick = () => setView('static');
+  $('#vwLive').onclick = () => setView('live');
+  setView(store.get('view', 'static'));
+
   // CS-TOR v2.2 overlay
   let torOverlay = null;
   let currentOverlayUrl = null;
@@ -77,6 +90,7 @@
         btn.textContent = h != null ? ('F' + String(h).padStart(2, '0') + ' (+' + h + 'h)') : f;
         btn.onclick = () => {
           [...btns.children].forEach((b) => b.classList.toggle('on', b === btn));
+          $('#staticImg').src = DATA_BASE + '/' + f + '?v=' + (m.published || '');
           showOverlay(DATA_BASE + '/' + ovName + '?v=' + (m.published || ''));
         };
         btns.appendChild(btn);

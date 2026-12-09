@@ -21,6 +21,13 @@
   .diag-mini{font-size:12px;line-height:1.45;color:var(--muted)}
   .diag-mini div{margin-top:4px}
   .diag-mini b{color:var(--ink)}
+  #staticView{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0b0e14;overflow:auto;padding:8px}
+  #staticView img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;border:1px solid var(--line)}
+  body.static #staticView{display:flex}
+  body.static #map,body.static #legend{display:none}
+  .view-row{display:flex;gap:6px;margin-top:8px}
+  .view-row button{flex:1;background:var(--bg);color:var(--muted);border:1px solid var(--line);padding:6px 8px;border-radius:6px;font:600 12px var(--sans);cursor:pointer}
+  .view-row button.on{color:var(--ink);border-color:var(--accent);background:rgba(92,160,255,.14)}
   .warn-note{font-size:11.5px;color:var(--muted);margin-top:4px}
 </style>
 </head>
@@ -39,6 +46,7 @@
       <h3>Forecast lead</h3>
       <div id="runInfo" class="muted">Loading latest run...</div>
       <div class="lead-row" id="leadBtns"></div>
+      <div class="view-row" id="viewRow"><button type="button" id="vwStatic" class="on">Contour map</button><button type="button" id="vwLive">Interactive</button></div>
     </div>
 
     <div class="card">
@@ -101,6 +109,7 @@
   </aside>
 
   <main id="mapwrap">
+    <div id="staticView"><img id="staticImg" alt="CS-TOR v2.2 tornado probability contour map" decoding="async"></div>
     <div id="map"></div>
     <div id="legend">
       <div class="cstor-leg">
@@ -118,6 +127,6 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="cstor-viewer.js?v=2"></script>
+<script src="cstor-viewer.js?v=3"></script>
 </body>
 </html>
