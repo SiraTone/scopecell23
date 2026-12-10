@@ -3,7 +3,6 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const DATA_BASE = '/data/cstor-data';
-  const CONUS_BOUNDS = [[24.25, -125.00], [48.00, -65.25]];
   const store = {
     get(k, d) { try { const v = localStorage.getItem('cstor.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('cstor.' + k, JSON.stringify(v)); } catch (e) {} },
@@ -43,34 +42,97 @@
   setBase(savedBase);
   $('#baseSel').onchange = () => setBase($('#baseSel').value);
 
-  // View mode: static CS-SNOW-style contour map (default) or interactive Leaflet map
+  // The page is the interactive map. The static image view is only used to show an archived run.
   function setView(mode) {
-    const st = mode !== 'live';
+    const st = mode === 'static';
     document.body.classList.toggle('static', st);
-    $('#vwStatic').classList.toggle('on', st);
-    $('#vwLive').classList.toggle('on', !st);
-    store.set('view', st ? 'static' : 'live');
     if (!st) setTimeout(() => map.invalidateSize(), 50);
   }
-  $('#vwStatic').onclick = () => setView('static');
-  $('#vwLive').onclick = () => setView('live');
-  setView(store.get('view', 'static'));
+  let activeLead = null;
+  const arch = {
+    on: false,
+    show(src, title, sub) {
+      this.on = true;
+      document.body.classList.add('arch-mode');
+      setView('static');
+      $('#stageMsg').classList.remove('show');
+      $('#staticImg').onerror = () => { const m = $('#stageMsg'); m.textContent = 'This archived map could not be loaded.'; m.classList.add('show'); };
+      $('#staticImg').src = src;
+      $('#fullLink').href = src; $('#dockFull').href = src;
+      $('#archTitle').textContent = title; $('#archSub').textContent = sub;
+    },
+    back() {
+      if (!this.on) return;
+      this.on = false;
+      document.body.classList.remove('arch-mode');
+      setView('live');
+      if (activeLead) activeLead.click();
+      document.dispatchEvent(new CustomEvent('cstor:archive-closed'));
+    },
+  };
+  window.csView = arch;
+  $('#archBack').onclick = () => arch.back();
 
-  // CS-TOR v2.2 overlay
-  let torOverlay = null;
-  let currentOverlayUrl = null;
-  function showOverlay(url) {
-    currentOverlayUrl = url;
-    if (torOverlay) { map.removeLayer(torOverlay); torOverlay = null; }
-    if (!url || !$('#lyTor').checked) return;
-    torOverlay = L.imageOverlay(url, CONUS_BOUNDS, {
-      pane: 'tor',
-      opacity: $('#opTor').value / 100,
-      interactive: false,
-    }).addTo(map);
+  // City labels in the same style as the contour maps
+  const CITIES = [['Seattle',47.61,-122.33],['Portland',45.52,-122.68],['Salt Lake City',40.76,-111.89],['Denver',39.74,-104.99],['Minneapolis',44.98,-93.27],['Omaha',41.26,-95.93],['Kansas City',39.10,-94.58],['Des Moines',41.59,-93.62],['Chicago',41.88,-87.63],['Milwaukee',43.04,-87.91],['Detroit',42.33,-83.05],['Indianapolis',39.77,-86.16],['St. Louis',38.63,-90.20],['Louisville',38.25,-85.76],['Cincinnati',39.10,-84.51],['Columbus',39.96,-82.99],['Cleveland',41.50,-81.69],['Pittsburgh',40.44,-79.99],['Buffalo',42.89,-78.88],['Albany',42.65,-73.76],['Boston',42.36,-71.06],['New York',40.71,-74.01],['Philadelphia',39.95,-75.17],['Washington',38.91,-77.04],['Richmond',37.54,-77.44],['Raleigh',35.78,-78.64],['Charlotte',35.23,-80.84],['Atlanta',33.75,-84.39],['Nashville',36.16,-86.78],['Memphis',35.15,-90.05],['Birmingham',33.52,-86.80],['Dallas',32.78,-96.80],['Oklahoma City',35.47,-97.52],['Wichita',37.69,-97.34],['Fargo',46.88,-96.79],['Rapid City',44.08,-103.23],['Billings',45.78,-108.50],['Boise',43.62,-116.21],['Knoxville',35.96,-83.92],['Houston',29.76,-95.37],['New Orleans',29.95,-90.07],['Phoenix',33.45,-112.07],['Los Angeles',34.05,-118.24],['Miami',25.76,-80.19]];
+  map.createPane('cities').style.zIndex = 450;
+  map.getPane('cities').style.pointerEvents = 'none';
+  CITIES.forEach(([n, la, lo]) => L.circleMarker([la, lo], { pane: 'cities', radius: 2.2, color: '#e2e8f0', weight: 0, fillColor: '#e2e8f0', fillOpacity: .8, interactive: false })
+    .bindTooltip(n, { permanent: true, direction: 'right', offset: [3, 0], className: 'cs-city', pane: 'cities' }).addTo(map));
+
+  // CS-TOR v2.2 layer: native vector contours (GeoJSON) drawn by Leaflet
+  map.createPane('torlabels').style.zIndex = 436;
+  map.getPane('torlabels').style.pointerEvents = 'none';
+  const torRenderer = L.svg({ pane: 'tor', padding: 0.5 });
+  let torLayer = null;
+  let current = { gj: null };
+  let torSeq = 0;
+  const GJ_COLORS = {};
+  function clearTor() { if (torLayer) { map.removeLayer(torLayer); torLayer = null; } }
+  function drawVector(d) {
+    const bands = [], lines = [], labels = [];
+    (d.features || []).forEach((f) => {
+      const k = f.properties && f.properties.kind;
+      (k === 'band' ? bands : k === 'line' ? lines : labels).push(f);
+    });
+    const grp = L.layerGroup();
+    L.geoJSON({ type: 'FeatureCollection', features: bands }, {
+      renderer: torRenderer, interactive: false, smoothFactor: 0,
+      style: (f) => ({ stroke: false, fillColor: f.properties.color, fillOpacity: 0.9, fillRule: 'evenodd' }),
+    }).addTo(grp);
+    L.geoJSON({ type: 'FeatureCollection', features: lines }, {
+      renderer: torRenderer, interactive: false, smoothFactor: 0,
+      style: (f) => ({ color: '#0f172a', weight: 1.4, opacity: 0.95, lineJoin: 'round', lineCap: 'round', fill: false }),
+    }).addTo(grp);
+    labels.forEach((f) => {
+      const c = f.geometry.coordinates;
+      L.marker([c[1], c[0]], { pane: 'torlabels', interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'cs-clabel', html: '<span style="transform:translate(-50%,-50%) rotate(' + (f.properties.angle || 0) + 'deg)">' + f.properties.text + '</span>', iconSize: [0, 0] }) }).addTo(grp);
+    });
+    return grp;
   }
-  $('#lyTor').onchange = () => showOverlay(currentOverlayUrl);
-  $('#opTor').oninput = () => { if (torOverlay) torOverlay.setOpacity($('#opTor').value / 100); };
+  async function showTor(gj) {
+    current = { gj };
+    const mine = ++torSeq;
+    clearTor();
+    const note = $('#torNote');
+    note.textContent = '';
+    if (!$('#lyTor').checked) return;
+    if (!gj) { note.textContent = 'Contour data for this frame is not published yet.'; return; }
+    try {
+      const r = await fetch(gj);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      if (mine !== torSeq) return;
+      torLayer = drawVector(d).addTo(map);
+    } catch (e) {
+      if (mine === torSeq) note.textContent = 'Contours could not be loaded. Reload the page in a minute.';
+    }
+  }
+  const setTorOpacity = () => { const g = map.getPane('tor'); if (g) g.style.opacity = $('#opTor').value / 100; };
+  setTorOpacity();
+  $('#lyTor').onchange = () => showTor(current.gj);
+  $('#opTor').oninput = setTorOpacity;
 
   // Load latest.json
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -80,24 +142,35 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const m = await r.json();
       const d = new Date(m.run_utc);
-      $('#runInfo').textContent = 'Run: ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + String(d.getUTCHours()).padStart(2, '0') + 'Z';
+      const z2 = (n) => String(n).padStart(2, '0');
+      $('#runInfo').textContent = 'Model run ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ', ' + z2(d.getUTCHours()) + 'Z';
+      const msg = $('#stageMsg');
       const btns = $('#leadBtns');
       (m.frames || []).forEach((f, i) => {
         const match = f.match(/f(\d+)/i);
         const h = match ? parseInt(match[1], 10) : null;
-        const ovName = (m.overlays && m.overlays[f]) || f.replace(/\.png$/i, '_overlay.png');
+        const gjName = m.contours && m.contours[f];
         const btn = document.createElement('button');
-        btn.textContent = h != null ? ('F' + String(h).padStart(2, '0') + ' (+' + h + 'h)') : f;
+        if (h != null) {
+          const v = new Date(d.getTime() + h * 3600000);
+          btn.innerHTML = '<b>+' + h + ' h</b><span>Valid ' + v.getUTCDate() + ' ' + MON[v.getUTCMonth()] + ', ' + z2(v.getUTCHours()) + 'Z</span>';
+        } else btn.textContent = f;
         btn.onclick = () => {
+          activeLead = btn;
           [...btns.children].forEach((b) => b.classList.toggle('on', b === btn));
-          $('#staticImg').src = DATA_BASE + '/' + f + '?v=' + (m.published || '');
-          showOverlay(DATA_BASE + '/' + ovName + '?v=' + (m.published || ''));
+          const src = DATA_BASE + '/' + f + '?v=' + (m.published || '');
+          msg.classList.remove('show');
+          $('#staticImg').onerror = () => { msg.textContent = 'This frame could not be loaded. Try another forecast hour or reload the page.'; msg.classList.add('show'); };
+          $('#staticImg').src = src;
+          $('#fullLink').href = src; $('#dockFull').href = src;
+          showTor(gjName ? DATA_BASE + '/' + gjName + '?v=' + (m.published || '') : null);
         };
         btns.appendChild(btn);
         if (i === 0) btn.click();
       });
     } catch (e) {
-      $('#runInfo').textContent = 'Latest run unavailable right now.';
+      $('#runInfo').textContent = 'Latest run unavailable';
+      const mm = $('#stageMsg'); mm.textContent = 'The latest CS-TOR run could not be loaded. Reload the page in a minute.'; mm.classList.add('show');
     }
   })();
 
