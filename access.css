@@ -10,6 +10,7 @@
   --tier-spotter: #f59a1c;
   --tier-labs: #22c55e;
   --tier-admin: #ef4444;
+  --tier-employee: #8b5cf6;
 }
 
 section { padding: 52px 0; }
@@ -92,6 +93,7 @@ table.sk td.nowrap { white-space: nowrap; font-family: var(--mono); font-size: 0
 .acc-badge.tier-spotter { background: var(--tier-spotter); border-color: #fbbf24; color: #05070d; }
 .acc-badge.tier-labs { background: var(--tier-labs); border-color: #4ade80; color: #05070d; }
 .acc-badge.tier-admin { background: var(--tier-admin); border-color: #f87171; }
+.acc-badge.tier-employee { background: var(--tier-employee); border-color: #a78bfa; }
 .acc-badge.ok { background: #14532d; border-color: var(--ok); color: #dcfce7; }
 .acc-badge.warn { background: #422006; border-color: var(--warn); color: #fef08a; }
 

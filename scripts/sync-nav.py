@@ -11,7 +11,7 @@ import os
 import re
 import sys
 
-NAV_VERSION = "20261209"
+NAV_VERSION = "20261210"
 
 NAV_ITEMS = [
     {"key": "kycast", "href": "kycast", "label": "KyCast", "badge": "Discontinued", "cls": "kc-disc"},
@@ -42,6 +42,7 @@ ACTIVE_KEY_BY_FILE = {
     "access.html": "access",
     "account.html": "access",
     "admin-access.html": "access",
+    "employee.html": "access",
     "apply-labs.html": "access",
     "apply-spotter.html": "access",
     "labs-docs.html": "access",

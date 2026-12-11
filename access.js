@@ -186,8 +186,13 @@
     } else if (S.tier === 'admin') {
       p.href = routeHref('/admin/access', 'admin-access');
       p.textContent = 'Open Admin Queue';
-      s.href = routeHref('/labs/docs', 'labs-docs');
-      s.textContent = 'Open Labs Docs';
+      s.href = routeHref('/employee', 'employee');
+      s.textContent = 'Employee Dashboard';
+    } else if (S.tier === 'employee') {
+      p.href = routeHref('/employee', 'employee');
+      p.textContent = 'Open Employee Dashboard';
+      s.href = routeHref('/account', 'account');
+      s.textContent = 'Account';
     } else if (S.tier === 'labs') {
       if (S.labs_renewal_due) {
         p.href = routeHref('/apply/labs', 'apply-labs');
@@ -325,7 +330,10 @@
         }
       } else if (S.tier === 'admin') {
         addLinkBtn(act, routeHref('/admin/access', 'admin-access'), 'Admin Review Queue', true);
+        addLinkBtn(act, routeHref('/employee', 'employee'), 'Employee Dashboard', false);
         addLinkBtn(act, routeHref('/labs/docs', 'labs-docs'), 'Labs Docs', false);
+      } else if (S.verified && S.tier === 'employee') {
+        addLinkBtn(act, routeHref('/employee', 'employee'), 'Employee Dashboard', true);
       }
     }
 

@@ -25,7 +25,7 @@
     if (p === '/case-studies' || p.indexOf('/case-studies/') === 0) return 'case-studies';
     if (p === '/newsletter' || p.indexOf('/newsletter/') === 0) return 'newsletter';
     if (p === '/team') return 'team';
-    if (p === '/access' || p === '/account' || p === '/admin-access' ||
+    if (p === '/access' || p === '/account' || p === '/admin-access' || p === '/employee' ||
         p === '/apply-labs' || p === '/apply-spotter' || p === '/labs-docs') return 'access';
     return null;
   }
@@ -163,4 +163,20 @@
   } else {
     initSiteNav();
   }
+  // Privacy-friendly first-party pageview counter (no cookies, no IPs stored; see access backend).
+  // Skipped for Do Not Track / Global Privacy Control, local dev, and internal pages.
+  (function sendPageview() {
+    try {
+      var h = window.location.hostname;
+      if (h !== 'cellscope.live' && h !== 'www.cellscope.live') return;
+      if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+      var p = window.location.pathname || '/';
+      if (/^\/(employee|admin-access|account)(\.html)?\/?$/.test(p)) return;
+      fetch('https://access.cellscope.live/api/access/analytics/hit', {
+        method: 'POST', keepalive: true, credentials: 'omit',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'cellscope-access' },
+        body: JSON.stringify({ p: p, r: document.referrer || '' })
+      }).catch(function () {});
+    } catch (e) { /* never break the page */ }
+  })();
 })();

@@ -376,7 +376,7 @@
       var row = document.createElement('div');
       row.className = 'acc-row';
       var sel = document.createElement('select');
-      ['member', 'spotter', 'labs', 'admin'].forEach(function (t) {
+      ['member', 'spotter', 'labs', 'employee', 'admin'].forEach(function (t) {
         var o = document.createElement('option');
         o.value = t;
         o.textContent = t;

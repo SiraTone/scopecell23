@@ -1,0 +1,55 @@
+/* Employee dashboard. Flat fiberglass: solid fills, hairline edges, no gradients/glow/blur. */
+.emp-tabs { display: flex; gap: 8px; margin: 0 0 18px; flex-wrap: wrap; }
+.emp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.emp-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.emp-grid2 .acc-panel { margin-bottom: 0; }
+.emp-grid2 { margin-bottom: 18px; }
+.emp-rcpt { border: 1px solid var(--rule); padding: 10px 14px; margin: 0 0 14px; }
+.emp-rcpt label { display: block; padding: 3px 0; font-size: .9rem; }
+.emp-list { display: grid; gap: 8px; }
+.emp-item { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 1px solid var(--rule); background: var(--panel-2); padding: 10px 14px; }
+.emp-item .grow { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.emp-item .t { font-weight: 600; }
+.emp-kind { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--rule); padding: 2px 7px; }
+.emp-kind.note { border-color: var(--tier-member); }
+.emp-kind.link { border-color: var(--tier-labs); }
+.emp-kind.file { border-color: var(--tier-spotter); }
+#sd-body pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--input); border: 1px solid var(--rule); padding: 14px; margin: 12px 0; font: .9rem/1.5 var(--sans); }
+.emp-reads { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: .85rem; }
+.emp-range.on { background: var(--ink); color: var(--bg); }
+.emp-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.emp-kpi { background: var(--panel); border: 1px solid var(--rule); padding: 14px 16px; }
+.emp-kpi .n { display: block; font: 600 1.9rem/1.1 var(--serif); }
+.emp-kpi .l { font: .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dim, #94a3b8); }
+.emp-chart { position: relative; }
+.emp-chart svg { width: 100%; height: auto; display: block; }
+.emp-chart .grid { stroke: var(--rule); stroke-width: 1; }
+.emp-chart .axis { fill: #94a3b8; font: 11px var(--mono); }
+.emp-chart .bar { fill: var(--accent); }
+.emp-chart .bar.alt { fill: var(--tier-member); }
+.emp-chart .hit { fill: transparent; }
+.emp-chart .hit:hover { fill: rgba(148, 163, 184, .14); }
+.emp-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--ink); padding: 6px 10px; font: .78rem var(--mono); white-space: nowrap; z-index: 5; }
+.emp-rank { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: .88rem; margin: 6px 0; }
+.emp-rank .k { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emp-rank .v { font-family: var(--mono); }
+.emp-rank .track { grid-column: 1 / -1; height: 4px; background: var(--rule); }
+.emp-rank .fill { height: 4px; background: var(--accent); }
+.emp-table { margin-top: 10px; }
+.emp-table table { width: 100%; font-size: .82rem; }
+.acc-badge.tier-employee { background: var(--tier-employee); border-color: #a78bfa; }
+.acc-msg.warn { display: block; border: 1px solid #f59e0b; color: inherit; background: rgba(245, 158, 11, .08); padding: 10px 14px; margin: 12px 0; font-size: .9rem; }
+.emp-chat { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .emp-chat { grid-template-columns: 1fr; } }
+.emp-msgs { height: 380px; overflow-y: auto; border: 1px solid var(--rule); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.emp-bubble { max-width: 80%; padding: 8px 12px; border: 1px solid var(--rule); align-self: flex-start; }
+.emp-bubble.mine { align-self: flex-end; border-color: var(--accent); }
+.emp-bubble .who { font: .72rem var(--mono); opacity: .7; margin-bottom: 2px; }
+.emp-bubble .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.emp-bubble img { display: block; max-width: 100%; max-height: 260px; margin-top: 6px; }
+.emp-bubble .x { background: none; border: 0; color: inherit; opacity: .6; cursor: pointer; font: .72rem var(--mono); padding: 0; margin-left: 8px; }
+.emp-compose textarea { width: 100%; box-sizing: border-box; }
+.emp-thread { cursor: pointer; }
+.emp-thread.on { border-color: var(--accent); }
+.emp-perms { display: flex; gap: 14px; flex-wrap: wrap; }
+.acc-msg.warn[hidden] { display: none; }
