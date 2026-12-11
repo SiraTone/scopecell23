@@ -392,24 +392,53 @@
     if (m.text) b.appendChild(h('div', 'txt', m.text));
     if (m.attachment) {
       var path = EP + '/dm/threads/' + encodeURIComponent(tid) + '/messages/' + encodeURIComponent(m.id) + '/file';
+      var fetchBlob = function () { return api('GET', path + (m.attachment.image ? '?inline=1' : ''), undefined, true).then(function (r) { return r.blob(); }); };
+      var saveBlob = function (blob) {
+        var u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = m.attachment.filename; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      };
       if (m.attachment.image) {
-        api('GET', path + '?inline=1', undefined, true).then(function (r) { return r.blob(); }).then(function (blob) {
+        fetchBlob().then(function (blob) {
           var u = URL.createObjectURL(blob); S.blobs.push(u);
-          var im = document.createElement('img'); im.src = u; im.alt = m.attachment.filename;
+          var im = document.createElement('img'); im.className = 'emb'; im.src = u; im.alt = m.attachment.filename; im.tabIndex = 0;
+          var open = function () { openLightbox(u, m.attachment.filename, blob); };
+          im.addEventListener('click', open);
+          im.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
           b.appendChild(im);
         }).catch(function () { b.appendChild(h('div', 'acc-dim', '[image unavailable]')); });
+      } else {
+        var dl = h('button', 'btn sm', 'Download ' + m.attachment.filename + ' (' + bytes(m.attachment.size) + ')'); dl.type = 'button';
+        dl.addEventListener('click', function () { fetchBlob().then(saveBlob).catch(function (e) { msg($('dm-msg'), e.message, 'err'); }); });
+        b.appendChild(dl);
       }
-      var dl = h('button', 'btn sm', 'Download ' + m.attachment.filename + ' (' + bytes(m.attachment.size) + ')'); dl.type = 'button';
-      dl.addEventListener('click', function () {
-        api('GET', path, undefined, true).then(function (r) { return r.blob(); }).then(function (blob) {
-          var u = URL.createObjectURL(blob), a = document.createElement('a');
-          a.href = u; a.download = m.attachment.filename; document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
-        }).catch(function (e) { msg($('dm-msg'), e.message, 'err'); });
-      });
-      b.appendChild(dl);
     }
     return b;
+  }
+
+  var LB = { blob: null, name: '' };
+  function openLightbox(url, name, blob) {
+    LB.blob = blob; LB.name = name;
+    $('lb-img').src = url; $('lb-name').textContent = name; show($('dm-lightbox'), true); $('lb-close').focus();
+  }
+  function closeLightbox() { show($('dm-lightbox'), false); $('lb-img').removeAttribute('src'); }
+
+  /* pending attachment */
+  var pendingUrl = null;
+  function setAttachment(f) {
+    if (pendingUrl) { URL.revokeObjectURL(pendingUrl); pendingUrl = null; }
+    var img = $('dm-attach-img');
+    if (!f) { $('dm-file').value = ''; show($('dm-attach'), false); return; }
+    if (f.size > 5 * 1024 * 1024) { $('dm-file').value = ''; return msg($('dm-msg'), 'Attachment exceeds 5 MB.', 'err'); }
+    msg($('dm-msg'), '');
+    $('dm-attach-name').textContent = f.name + ' (' + bytes(f.size) + ')';
+    var isImg = /^image\/(png|jpeg|gif|webp)$/.test(f.type);
+    if (isImg) { pendingUrl = URL.createObjectURL(f); img.src = pendingUrl; }
+    show(img, isImg); show($('dm-attach'), true);
+  }
+  function takeFile(f) {
+    if (!f) return;
+    var dt = new DataTransfer(); dt.items.add(f); $('dm-file').files = dt.files; setAttachment(f);
   }
 
   function startPoll() {
@@ -429,7 +458,7 @@
     } else payload = { text: text };
     $('dm-send').disabled = true;
     api('POST', EP + '/dm/threads/' + encodeURIComponent(S.thread.id) + '/messages', payload).then(function () {
-      $('dm-text').value = ''; $('dm-file').value = ''; msg($('dm-msg'), ''); pullMessages(true);
+      $('dm-text').value = ''; $('dm-text').style.height = ''; setAttachment(null); msg($('dm-msg'), ''); pullMessages(true);
     }).catch(function (e) { msg($('dm-msg'), e.message, 'err'); })
       .then(function () { $('dm-send').disabled = false; });
   }
@@ -486,6 +515,29 @@
     $('sf-audience').addEventListener('change', syncForm);
     $('share-form').addEventListener('submit', submitShare);
     $('dm-form').addEventListener('submit', sendMessage);
+    $('dm-file').addEventListener('change', function () { setAttachment($('dm-file').files[0]); });
+    $('dm-attach-x').addEventListener('click', function () { setAttachment(null); });
+    $('dm-text').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('dm-form').requestSubmit(); }
+    });
+    $('dm-text').addEventListener('input', function () { this.style.height = 'auto'; this.style.height = Math.min(140, this.scrollHeight) + 'px'; });
+    $('dm-text').addEventListener('paste', function (e) {
+      var f = e.clipboardData && e.clipboardData.files && e.clipboardData.files[0];
+      if (f) { e.preventDefault(); takeFile(f); }
+    });
+    var dz = $('dm-msgs');
+    ['dragenter', 'dragover'].forEach(function (n) { dz.addEventListener(n, function (e) { e.preventDefault(); dz.classList.add('drop'); }); });
+    ['dragleave', 'drop'].forEach(function (n) { dz.addEventListener(n, function (e) { e.preventDefault(); dz.classList.remove('drop'); }); });
+    dz.addEventListener('drop', function (e) { if (S.thread && e.dataTransfer.files[0]) takeFile(e.dataTransfer.files[0]); });
+    $('lb-close').addEventListener('click', closeLightbox);
+    $('dm-lightbox').addEventListener('click', function (e) { if (e.target === this) closeLightbox(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+    $('lb-dl').addEventListener('click', function () {
+      if (!LB.blob) return;
+      var u = URL.createObjectURL(LB.blob), a = document.createElement('a');
+      a.href = u; a.download = LB.name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    });
     $('name-form').addEventListener('submit', saveName);
     $('dm-people').addEventListener('change', function () {
       var sel = $('dm-people'), id = parseInt(sel.value, 10); if (!id) return;

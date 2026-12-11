@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261209">
 <link rel="stylesheet" href="access.css?v=20261210">
-<link rel="stylesheet" href="employee.css?v=20261211">
+<link rel="stylesheet" href="employee.css?v=20261212">
 </head>
 <body data-api-base="https://access.cellscope.live" data-route-mode="site">
 <header><div class="wrap">
@@ -76,12 +76,29 @@
           <div id="dm-msgs" class="emp-msgs" aria-live="polite"></div>
           <div id="dm-msg" class="acc-msg" hidden></div>
           <form id="dm-form" class="emp-compose" autocomplete="off" hidden>
-            <textarea id="dm-text" maxlength="4000" rows="2" placeholder="Write a message"></textarea>
-            <div class="acc-row">
-              <input id="dm-file" type="file" aria-label="Attach an image or file (max 5 MB)">
+            <div id="dm-attach" class="emp-attach" hidden>
+              <img id="dm-attach-img" alt="" hidden>
+              <span id="dm-attach-name" class="mono"></span>
+              <button id="dm-attach-x" class="emp-icon" type="button" aria-label="Remove attachment">&times;</button>
+            </div>
+            <div class="emp-composebar">
+              <label class="emp-icon" for="dm-file" title="Attach an image or file (max 5 MB)" aria-label="Attach an image or file">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l9-9a3.3 3.3 0 0 1 4.7 4.7l-9 9a1.7 1.7 0 0 1-2.4-2.4l8.3-8.3"/></svg>
+              </label>
+              <input id="dm-file" type="file" class="emp-vh" tabindex="-1">
+              <textarea id="dm-text" maxlength="4000" rows="1" placeholder="Write a message (Enter to send, Shift+Enter for a new line)"></textarea>
               <button id="dm-send" class="btn solid sm" type="submit">Send</button>
             </div>
           </form>
+          <div id="dm-lightbox" class="emp-lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+            <div class="emp-lb-bar">
+              <span id="lb-name" class="mono"></span>
+              <span class="spacer"></span>
+              <button id="lb-dl" class="btn solid sm" type="button">Download</button>
+              <button id="lb-close" class="btn sm" type="button">Close</button>
+            </div>
+            <img id="lb-img" alt="">
+          </div>
         </div>
       </div>
     </div>
@@ -193,7 +210,7 @@
   <span>Internal use only. Do not forward shared material outside CellScope.</span>
   <span>&copy; 2026 CellScope</span>
 </div></footer>
-<script src="employee.js?v=20261211" defer></script>
+<script src="employee.js?v=20261212" defer></script>
 <script src="site-nav.js?v=20261210" defer></script>
 </body>
 </html>
