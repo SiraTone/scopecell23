@@ -1,0 +1,28 @@
+{
+ "product": "CS-SVR",
+ "run_utc": "2026-12-12T06:00:00Z",
+ "peaks": {
+  "wind": 0.08563784986734391,
+  "hail": 0.08741685464978217,
+  "sig_wind": 0.006949180271476507,
+  "sig_hail": 0.008561596274375916
+ },
+ "w_hrrr": null,
+ "published": "2026-12-12T09:35:11Z",
+ "schedule": {
+  "cycles_utc": [
+   0,
+   6,
+   12,
+   18
+  ],
+  "check": "hourly",
+  "typical_lag_h": 4.5
+ },
+ "frames": [
+  "hz_hail.png",
+  "hz_sig_hail.png",
+  "hz_sig_wind.png",
+  "hz_wind.png"
+ ]
+}
