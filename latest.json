@@ -1,0 +1,30 @@
+{
+  "version": "v2.2",
+  "model": "CS-TOR v2.2",
+  "run_utc": "2026-12-12T13:00:00Z",
+  "published": "2026-12-12T14:55:30Z",
+  "schedule": {
+    "cycles_utc": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "typical_lag_h": 2.5
+  },
+  "frames": [
+    "cstor_v22_2026-12-12_13Z_F06.png",
+    "cstor_v22_2026-12-12_13Z_F12.png",
+    "cstor_v22_2026-12-12_13Z_F15.png"
+  ],
+  "overlays": {
+    "cstor_v22_2026-12-12_13Z_F06.png": "cstor_v22_2026-12-12_13Z_F06_overlay.png",
+    "cstor_v22_2026-12-12_13Z_F12.png": "cstor_v22_2026-12-12_13Z_F12_overlay.png",
+    "cstor_v22_2026-12-12_13Z_F15.png": "cstor_v22_2026-12-12_13Z_F15_overlay.png"
+  },
+  "contours": {
+    "cstor_v22_2026-12-12_13Z_F06.png": "cstor_v22_2026-12-12_13Z_F06.geojson",
+    "cstor_v22_2026-12-12_13Z_F12.png": "cstor_v22_2026-12-12_13Z_F12.geojson",
+    "cstor_v22_2026-12-12_13Z_F15.png": "cstor_v22_2026-12-12_13Z_F15.geojson"
+  }
+}
