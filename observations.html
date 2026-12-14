@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="observations.css?v=20261213">
+<link rel="stylesheet" href="observations.css?v=20261214">
 </head>
 <body>
 <nav class="site-bar" aria-label="Site navigation"></nav>
@@ -38,8 +38,16 @@
     </div>
 
     <div class="card">
-      <h3>Color the map by</h3>
-      <div id="varList" role="radiogroup" aria-label="Variable"></div>
+      <h3>On the map</h3>
+      <label class="sw"><input type="checkbox" id="tgDots" checked><span></span>Color gradient</label>
+      <label class="sw"><input type="checkbox" id="tgBarb" checked><span></span>Wind barbs</label>
+    </div>
+
+    <div class="card">
+      <h3>Products</h3>
+      <p class="muted small pnote">Color picks what the gradient shows. Text prints that value next to each station.</p>
+      <div id="varList" role="group" aria-label="Products"></div>
+      <div class="txrow"><span id="txHint" class="muted small"></span><button id="clrTx" class="btn small hidden" type="button">Clear text</button></div>
     </div>
 
     <div class="card">
@@ -51,8 +59,6 @@
 
     <div class="card">
       <h3>Display</h3>
-      <label class="sw"><input type="checkbox" id="tgBarb" checked><span></span>Wind barbs</label>
-      <label class="sw"><input type="checkbox" id="tgLab" checked><span></span>Value labels</label>
       <div class="row2">
         <label>Temperature<select id="uT"><option value="F">&deg;F</option><option value="C">&deg;C</option></select></label>
         <label>Wind<select id="uW"><option value="kt">knots</option><option value="mph">mph</option><option value="kmh">km/h</option></select></label>
@@ -86,7 +92,9 @@
 
 <noscript><p id="noscript">Live Observations needs JavaScript.</p></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="observations.js?v=20261213"></script>
+<script src="hodo-cities.js"></script>
+<script src="basemap.js?v=20261216"></script>
+<script src="observations.js?v=20261214"></script>
 <script src="observations-explorer.js?v=20261213"></script>
 <script src="observations-home.js?v=20261213"></script>
 <script src="site-nav.js?v=20261210" defer></script>

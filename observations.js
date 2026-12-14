@@ -154,7 +154,31 @@
     { k: 'mslp', label: 'Sea-level pressure', get: (s) => s.mslp, stops: S_([[975, '#7a3fd1'], [995, '#3b82f6'], [1010, '#4fd8c8'], [1020, '#ffd23f'], [1030, '#ff9a3c'], [1045, '#ff4d4d']]), ticks: [980, 1000, 1013, 1025, 1040], fmt: (v) => fPres(v), lab: (v) => v.toFixed(0), bins: [970, 1050, 4] },
     { k: 'vis', label: 'Visibility', get: (s) => s.vis, stops: S_([[0, '#e040fb'], [1, '#ff4d4d'], [3, '#ff9a3c'], [5, '#ffd23f'], [8, '#4fd8c8'], [10, '#4a6a8a']]), ticks: [0, 1, 3, 5, 10], fmt: fVis, lab: (v, U) => (U.t === 'C' ? (v * 1.609).toFixed(v < 3 ? 1 : 0) : (v < 3 ? v.toFixed(1) : v.toFixed(0))), bins: [0, 10, 1] },
     { k: 'pday', label: 'Rain today', get: (s) => s.pday, stops: S_([[0, '#3a4a63'], [0.01, '#6fd3ff'], [0.1, '#3b82f6'], [0.5, '#2f5fe0'], [1, '#7a5af8'], [2, '#e040fb']]), ticks: [0, 0.1, 0.5, 1, 2], fmt: fRain, lab: (v, U) => (U.t === 'C' ? conv.rain(v, U).toFixed(v < 0.4 ? 1 : 0) : v.toFixed(2)), bins: [0, 3, 0.25] },
+    { k: 'spread', label: 'Temp minus dew point', get: (s) => (s.t != null && s.td != null ? s.t - s.td : null), stops: S_([[0, '#7a5af8'], [3, '#3b82f6'], [8, '#4fd8c8'], [15, '#9fd68a'], [25, '#ffd23f'], [40, '#ff9a3c'], [55, '#c9873a']]), ticks: [0, 3, 8, 15, 25, 40], fmt: (v, U) => (v == null ? '-' : conv.dt(v, U).toFixed(1) + '°' + U.t), lab: (v, U) => conv.dt(v, U).toFixed(0), bins: [0, 60, 3] },
+    { k: 'wb', label: 'Wet-bulb', get: (s) => (s.t != null && s.rh != null ? wetBulbF(s.t, s.rh) : null), stops: TEMP_STOPS, ticks: [-20, 0, 32, 60, 80, 90], fmt: fT, lab: (v, U) => conv.t(v, U).toFixed(0), bins: [-30, 95, 5] },
+    { k: 'hi', label: 'Today\'s high', get: (s) => s.hi, stops: TEMP_STOPS, ticks: [-20, 0, 32, 60, 90, 115], fmt: fT, lab: (v, U) => conv.t(v, U).toFixed(0), bins: [-30, 120, 5] },
+    { k: 'lo', label: 'Today\'s low', get: (s) => s.lo, stops: TEMP_STOPS, ticks: [-20, 0, 32, 60, 90, 115], fmt: fT, lab: (v, U) => conv.t(v, U).toFixed(0), bins: [-30, 120, 5] },
+    { k: 'ceil', label: 'Ceiling', get: (s) => ceilingFt(s), stops: S_([[0, '#e040fb'], [500, '#ff4d4d'], [1000, '#ff9a3c'], [3000, '#4a90ff'], [6000, '#4fd8c8'], [12000, '#4a6a8a']]), ticks: [0, 500, 1000, 3000, 6000, 12000], fmt: fFt, lab: (v, U) => (U.t === 'C' ? String(Math.round(v * 0.3048 / 10) * 10) : v >= 1000 ? (v / 1000).toFixed(v % 1000 ? 1 : 0) + 'k' : String(Math.round(v))), bins: [0, 12000, 500] },
+    { k: 'p1', label: 'Rain last hour', get: (s) => s.p1, stops: S_([[0, '#3a4a63'], [0.01, '#6fd3ff'], [0.1, '#3b82f6'], [0.25, '#2f5fe0'], [0.5, '#7a5af8'], [1, '#e040fb']]), ticks: [0, 0.05, 0.1, 0.25, 0.5, 1], fmt: fRain, lab: (v, U) => (U.t === 'C' ? conv.rain(v, U).toFixed(v < 0.4 ? 1 : 0) : v.toFixed(2)), bins: [0, 1, 0.05] },
+    { k: 'snowd', label: 'Snow depth', get: (s) => s.snowd, stops: S_([[0, '#3a4a63'], [1, '#9fd0ff'], [6, '#6fa8ff'], [12, '#a98bff'], [24, '#e040fb'], [48, '#ffffff']]), ticks: [0, 1, 6, 12, 24, 48], fmt: (v) => (v == null ? '-' : v.toFixed(0) + ' in'), lab: (v) => v.toFixed(0), bins: [0, 48, 2] },
+    { k: 'soilT', label: 'Soil temperature (top sensor)', get: (s) => s.soilT[0], stops: TEMP_STOPS, ticks: [-20, 0, 32, 60, 90, 115], fmt: fT, lab: (v, U) => conv.t(v, U).toFixed(0), bins: [-30, 120, 5] },
+    { k: 'soilM', label: 'Soil moisture (top sensor)', get: (s) => s.soilM[0], stops: S_([[0, '#c9873a'], [10, '#d7c25a'], [25, '#8ed07a'], [40, '#3fcf9e'], [60, '#3b82f6']]), ticks: [0, 10, 25, 40, 60], fmt: (v) => (v == null ? '-' : v.toFixed(0) + '%'), lab: (v) => v.toFixed(0), bins: [0, 60, 3] },
+    { k: 'srad', label: 'Solar radiation', get: (s) => s.srad, stops: S_([[0, '#1c2a3f'], [100, '#4a6a8a'], [400, '#ffd23f'], [800, '#ff9a3c'], [1100, '#ff4d4d']]), ticks: [0, 100, 400, 800, 1100], fmt: (v) => (v == null ? '-' : v.toFixed(0) + ' W/m²'), lab: (v) => v.toFixed(0), bins: [0, 1200, 50] },
   ];
+  // Per-product group, unit string and the text color used when the value is printed on the map.
+  const degU = (U) => '°' + U.t, windU = (U) => (U.w === 'kmh' ? 'km/h' : U.w), rainU = (U) => (U.t === 'C' ? 'mm' : 'in');
+  const META = {
+    t: ['Temperature and moisture', degU, '#ff9a6a'], feel: ['Temperature and moisture', degU, '#ffc15c'], td: ['Temperature and moisture', degU, '#4fd8c8'],
+    spread: ['Temperature and moisture', degU, '#b5e08a'], rh: ['Temperature and moisture', () => '%', '#8ec5ff'], wb: ['Temperature and moisture', degU, '#7ee0ff'],
+    hi: ['Temperature and moisture', degU, '#ff7a7a'], lo: ['Temperature and moisture', degU, '#7a9cff'],
+    kt: ['Wind and pressure', windU, '#e7eef8'], gust: ['Wind and pressure', windU, '#ff6b5e'], mslp: ['Wind and pressure', () => 'hPa', '#ffd23f'],
+    vis: ['Sky and precipitation', (U) => (U.t === 'C' ? 'km' : 'mi'), '#c9a8ff'], ceil: ['Sky and precipitation', (U) => (U.t === 'C' ? 'm' : 'ft'), '#ff9fd0'],
+    pday: ['Sky and precipitation', rainU, '#6fd3ff'], p1: ['Sky and precipitation', rainU, '#5fb0ff'], snowd: ['Sky and precipitation', () => 'in', '#d6ecff'],
+    soilT: ['Ground and sun', degU, '#d9a066'], soilM: ['Ground and sun', () => '%', '#7fd6a0'], srad: ['Ground and sun', () => 'W/m²', '#ffe08a'],
+  };
+  VARS.forEach((v) => { const m = META[v.k]; v.g = m[0]; v.unit = m[1]; v.tc = m[2]; });
+  const GROUPS = ['Temperature and moisture', 'Wind and pressure', 'Sky and precipitation', 'Ground and sun'];
+  const MAX_TEXT = 6;
 
   const P = { num, normalize, classify, decodeWx, flightCat, ceilingFt, wetBulbF, beaufort, compass, ramp, VARS, median, conv, fT, fW, tempWord, dewWord, title };
   if (typeof document === 'undefined') { if (typeof module !== 'undefined') module.exports = P; return; }
@@ -163,27 +187,33 @@
   const $ = (id) => document.getElementById(id);
   const S = {
     all: new Map(), air: [], oth: [], states: new Map(), bbox: new Map(), loading: 0, var: 't', sel: null, view: [], drawn: null,
-    U: { t: 'F', w: 'kt' }, on: Object.fromEntries(Object.entries(CLASSES).map(([k, v]) => [k, v.def])), maxAge: 120, barbs: true, labels: true,
+    U: { t: 'F', w: 'kt' }, on: Object.fromEntries(Object.entries(CLASSES).map(([k, v]) => [k, v.def])), maxAge: 120, dots: true, barbs: true, text: ['t'],
     coreAt: 0, lastErr: '', histTok: 0, hist: null,
   };
   try { const u = JSON.parse(localStorage.getItem('cs-obs-units') || 'null'); if (u && (u.t === 'F' || u.t === 'C')) S.U.t = u.t; if (u && ['kt', 'mph', 'kmh'].includes(u.w)) S.U.w = u.w; } catch (e) { /* ignore */ }
+  const cleanText = (a) => VARS.map((v) => v.k).filter((k) => a.includes(k)).slice(0, MAX_TEXT);   // keeps product order, caps the count
+  try {
+    const d = JSON.parse(localStorage.getItem('cs-obs-display') || 'null');
+    if (d) { S.dots = d.dots !== false; S.barbs = d.barbs !== false; if (Array.isArray(d.text)) S.text = cleanText(d.text); }
+  } catch (e) { /* ignore */ }
+  const saveDisplay = () => { try { localStorage.setItem('cs-obs-display', JSON.stringify({ dots: S.dots, barbs: S.barbs, text: S.text })); } catch (e) { /* ignore */ } };
+  const txtFields = () => S.text.map((k) => VARS.find((v) => v.k === k)).filter(Boolean);
 
   const map = L.map('map', { zoomSnap: 0.25, zoomAnimation: false, fadeAnimation: false, minZoom: 3, maxZoom: 12, attributionControl: false, zoomControl: true }).setView([38.6, -96.5], 4.25);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 10, maxZoom: 12, crossOrigin: true }).addTo(map);
-  map.createPane('ref').style.zIndex = 450; map.getPane('ref').style.pointerEvents = 'none';
   map.createPane('obs').style.zIndex = 460; map.getPane('obs').style.pointerEvents = 'none';
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { pane: 'ref', maxNativeZoom: 10, maxZoom: 12, crossOrigin: true }).addTo(map);
-  L.control.attribution({ prefix: false }).addAttribution('Observations: Iowa State Mesonet | basemap Esri').addTo(map);
+  CSBasemap.add(map, { cities: true });
+  L.control.attribution({ prefix: false }).addAttribution('Observations: Iowa State Mesonet | map data: Natural Earth, US Census').addTo(map);
 
   const cv = document.createElement('canvas'); cv.style.position = 'absolute'; map.getPane('obs').appendChild(cv);
   const ctx = cv.getContext('2d');
 
   const curVar = () => VARS.find((v) => v.k === S.var);
   const ageMin = (s) => (Date.now() - s.valid) / 60000;
+  const NEUTRAL = [150, 168, 192];
   const rgb = (c, a) => 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')';
 
   function applyFilters() {
-    const v = curVar(), keep = (s) => S.on[s.cls] && ageMin(s) <= S.maxAge && v.get(s) != null;
+    const v = curVar(), keep = (s) => S.on[s.cls] && ageMin(s) <= S.maxAge && (!S.dots || v.get(s) != null);
     S.vAir = S.air.filter(keep); S.vOth = S.oth.filter(keep);
     S.fresh = S.air.concat(S.oth).filter((s) => S.on[s.cls] && ageMin(s) <= S.maxAge);
   }
@@ -202,8 +232,8 @@
       for (const s of list) {
         const x = s.mx * W - tl.x, y = s.my * W - tl.y;
         if (x < -12 || y < -12 || x > size.x + 12 || y > size.y + 12) continue;
-        const val = v.get(s), a = clamp(1 - Math.max(0, ageMin(s) - 60) / Math.max(60, S.maxAge) * 0.55, 0.4, 1);
-        const c = ramp(v.stops, val), r = big ? rad : rad * 0.85;
+        const a = clamp(1 - Math.max(0, ageMin(s) - 60) / Math.max(60, S.maxAge) * 0.55, 0.4, 1);
+        const c = S.dots ? ramp(v.stops, v.get(s)) : NEUTRAL, r = (big ? rad : rad * 0.85) * (S.dots ? 1 : 0.72);
         ctx.fillStyle = rgb(c, a); ctx.strokeStyle = 'rgba(8,14,22,.9)'; ctx.lineWidth = 1;
         ctx.beginPath();
         if (s.cls === 'air') ctx.arc(x, y, r, 0, 6.2832); else ctx.rect(x - r * 0.85, y - r * 0.85, r * 1.7, r * 1.7);
@@ -215,21 +245,28 @@
     S.drawn = { xs, ys, st };
 
     // barbs and labels, thinned so the map stays readable
-    const cell = z < 5 ? 38 : z < 7 ? 34 : 30, used = new Set();
+    const fields = z >= 5 ? txtFields() : [], nT = fields.length, half = Math.ceil(nT / 2), LH = 11.5;
+    const base = z < 5 ? 38 : z < 7 ? 34 : 30, used = new Set();
+    const cw = base + (nT ? 24 * (nT > 1 ? 2 : 1) : 0), ch = base + (nT > 2 ? LH * (half - 1) : 0);
     ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.textBaseline = 'middle';
     const order = st.slice().sort((a, b) => (a.cls === 'air' ? 0 : 1) - (b.cls === 'air' ? 0 : 1));
     const idx = new Map(st.map((s, i) => [s, i]));
     for (const s of order) {
       const i = idx.get(s), x = xs[i], y = ys[i];
       if (x < 0 || y < 0 || x > size.x || y > size.y) continue;
-      const k = Math.floor(x / cell) + ',' + Math.floor(y / cell);
+      const k = Math.floor(x / cw) + ',' + Math.floor(y / ch);
       if (used.has(k)) continue; used.add(k);
       if (S.barbs && s.kt != null && s.dir != null && z >= 4) barb(x, y, s.kt, s.dir, rad);
-      if (S.labels && z >= 5.5) {
-        const t = v.lab(v.get(s), S.U);
-        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(8,14,22,.92)'; ctx.fillStyle = '#e7eef8';
-        ctx.strokeText(t, x + rad + 2, y + rad + 4); ctx.fillText(t, x + rad + 2, y + rad + 4);
-      }
+      // Text sits in fixed slots around the dot (first half left, rest right), like a station model.
+      const pad = rad + (S.barbs ? 5 : 3);
+      fields.forEach((f, j) => {
+        const val = f.get(s); if (val == null) return;
+        const side = nT === 1 || j >= half ? 1 : -1, row = side < 0 ? j : j - (nT === 1 ? 0 : half), cnt = nT === 1 ? 1 : side < 0 ? half : nT - half;
+        const t = f.lab(val, S.U), tx = x + side * pad, ty = y + (row - (cnt - 1) / 2) * LH;
+        ctx.textAlign = side < 0 ? 'right' : 'left'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(8,14,22,.92)'; ctx.fillStyle = f.tc;
+        ctx.strokeText(t, tx, ty); ctx.fillText(t, tx, ty);
+      });
+      ctx.textAlign = 'left';
     }
     if (S.sel) {
       const i = st.findIndex((s) => s.key === S.sel);
@@ -327,12 +364,36 @@
   }
 
   /* ------------------------------------------------------------------ controls */
+  // Product table: one row per product with a "Color" radio (what the gradient shows) and a "Text" checkbox (print the value on the map).
   function renderVars() {
-    $('varList').innerHTML = VARS.map((v) => '<label class="opt' + (v.k === S.var ? ' on' : '') + '"><input type="radio" name="var" value="' + v.k + '"' + (v.k === S.var ? ' checked' : '') + '>' + esc(v.label) + '</label>').join('');
+    let h = '<div class="phead"><span></span><span>Color</span><span>Text</span></div>';
+    for (const g of GROUPS) {
+      h += '<div class="pgrp">' + esc(g) + '</div>';
+      for (const v of VARS.filter((x) => x.g === g)) {
+        h += '<div class="prow" data-k="' + v.k + '"><span class="pn">' + esc(v.label) + '</span>'
+          + '<label class="hit"><input type="radio" name="var" value="' + v.k + '" aria-label="Color the map by ' + esc(v.label) + '"></label>'
+          + '<label class="hit"><input type="checkbox" data-tx="' + v.k + '" aria-label="Show ' + esc(v.label) + ' as text on the map"></label></div>';
+      }
+    }
+    $('varList').innerHTML = h; syncDisplay();
+  }
+  // Updates checked/disabled state in place, so keyboard focus is never lost while clicking.
+  function syncDisplay() {
+    $('varList').querySelectorAll('.prow').forEach((r) => {
+      const k = r.dataset.k, rd = r.querySelector('input[type=radio]'), cb = r.querySelector('input[type=checkbox]');
+      rd.checked = k === S.var; cb.checked = S.text.includes(k); cb.disabled = !cb.checked && S.text.length >= MAX_TEXT;
+      r.classList.toggle('on', rd.checked && S.dots); r.classList.toggle('tx', cb.checked);
+    });
+    $('tgDots').checked = S.dots; $('tgBarb').checked = S.barbs; $('varList').classList.toggle('nodots', !S.dots);
+    $('txHint').textContent = (S.text.length ? S.text.length + ' of ' + MAX_TEXT + ' text values shown on the map.' : 'No text on the map.') + (S.text.length >= MAX_TEXT ? ' Untick one to add another.' : '');
+    $('clrTx').classList.toggle('hidden', !S.text.length);
   }
   function renderNets() {
     const cnt = {}; for (const s of S.all.values()) cnt[s.cls] = (cnt[s.cls] || 0) + 1;
-    $('netList').innerHTML = Object.entries(CLASSES).map(([k, c]) => '<label class="opt"><input type="checkbox" data-c="' + k + '"' + (S.on[k] ? ' checked' : '') + '><i class="sh ' + c.shape + '"></i>' + esc(c.label) + '<span class="n">' + (cnt[k] || 0).toLocaleString() + '</span></label>').join('');
+    const nl = $('netList');
+    if (!nl.firstChild) nl.innerHTML = Object.entries(CLASSES).map(([k, c]) => '<label class="opt"><input type="checkbox" data-c="' + k + '"><i class="sh ' + c.shape + '"></i>' + esc(c.label) + '<span class="n" data-n="' + k + '"></span></label>').join('');
+    nl.querySelectorAll('input[data-c]').forEach((i) => { i.checked = !!S.on[i.dataset.c]; i.parentNode.classList.toggle('on', i.checked); });
+    nl.querySelectorAll('[data-n]').forEach((n) => { n.textContent = (cnt[n.dataset.n] || 0).toLocaleString(); });
     const z = map.getZoom(), loaded = [...S.states.values()].filter((x) => x.n > 0).length;
     $('netHint').textContent = z < 6 ? 'Zoom in past state level and the mesonet, road-weather and soil stations for the states in view load automatically. ' + (loaded ? loaded + ' state' + (loaded > 1 ? 's' : '') + ' loaded.' : '') : 'Loaded ' + loaded + ' state' + (loaded === 1 ? '' : 's') + ' so far. New states load as you pan.';
     $('loadAll').classList.toggle('hidden', !S.bbox.size);
@@ -345,18 +406,27 @@
     $('chipT').textContent = S.coreAt ? 'updated ' + new Date(S.coreAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
   }
   function legend() {
-    const v = curVar(), st = v.stops, lo = st[0][0], hi = st[st.length - 1][0];
+    const v = curVar(), st = v.stops, lo = st[0][0], hi = st[st.length - 1][0], tf = txtFields();
     const grad = st.map((s) => s[1] + ' ' + ((s[0] - lo) / (hi - lo) * 100).toFixed(1) + '%').join(',');
-    const unit = v.k === 't' || v.k === 'feel' || v.k === 'td' ? '°' + S.U.t : v.k === 'rh' ? '%' : v.k === 'kt' || v.k === 'gust' ? (S.U.w === 'kmh' ? 'km/h' : S.U.w) : v.k === 'mslp' ? 'hPa' : v.k === 'vis' ? (S.U.t === 'C' ? 'km' : 'mi') : (S.U.t === 'C' ? 'mm' : 'in');
-    $('legend').innerHTML = '<b>' + esc(v.label) + ' (' + unit + ')</b><div class="bar" style="background:linear-gradient(90deg,' + grad + ')"></div><div class="tk">' + v.ticks.map((t) => '<span>' + esc(v.lab(t, S.U)) + '</span>').join('') + '</div>';
+    let h = '';
+    if (S.dots) h += '<b>' + esc(v.label) + ' (' + esc(v.unit(S.U)) + ')</b><div class="bar" style="background:linear-gradient(90deg,' + grad + ')"></div><div class="tk">' + v.ticks.map((t) => '<span>' + esc(v.lab(t, S.U)) + '</span>').join('') + '</div>';
+    if (tf.length) h += '<div class="lgt">' + tf.map((f) => '<span><i style="background:' + f.tc + '"></i>' + esc(f.label) + ' (' + esc(f.unit(S.U)) + ')</span>').join('') + '</div>';
+    if (S.barbs) h += '<div class="lgb">Wind barbs in knots: flag 50, full barb 10, half barb 5. Circle = calm.</div>';
+    $('legend').innerHTML = h; $('legend').classList.toggle('hidden', !h);
   }
+  function displayChanged() { saveDisplay(); syncDisplay(); applyFilters(); legend(); draw(); updateChips(); scheduleArea(); hash(); }
 
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.name === 'var' && t.type === 'radio') { S.var = t.value; S.dots = true; displayChanged(); }   // picking a color product also turns the gradient on
+    else if (t.id === 'clrTx') { S.text = []; displayChanged(); }
+  });
   document.addEventListener('change', (e) => {
     const t = e.target;
-    if (t.name === 'var') { S.var = t.value; renderVars(); legend(); refresh(); hash(); }
-    else if (t.dataset && t.dataset.c) { S.on[t.dataset.c] = t.checked; if (t.checked) loadView(); refresh(); }
-    else if (t.id === 'tgBarb') { S.barbs = t.checked; draw(); }
-    else if (t.id === 'tgLab') { S.labels = t.checked; draw(); }
+    if (t.id === 'tgDots') { S.dots = t.checked; displayChanged(); }
+    else if (t.id === 'tgBarb') { S.barbs = t.checked; displayChanged(); }
+    else if (t.dataset && t.dataset.tx) { const set = new Set(S.text); if (t.checked) set.add(t.dataset.tx); else set.delete(t.dataset.tx); S.text = cleanText([...set]); displayChanged(); }
+    else if (t.dataset && t.dataset.c) { S.on[t.dataset.c] = t.checked; t.parentNode.classList.toggle('on', t.checked); if (t.checked) loadView(); refresh(); }
     else if (t.id === 'uT' || t.id === 'uW') { S.U.t = $('uT').value; S.U.w = $('uW').value; try { localStorage.setItem('cs-obs-units', JSON.stringify(S.U)); } catch (x) { /* ignore */ } legend(); draw(); renderArea(); if (S.sel) renderStation(); }
     else if (t.id === 'maxAge') { S.maxAge = +t.value; refresh(); }
   });
@@ -395,8 +465,8 @@
     const s = nearest(e.containerPoint.x, e.containerPoint.y, 10);
     map.getContainer().style.cursor = s ? 'pointer' : '';
     if (!s) { hov.classList.add('hidden'); return; }
-    const v = curVar(), U = S.U;
-    hov.innerHTML = '<b>' + esc(title(s.name)) + ', ' + esc(s.state) + '</b><div class="mono">' + esc(v.label) + ': ' + esc(v.fmt(v.get(s), U)) + '</div><div class="mono">' + fT(s.t, U) + ' / Td ' + fT(s.td, U) + (s.kt != null ? ' | ' + (s.dir != null ? compass(s.dir) + ' ' : '') + fW(s.kt, U) : '') + '</div><div class="dim">' + esc(s.id) + ' - ' + ago(s) + '</div>';
+    const U = S.U, shown = (S.dots ? [curVar()] : []).concat(txtFields().filter((f) => !S.dots || f.k !== S.var));
+    hov.innerHTML = '<b>' + esc(title(s.name)) + ', ' + esc(s.state) + '</b>' + shown.map((v) => '<div class="mono">' + esc(v.label) + ': ' + esc(v.fmt(v.get(s), U)) + '</div>').join('') + '<div class="mono">' + fT(s.t, U) + ' / Td ' + fT(s.td, U) + (s.kt != null ? ' | ' + (s.dir != null ? compass(s.dir) + ' ' : '') + fW(s.kt, U) : '') + '</div><div class="dim">' + esc(s.id) + ' - ' + ago(s) + '</div>';
     hov.classList.remove('hidden');
     const w = map.getSize(); hov.style.left = Math.min(w.x - 270, e.containerPoint.x + 14) + 'px'; hov.style.top = Math.max(6, e.containerPoint.y - 12) + 'px';
   });
@@ -623,7 +693,7 @@
   /* ------------------------------------------------------------------ boot */
   function hash() {
     const c = map.getCenter(), s = S.sel ? S.all.get(S.sel) : null;
-    const h = '#v=' + S.var + '&c=' + c.lat.toFixed(3) + ',' + c.lng.toFixed(3) + '&z=' + map.getZoom() + (s ? '&s=' + encodeURIComponent(s.net + ':' + s.id) + '&st=' + encodeURIComponent(s.state) : '');
+    const h = '#v=' + S.var + '&d=' + (S.dots ? 1 : 0) + '&b=' + (S.barbs ? 1 : 0) + '&x=' + S.text.join(',') + '&c=' + c.lat.toFixed(3) + ',' + c.lng.toFixed(3) + '&z=' + map.getZoom() + (s ? '&s=' + encodeURIComponent(s.net + ':' + s.id) + '&st=' + encodeURIComponent(s.state) : '');
     try { history.replaceState(null, '', h); } catch (e) { /* ignore */ }
   }
   map.on('moveend zoomend resize', () => { draw(); hash(); renderNets(); loadView(); scheduleArea(); });
@@ -631,6 +701,9 @@
   (function fromHash() {
     const p = new URLSearchParams(location.hash.slice(1));
     if (VARS.some((v) => v.k === p.get('v'))) S.var = p.get('v');
+    if (p.has('d')) S.dots = p.get('d') !== '0';
+    if (p.has('b')) S.barbs = p.get('b') !== '0';
+    if (p.has('x')) S.text = cleanText(p.get('x').split(','));
     const c = (p.get('c') || '').split(',').map(Number), z = +p.get('z');
     if (c.length === 2 && c.every(Number.isFinite) && Number.isFinite(z)) map.setView(c, clamp(z, 3, 12), { animate: false });
     if (p.get('s')) { S.pendingSel = p.get('s'); if (p.get('st')) S.pendingState = p.get('st'); }

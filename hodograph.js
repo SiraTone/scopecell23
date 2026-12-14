@@ -596,8 +596,7 @@
   function initMap() {
     S.map = L.map('map', { zoomSnap: 1, zoomDelta: 1, minZoom: 3, maxZoom: 9, attributionControl: false, zoomControl: false });
     L.control.zoom({ position: 'bottomright', zoomInText: '', zoomOutText: '' }).addTo(S.map);
-    const base = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
-    L.tileLayer(base + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 10, maxZoom: 11, crossOrigin: true, detectRetina: true, className: 'basetile' }).addTo(S.map);
+    CSBasemap.add(S.map, {});
     S.map.setView([38.5, -96], 4);
     initLabels();
     S.group = L.layerGroup().addTo(S.map);

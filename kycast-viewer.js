@@ -43,22 +43,20 @@
 
   // ------------------------------------------------------------------ map
   const BASES = {
-    dark: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', 'dark'],
-    light: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', 'light'],
-    street: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', 'light'],
+    dark: ['', 'dark'],
+    light: ['', 'light'],
+    street: ['', 'light'],
   };
   const map = L.map('map', { zoomSnap: 0.25, minZoom: 5, maxZoom: 11, zoomControl: true, attributionControl: false }).setView([37.75, -85.75], 7.25);
   window.__kyMap = map;
-  let baseLayer = null;
+  const basemap = CSBasemap.add(map, { theme: (BASES[store.get('base', 'dark')] || BASES.dark)[1] });
   function setBase(k) {
-    if (baseLayer) map.removeLayer(baseLayer);
-    baseLayer = L.tileLayer(BASES[k][0], { maxNativeZoom: 10, maxZoom: 11, crossOrigin: true }).addTo(map);
-    baseLayer.setZIndex(1);
+    basemap.setTheme((BASES[k] || BASES.dark)[1]);
     store.set('base', k);
   }
   const PANES = { refl: 420, storm: 430, spc: 435, tor: 440, lines: 450, towns: 460 };
   Object.entries(PANES).forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
-  L.control.attribution({ prefix: false }).addAttribution('KyCast on NOAA GFS | basemap Esri').addTo(map);
+  L.control.attribution({ prefix: false }).addAttribution('KyCast on NOAA GFS | map data Natural Earth, US Census').addTo(map);
 
 
   // ------------------------------------------------------------------ SPC outlooks (public NWS GeoJSON, CORS-open)

@@ -16,12 +16,11 @@
   const S = { meta: null, buf: null, urls: [], idx: 3, playing: false, timer: null, lastIssued: null, probe: null, host: null, loads: 0 };
 
   const map = L.map('map', { zoomSnap: 0.25, minZoom: 5, maxZoom: 11, attributionControl: false }).setView([37.75, -85.75], 7.25);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 10, maxZoom: 11, crossOrigin: true }).addTo(map);
+  CSBasemap.add(map, { cities: true });
   map.createPane('radar').style.zIndex = 420;
   map.createPane('ref').style.zIndex = 450;
   map.getPane('ref').style.pointerEvents = 'none';
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { pane: 'ref', maxNativeZoom: 10, maxZoom: 11, crossOrigin: true }).addTo(map);
-  L.control.attribution({ prefix: false }).addAttribution('KyCast nowcast on NOAA MRMS | basemap Esri').addTo(map);
+  L.control.attribution({ prefix: false }).addAttribution('KyCast nowcast on NOAA MRMS | map data Natural Earth, US Census').addTo(map);
   let overlay = null;
 
   $('legend').innerHTML = '<span>dBZ</span>' + STOPS.filter((s) => (s[0] >= 10 && s[0] <= 70 && s[0] % 10 === 0) || s[0] === 35 || s[0] === 45)

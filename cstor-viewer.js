@@ -19,23 +19,16 @@
   }
 
   // Map setup
-  const BASES = {
-    dark: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-    light: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-    street: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-  };
   const map = L.map('map', { zoomSnap: 0.25, minZoom: 3, maxZoom: 11, zoomControl: true, attributionControl: false }).setView([38.5, -96.0], 4.5);
   map.on('click', () => document.body.classList.remove('sideopen'));
-  let baseLayer = null;
+  const basemap = CSBasemap.add(map, { theme: store.get('base', 'dark') === 'dark' ? 'dark' : 'light' });
   function setBase(k) {
-    if (baseLayer) map.removeLayer(baseLayer);
-    baseLayer = L.tileLayer(BASES[k] || BASES.dark, { maxNativeZoom: 10, maxZoom: 11, crossOrigin: true }).addTo(map);
-    baseLayer.setZIndex(1);
+    basemap.setTheme(k === 'dark' ? 'dark' : 'light');
     store.set('base', k);
   }
   const PANES = { spc: 420, tor: 430, warn: 440 };
   Object.entries(PANES).forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
-  L.control.attribution({ prefix: false }).addAttribution('CS-TOR v2.2 | NWS/SPC | Esri').addTo(map);
+  L.control.attribution({ prefix: false }).addAttribution('CS-TOR v2.2 | NWS/SPC | Natural Earth, US Census').addTo(map);
 
   const savedBase = store.get('base', 'dark');
   $('#baseSel').value = savedBase;
