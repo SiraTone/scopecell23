@@ -4,6 +4,11 @@
  * disappear, or reorder when navigating across cellscope.live.
  */
 (function () {
+  // Resolve from the shared script so nested pages use the same background.
+  const contours = document.createElement('script');
+  contours.src = new URL('site-contours.js', document.currentScript.src).href;
+  document.head.append(contours);
+
   var SITE_NAV_ITEMS = [
     { key: 'kycast', href: 'kycast', label: 'KyCast', badge: 'Discontinued', className: 'kc-disc' },
     { key: 'products', href: 'products', label: 'Products' },
