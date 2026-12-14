@@ -11,7 +11,7 @@ import os
 import re
 import sys
 
-NAV_VERSION = "20261210"
+NAV_VERSION = "20261214"
 
 NAV_ITEMS = [
     {"key": "kycast", "href": "kycast", "label": "KyCast", "badge": "Discontinued", "cls": "kc-disc"},
