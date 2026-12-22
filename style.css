@@ -215,3 +215,17 @@ nav a.on{color:var(--ink);background:rgba(59,130,246,.16);box-shadow:inset 0 0 0
 .kc-disc em{font-style:normal;font-size:.68em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#b3261e;color:#fff;border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:1px}
 .kc-banner{background:#b3261e;color:#fff;padding:14px 18px;text-align:center;font:600 15px/1.45 Inter,system-ui,sans-serif;border-bottom:3px solid #7a1812}
 .kc-banner b{text-transform:uppercase;letter-spacing:.05em}
+
+/* boxes, stat bar and segmented buttons */
+.card{padding:28px 28px 30px}
+.card h3{font-size:1.6rem;font-weight:500;letter-spacing:-.02em;margin:0 0 10px}
+.card p{margin:0 0 16px;font-size:1rem}
+.tiles,.sched.statbar{display:grid;gap:0;background:var(--panel);border:1px solid var(--rule)}
+.tile,.sched.statbar div{border:0;background:none;padding:18px}
+.tile b,.sched.statbar span{display:block;font-family:var(--serif);font-size:2.2rem;font-weight:500;line-height:1.15;color:var(--gold,var(--accent))}
+.sched.statbar b{display:block;order:2;font:.88rem var(--sans);letter-spacing:0;text-transform:none;color:var(--mute)}
+.sched.statbar div{display:flex;flex-direction:column;min-width:0}
+.sched.statbar span{font-size:1.5rem;overflow-wrap:anywhere}
+.pvbar.seg,.pvbar{gap:0}
+.pvbar button{margin:0 -1px -1px 0;padding:8px 16px;font:.82rem var(--mono);background:transparent;color:var(--mute);border:1px solid var(--rule)}
+.pvbar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);position:relative}
