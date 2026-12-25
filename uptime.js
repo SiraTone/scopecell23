@@ -26,13 +26,12 @@
     return null;
   }
 
-  function buildDays(runs, cycles, startIso, now) {
+  function buildDays(runs, allCycles, startIso, now, daily) {
     const runTimes = runs.map((r) => Date.parse(r.run_utc)).filter(Number.isFinite);
-    const cycMin = 1440 / cycles.length;
-    const halfCyc = (cycMin / 2) * 60e3;
     const today = iso(now), days = [];
     for (let d = Date.parse(startIso); iso(d) <= today; d += DAY) {
-      const date = iso(d); let down = 0; const incidents = [];
+      const date = iso(d), cycles = daily && date >= daily.from ? [daily.cycle] : allCycles;
+      const cycMin = 1440 / cycles.length, halfCyc = (cycMin / 2) * 60e3; let down = 0; const incidents = [];
       cycles.forEach((c) => {
         const t = d + c * 3600e3;
         if (t + GRACE_H * 3600e3 > now) return;            // not due yet
@@ -111,11 +110,14 @@
       host.dataset.latest ? getLatest(host.dataset.latest) : Promise.resolve(null),
     ]);
     const combined = (Array.isArray(idx) ? idx.slice() : []);
-    if (latest && latest.run_utc) combined.push({ run_utc: latest.run_utc });
+    if (latest && latest.run_utc) combined.push({ run_utc: latest.run_utc, model: latest.model });
     if (!combined.length) { host.className = 'sbars'; host.innerHTML = '<div class="sbars-head"><span class="sbars-name">' + label + '</span><span class="sbars-state">Uptime history unavailable</span></div>'; return; }
     const runs = host.dataset.since ? combined.filter((r) => r.run_utc >= host.dataset.since) : combined;
     if (!runs.length) { host.className = 'sbars'; host.innerHTML = '<div class="sbars-head"><span class="sbars-name">' + label + '</span><span class="sbars-state">Uptime history unavailable</span></div>'; return; }
     const start = runs.map((r) => r.run_utc).sort()[0].slice(0, 10);
-    render(host, label, buildDays(runs, cycles, start, Date.now()), 'A day counts as down for each scheduled run that was not published within ' + GRACE_H + ' hours. Times are UTC.');
+    // Models that run once a day (data-daily-model) are held to their one cycle from the first day they appear.
+    const first = host.dataset.dailyModel && runs.filter((r) => (r.model || '').includes(host.dataset.dailyModel)).map((r) => r.run_utc.slice(0, 10)).sort()[0];
+    const daily = first ? { from: first, cycle: +host.dataset.dailyCycle } : null;
+    render(host, label, buildDays(runs, cycles, start, Date.now(), daily), 'A day counts as down for each scheduled run that was not published within ' + GRACE_H + ' hours. Times are UTC.');
   });
 })();

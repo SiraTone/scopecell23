@@ -15,30 +15,32 @@
       const run = await response.json();
       const time = new Date(run.run_utc);
       const stamp = time.toISOString().slice(5, 13).replace('T', ' ') + 'Z';
-      const frames = run.frames.filter(name => /^[\w.-]+_F\d+\.png$/i.test(name)).slice(0, 3);
+      const daily = Boolean(run.valid_start_utc);
+      const frames = run.frames.filter(name => (daily ? /^[\w.-]+_day\.png$/i : /^[\w.-]+_F\d+\.png$/i).test(name)).slice(0, daily ? 1 : 3);
       const key = JSON.stringify([run.run_utc, run.published, frames]);
-      if (frames.length !== 3 || key === displayed) return;
+      if (frames.length !== (daily ? 1 : 3) || key === displayed) return;
 
-      // Swap only after all three images decode so publication never mixes two runs.
+      // Swap only after all images decode so publication never mixes two runs.
       const maps = await Promise.all(frames.map(async (name, i) => {
-        const hour = Number(name.match(/_F(\d+)/i)[1]);
         const link = document.createElement('a');
         link.className = 'forecast-map';
         link.style.setProperty('--level', i);
         link.href = base + name + '?v=' + encodeURIComponent(run.published || run.run_utc);
         const image = new Image();
-        image.alt = '';
+        image.alt = daily ? 'CS-TOR ' + run.version + ' tornado map, ' + run.valid_start_utc.slice(0, 10) : '';
         image.src = link.href;
         const label = document.createElement('span');
-        label.textContent = 'CS-TOR ' + stamp + ' +' + hour + 'h';
+        label.textContent = 'CS-TOR ' + stamp + ' +' + Number(name.match(/_F(\d+)/i)[1]) + 'h';
         const face = document.createElement('div');
         face.className = 'forecast-face';
-        face.append(image, label);
+        face.append(image);
+        if (!daily) face.append(label);   // the daily map carries its own title
         link.append(face);
         await image.decode();
         return link;
       }));
       // Paint the upper maps last to expose the lower edge of every forecast.
+      stack.classList.toggle('single', daily);
       stack.replaceChildren(...maps.reverse());
       displayed = key;
     } catch (error) {

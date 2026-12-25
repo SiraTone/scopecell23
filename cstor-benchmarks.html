@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CS-TOR v2.2 Benchmarks - CellScope</title>
-<meta name="description" content="CS-TOR v2.2 out-of-year 2024-2025 verification benchmarks, lead-time skill, and release notes.">
-<meta property="og:title" content="CS-TOR v2.2 Benchmarks - CellScope">
-<meta property="og:description" content="CS-TOR v2.2 out-of-year 2024-2025 verification benchmarks, lead-time skill, and release notes.">
+<title>CS-TOR v3.0 Benchmarks - CellScope</title>
+<meta name="description" content="CS-TOR v3.0 tested on 721 days it never trained on, next to SPC outlooks, with its limits.">
+<meta property="og:title" content="CS-TOR v3.0 Benchmarks - CellScope">
+<meta property="og:description" content="CS-TOR v3.0 tested on 721 days it never trained on, next to SPC outlooks, with its limits.">
 <meta property="og:image" content="og.png">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
@@ -25,14 +25,12 @@
   .bench-card{border:1px solid var(--rule);background:#fff;margin:18px 0;overflow:hidden}
   .bench-card img{width:100%;height:auto;display:block}
   .table-wrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--rule);background:var(--panel)}
-  .table-wrap table.sk{margin:0;min-width:760px}
+  .table-wrap table.sk{margin:0;min-width:520px}
   .table-wrap table.sk th,.table-wrap table.sk td{padding:9px 12px;font-size:.86rem}
   .table-wrap table.sk th{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:rgba(255,255,255,.02)}
-  .table-wrap table.sk td:last-child,.table-wrap table.sk th:last-child{text-align:left;font-family:var(--mono);font-size:.78rem}
-  .table-wrap table.sk td:nth-child(2),.table-wrap table.sk th:nth-child(2){text-align:left}
-  .v22-list{margin:12px 0 22px;padding-left:20px;color:var(--mute)}
-  .v22-list li{margin:8px 0;line-height:1.55}
-  .v22-list b{color:var(--ink)}
+  .v-list{margin:12px 0 22px;padding-left:20px;color:var(--mute)}
+  .v-list li{margin:8px 0;line-height:1.55}
+  .v-list b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -47,111 +45,98 @@
     <a class="back-link" href="cstor">&larr; Back to CS-TOR</a>
     <a class="pv-open" href="cstor-viewer">Open interactive map &rarr;</a>
   </div>
-  <h1>CS-TOR v2.2 Benchmarks <span class="vbadge">v2.2</span></h1>
-  <p class="lede" style="max-width:58ch">Out-of-year 2024&ndash;2025 verification benchmarks and lead-time skill results for CS-TOR v2.2. Experimental research model; not an official NWS or SPC forecast product.</p>
-
+  <h1>CS-TOR v3.0 Benchmarks <span class="vbadge">v3.0</span></h1>
+  <p class="lede" style="max-width:58ch">CS-TOR v3.0 gives the chance of a tornado within 25 miles of a point between 18 and 06 UTC, from the 06 UTC HRRR run. The design was frozen first, then scored on every day from January 1, 2025 to December 22, 2026. Research model, not an official NWS or SPC forecast.</p>
   <div class="tiles">
-    <div class="tile"><b>7 / 9</b><span>Major outbreaks with 100% (1/1) 10% blob precision, including all 3 unseen 2025 outbreaks</span></div>
-    <div class="tile"><b>0 / 0</b><span>False 10% blobs on quiet/null day check (MaxP 2.8%, BSS +0.0238)</span></div>
-    <div class="tile"><b>0.9930</b><span>Peak 2025 outbreak ROC-AUC (2025-03-14: PR-AUC 0.6175, BSS +0.3450, 100% Cap@5%)</span></div>
-    <div class="tile"><b>F03&ndash;F18</b><span>Positive verification skill retained across lead times (Mean ROC-AUC &gt; 0.984)</span></div>
+    <div class="tile"><b>721</b><span>Test days, none used in training</span></div>
+    <div class="tile"><b>139x</b><span>Average precision over the base rate, all 721 days</span></div>
+    <div class="tile"><b>106x</b><span>SPC 06 UTC outlook, same days and scoring</span></div>
+    <div class="tile"><b>125x</b><span>SPC 16 UTC outlook. The gap to v3.0 is within the margin of error</span></div>
   </div>
 </section>
 
 <section>
-  <h2>Summary Benchmark Card</h2>
-  <p class="sub">Out-of-year verification overview for CS-TOR v2.2.</p>
-  <div class="bench-card">
-    <img src="cstor-v22-benchmarks.svg" alt="CS-TOR v2.2 out-of-year benchmark summary card">
-  </div>
-</section>
-
-<section>
-  <h2>2024&ndash;2025 Out-of-Year Verification (18Z F06, +6h window)</h2>
-  <p class="sub">Evaluated on unseen 2024 and 2025 severe-weather outbreaks plus a quiet/null day check.</p>
-  <div class="table-wrap">
-    <table class="sk">
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Case</th>
-          <th>MaxP</th>
-          <th>Tor</th>
-          <th>Blobs@10%</th>
-          <th>ROC-AUC</th>
-          <th>PR-AUC</th>
-          <th>BSS</th>
-          <th>Cap@5%</th>
-          <th>Cap@10%</th>
-          <th>Top Failure-Mode Flag</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>2024-04-26</td><td>Omaha / Minden NE-IA Outbreak</td><td>12.6%</td><td>19</td><td>1/1</td><td>0.9961</td><td>0.2077</td><td>+0.0993</td><td>100.0%</td><td>84.2%</td><td>[MOD] INITIATION UNCERTAINTY</td></tr>
-        <tr><td>2024-04-27</td><td>Sulphur / Marietta OK Outbreak</td><td>16.7%</td><td>23</td><td>1/2</td><td>0.9930</td><td>0.2432</td><td>+0.1599</td><td>100.0%</td><td>100.0%</td><td>[MOD] INITIATION UNCERTAINTY</td></tr>
-        <tr><td>2024-05-06</td><td>Barnsdall OK EF4 Outbreak</td><td>44.1%</td><td>30</td><td>1/1</td><td>0.9789</td><td>0.3556</td><td>+0.2397</td><td>96.7%</td><td>96.7%</td><td>[HIGH] INITIATION UNCERTAINTY</td></tr>
-        <tr><td>2024-05-21</td><td>Greenfield IA EF4 Outbreak</td><td>28.2%</td><td>13</td><td>1/1</td><td>0.9936</td><td>0.3318</td><td>+0.1662</td><td>100.0%</td><td>92.3%</td><td>[MOD] CAP HOLD RISK</td></tr>
-        <tr><td>2024-05-25</td><td>Valley View TX / Claremore OK</td><td>16.7%</td><td>12</td><td>1/2</td><td>0.9822</td><td>0.0940</td><td>+0.0368</td><td>66.7%</td><td>25.0%</td><td>[HIGH] INITIATION UNCERTAINTY</td></tr>
-        <tr><td>2024-05-26</td><td>KY / AR / MO Memorial Day</td><td>44.1%</td><td>26</td><td>1/1</td><td>0.9871</td><td>0.4615</td><td>+0.2464</td><td>96.2%</td><td>84.6%</td><td>[HIGH] INITIATION UNCERTAINTY</td></tr>
-        <tr><td>2024-08-15</td><td>Quiet / Null Day Check</td><td>2.8%</td><td>2</td><td>0/0</td><td>0.9965</td><td>0.0618</td><td>+0.0238</td><td>&mdash;</td><td>&mdash;</td><td>[LOW] NO MAJOR BUST FLAGS</td></tr>
-        <tr><td>2025-03-14</td><td>2025-03-14 MO / AR / IL Outbreak</td><td>76.9%</td><td>77</td><td>1/1</td><td>0.9930</td><td>0.6175</td><td>+0.3450</td><td>100.0%</td><td>83.1%</td><td>[HIGH] INITIATION UNCERTAINTY</td></tr>
-        <tr><td>2025-04-02</td><td>2025-04-02 Mid-South / OH Valley</td><td>100.0%</td><td>65</td><td>1/1</td><td>0.9918</td><td>0.4564</td><td>+0.0631</td><td>100.0%</td><td>100.0%</td><td>[LOW] NO MAJOR BUST FLAGS</td></tr>
-        <tr><td>2025-05-16</td><td>2025-05-16 St. Louis / KY Outbreak</td><td>100.0%</td><td>13</td><td>1/1</td><td>0.9903</td><td>0.1403</td><td>-0.8796</td><td>100.0%</td><td>100.0%</td><td>[MOD] INITIATION UNCERTAINTY</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <img class="shot" src="cstor-v22-benchmarks.png" alt="CS-TOR v2.2 2024-2025 out-of-year verification benchmark chart">
-  <p class="cap">CS-TOR v2.2 out-of-year verification across 2024&ndash;2025 severe-weather outbreaks and quiet/null day check.</p>
-</section>
-
-<section>
-  <h2>Lead-Time Skill Degradation (F03 &rarr; F18, 00Z&ndash;06Z Valid Window)</h2>
-  <p class="sub">Mean verification metrics across 5 major outbreaks (2024-04-26, 2024-05-06, 2024-05-21, 2024-05-26, 2025-03-14).</p>
-  <div class="table-wrap">
-    <table class="sk">
-      <thead>
-        <tr>
-          <th>Lead</th>
-          <th>Init</th>
-          <th>Mean ROC-AUC</th>
-          <th>Mean PR-AUC</th>
-          <th>Mean BSS</th>
-          <th>Mean Cap@5%</th>
-          <th>Mean Cap@10%</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>F03</td><td>21Z</td><td>0.9899</td><td>0.4218</td><td>+0.1816</td><td>97.5%</td><td>85.7%</td></tr>
-        <tr><td>F06</td><td>18Z</td><td>0.9897</td><td>0.3949</td><td>+0.2193</td><td>98.6%</td><td>88.2%</td></tr>
-        <tr><td>F12</td><td>12Z</td><td>0.9906</td><td>0.3954</td><td>+0.1998</td><td>98.6%</td><td>88.5%</td></tr>
-        <tr><td>F15</td><td>09Z</td><td>0.9843</td><td>0.2528</td><td>+0.1209</td><td>95.7%</td><td>63.3%</td></tr>
-        <tr><td>F18</td><td>06Z</td><td>0.9878</td><td>0.3087</td><td>+0.1536</td><td>98.0%</td><td>84.5%</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <img class="shot" src="cstor-v22-lead-degradation.png" alt="CS-TOR v2.2 lead-time skill degradation from F03 to F18">
-  <p class="cap">CS-TOR v2.2 maintains positive skill (Mean ROC-AUC &gt; 0.984, Mean BSS &gt; +0.12, Mean Cap@5% &gt; 95%) through F18.</p>
-</section>
-
-<section>
-  <h2>Recent Verification Case (2026-12-06)</h2>
-  <p class="sub">Live-cycle verification snapshot for CS-TOR v2.2.</p>
-  <img class="shot" src="cstor-v22-2026-12-06-verification.png" alt="CS-TOR v2.2 2026-12-06 verification snapshot">
-  <p class="cap">CS-TOR v2.2 verification output for 2026-12-06.</p>
-</section>
-
-<section>
-  <h2>What's New in v2.2 &amp; Known Caveats</h2>
-  <ul class="v22-list">
-    <li><b>Expanded Lead-Time Coverage:</b> Forecast maps for F06, F12, and F15, with positive verification skill retained across F03&ndash;F18.</li>
-    <li><b>Improved Null-Day Discipline:</b> Stronger suppression of false-alarm areas on quiet and marginal days.</li>
-    <li><b>Failure-Mode Diagnostics HUD:</b> Automated corner panel flagging Cap Hold Risk, Initiation Uncertainty, Moisture Mix-Out / High LCL, and Messy / Linear Mode.</li>
-    <li><b>Out-of-Year Verification:</b> Independently evaluated on unseen 2024 and 2025 severe-weather outbreaks.</li>
-  </ul>
+  <h2>Benchmark card</h2>
+  <div class="bench-card"><img src="cstor-v30-benchmarks.svg" alt="Benchmark table: CS-TOR v3.0 next to SPC outlooks at 06 and 16 UTC and older CS-TOR versions 2.5 and 2.3"></div>
+  <p class="cap">Every row uses the same days, grid and tornadoes for all columns. A dash means that version was not run on those days.</p>
+  <h3>Where v3.0 loses</h3>
   <ul class="limits">
-    <li><b>Known Caveat:</b> On extreme-environment days, upper-end probabilities can saturate at 100.0%, which can cause localized over-forecasting when tornado counts are concentrated.</li>
-    <li><b>Experimental Status:</b> CS-TOR v2.2 is an experimental research model and is not an official NWS or SPC forecast product.</li>
+    <li><b>The biggest days.</b> Both SPC outlooks scored higher on all three 2025 outbreaks in the card. On April 2, v2.5 did too.</li>
+    <li><b>False alarms.</b> v3.0 put 10% or more somewhere on 20 of the 396 days with no tornado. The SPC 06 UTC outlook did that on none, the 16 UTC outlook on 3.</li>
+    <li><b>Its 10% areas.</b> 19% of the v3.0 area at 10% or higher had a tornado within 25 miles. SPC had 21% and 23%.</li>
   </ul>
+</section>
+
+<section>
+  <h2>Results by period</h2>
+  <p class="sub">Average precision (AP) measures how well the highest chances line up with where tornadoes happened. The multiple is AP divided by how often a tornado happens at a random point. Brier skill above zero beats always forecasting the average.</p>
+  <div class="table-wrap">
+    <table class="sk">
+      <thead><tr><th>Period</th><th>Days</th><th>AP</th><th>Multiple</th><th>95% range</th><th>Brier skill</th></tr></thead>
+      <tbody>
+        <tr><td>2025</td><td>365</td><td>0.199</td><td>153x</td><td>104 to 203</td><td>+0.120</td></tr>
+        <tr><td>January to June 2026</td><td>181</td><td>0.196</td><td>115x</td><td>77 to 175</td><td>+0.121</td></tr>
+        <tr><td>July to December 22, 2026</td><td>175</td><td>0.077</td><td>92x</td><td>51 to 135</td><td>+0.045</td></tr>
+        <tr><td>All of 2026</td><td>356</td><td>0.158</td><td>124x</td><td>87 to 188</td><td>+0.096</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Next to SPC outlooks</h2>
+  <img class="shot" src="cstor-v30-vs-spc.png" alt="Bar chart: CS-TOR v3.0 and SPC outlooks issued at 06, 13 and 16 UTC, by period" style="background:#fff">
+  <p class="cap">Same days, grid and tornadoes. SPC gets the better of its raw and smoothed score.</p>
+  <ul class="limits">
+    <li>v3.0 scored higher than the 06 and 13 UTC outlooks over all 721 days. Against the 16 UTC outlook the difference could be chance.</li>
+    <li>In July to December 2026 alone, none of the differences can be told apart from chance.</li>
+    <li>The comparison is not perfectly even. SPC forecasts a 24 hour period, and its 06 UTC outlook is issued before the data v3.0 uses exists.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Does 10% mean 10%?</h2>
+  <img class="shot" src="cstor-v30-reliability.png" alt="Reliability chart for January to June 2026: forecast chance against how often a tornado happened" style="background:#fff;max-width:640px">
+  <p class="cap">January to June 2026. Points on the dashed line are perfect. Bars show the 95% range.</p>
+</section>
+
+<section>
+  <h2>Next to older versions</h2>
+  <img class="shot" src="cstor-v30-versions.png" alt="Line charts of accuracy and Brier skill for CS-TOR 2.3, 2.3.1, 2.4, 2.5 and 3.0 on the same 124 days of 2025" style="background:#fff">
+  <p class="cap">The same 124 days of 2025. v2.2 is not in this chart because it was not run on these days. Older versions used different input data and were built for a slightly different tornado definition.</p>
+</section>
+
+<section>
+  <h2>Best and worst days of 2025</h2>
+  <img class="shot" src="cstor-v30-case-maps.png" alt="Maps of CS-TOR v3.0 and the SPC 06 UTC outlook on five days of 2025 with tornado paths on top" style="background:#fff">
+  <p class="cap">Days picked by rule: the three with the largest tornado area, then the largest under-forecast and over-forecast.</p>
+</section>
+
+<section>
+  <h2>One day: May 18, 2025</h2>
+  <img class="shot" src="cstor-v30-2025-05-18.png" alt="CS-TOR v3.0 map for May 18, 2025, highest over central Kansas">
+  <p class="cap">A test day, chosen because it was active. 42 tornadoes followed between 18 and 06 UTC. Most days look nothing like this.</p>
+</section>
+
+<section>
+  <h2>What changed from v2.2</h2>
+  <ul class="v-list">
+    <li><b>One map a day.</b> v2.2 updated hourly with 6 hour maps. v3.0 makes one 12 hour map, out about 08:30 UTC. It does not update during the day.</li>
+    <li><b>Tested on every day.</b> v2.2 was checked on 10 chosen dates. v3.0 is scored on 721 days in a row, quiet days included.</li>
+    <li><b>No failure-mode panel.</b> v3.0 does not produce those flags.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Known limits</h2>
+  <ul class="limits">
+    <li><b>Not scored against v2.2.</b> The two make different kinds of maps and we have not run v2.2 over these 721 days, so we give no v2.2 to v3.0 improvement figure.</li>
+    <li><b>High chances are rare.</b> Forecasts above 30% are too few to know how reliable they are.</li>
+    <li><b>Recent reports are early.</b> Tornado reports after August 2026 are preliminary points, not surveyed tracks.</li>
+    <li><b>No strength or timing.</b> The map does not say how strong a tornado might be or when it would happen.</li>
+    <li><b>Not for safety decisions.</b> Use the National Weather Service for warnings.</li>
+  </ul>
+  <p><a href="cstor-v22-benchmarks">v2.2 benchmarks &rarr;</a></p>
 </section>
 </main>
 

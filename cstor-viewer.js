@@ -1,4 +1,4 @@
-/* CS-TOR v2.2 Interactive Viewer (cellscope.live). Experimental, not an official forecast. */
+/* CS-TOR v3.0 Interactive Viewer (cellscope.live). Experimental, not an official forecast. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -35,7 +35,7 @@
   }
   const PANES = { spc: 420, tor: 430, warn: 440 };
   Object.entries(PANES).forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
-  L.control.attribution({ prefix: false }).addAttribution('CS-TOR v2.2 | NWS/SPC | Esri').addTo(map);
+  L.control.attribution({ prefix: false }).addAttribution('CS-TOR v3.0 | NWS/SPC | Esri').addTo(map);
 
   const savedBase = store.get('base', 'dark');
   $('#baseSel').value = savedBase;
@@ -80,12 +80,12 @@
   CITIES.forEach(([n, la, lo]) => L.circleMarker([la, lo], { pane: 'cities', radius: 2.2, color: '#e2e8f0', weight: 0, fillColor: '#e2e8f0', fillOpacity: .8, interactive: false })
     .bindTooltip(n, { permanent: true, direction: 'right', offset: [3, 0], className: 'cs-city', pane: 'cities' }).addTo(map));
 
-  // CS-TOR v2.2 layer: native vector contours (GeoJSON) drawn by Leaflet
+  // CS-TOR v3.0 layer: native vector contours (GeoJSON) drawn by Leaflet
   map.createPane('torlabels').style.zIndex = 436;
   map.getPane('torlabels').style.pointerEvents = 'none';
   const torRenderer = L.svg({ pane: 'tor', padding: 0.5 });
   let torLayer = null;
-  let current = { gj: null };
+  let current = { gj: null }, runNote = '';
   let torSeq = 0;
   const GJ_COLORS = {};
   function clearTor() { if (torLayer) { map.removeLayer(torLayer); torLayer = null; } }
@@ -116,7 +116,7 @@
     const mine = ++torSeq;
     clearTor();
     const note = $('#torNote');
-    note.textContent = '';
+    note.textContent = runNote;
     if (!$('#lyTor').checked) return;
     if (!gj) { note.textContent = 'Contour data for this frame is not published yet.'; return; }
     try {
@@ -144,6 +144,12 @@
       const d = new Date(m.run_utc);
       const z2 = (n) => String(n).padStart(2, '0');
       $('#runInfo').textContent = 'Model run ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ', ' + z2(d.getUTCHours()) + 'Z';
+      if (m.valid_start_utc) {
+        const pk = m.peak * 100, day = (s) => { const x = new Date(s); return x.getUTCDate() + ' ' + MON[x.getUTCMonth()] + ', ' + z2(x.getUTCHours()) + 'Z'; };
+        m.window = day(m.valid_start_utc) + ' to ' + day(m.valid_end_utc);
+        runNote = (new Date(m.valid_end_utc) < new Date() ? 'This forecast period has ended. The next map comes out about 08:30Z. ' : '') +
+          (pk >= 2 ? 'Highest chance anywhere: ' + Math.round(pk) + '%.' : 'No area reaches 2% in this forecast.');
+      }
       const msg = $('#stageMsg');
       const btns = $('#leadBtns');
       (m.frames || []).forEach((f, i) => {
@@ -151,7 +157,8 @@
         const h = match ? parseInt(match[1], 10) : null;
         const gjName = m.contours && m.contours[f];
         const btn = document.createElement('button');
-        if (h != null) {
+        if (m.window) btn.innerHTML = '<b>Tornado</b><span>Valid ' + m.window + '</span>';
+        else if (h != null) {
           const v = new Date(d.getTime() + h * 3600000);
           btn.innerHTML = '<b>+' + h + ' h</b><span>Valid ' + v.getUTCDate() + ' ' + MON[v.getUTCMonth()] + ', ' + z2(v.getUTCHours()) + 'Z</span>';
         } else btn.textContent = f;

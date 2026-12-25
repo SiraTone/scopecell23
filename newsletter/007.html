@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CellScope Newsletter - Issue 7</title>
+<meta name="description" content="One tornado map a day for the lower 48, tested on 721 days it had never seen. The launch film, the scores and the limits.">
+<meta property="og:title" content="CellScope Newsletter - Issue 7: CS-TOR v3.0 is live">
+<meta property="og:description" content="One tornado map a day for the lower 48, tested on 721 days it had never seen. The launch film, the scores and the limits.">
+<meta property="og:video" content="https://cellscope.live/cstor-3.0-launch.mp4">
+<meta property="og:image" content="https://cellscope.live/cstor-3.0-launch.jpg">
+<link rel="icon" href="../favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="alternate" type="application/rss+xml" title="CellScope Newsletter" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261209">
+<link rel="stylesheet" href="../player.css?v=3">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="CellScope"><img src="../cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="../kycast" class="kc-disc">KyCast <em>Discontinued</em></a><a href="../products">Products</a><a href="../forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="../flight">Flight</a><a href="../case-studies">Case Studies</a><a href="../newsletter" class="on" aria-current="page">Newsletter</a><a href="../team">Meet The Team</a><a href="../access" id="nav-access">Access</a></nav>
+</div></header>
+
+<main class="wrap">
+<article class="page issue">
+  <div class="mono">Issue 7 &middot; December 25, 2026</div>
+  <h1>CS-TOR v3.0 is live</h1>
+  <p class="sub">Where could a tornado happen today? CS-TOR v3.0 answers with one map, out by early morning. We tested it on 721 days it had never seen.</p>
+
+  <figure>
+    <video class="shot" controls preload="metadata" playsinline width="1920" height="1080" poster="../cstor-3.0-launch.jpg" style="width:100%;height:auto"><source src="../cstor-3.0-launch.mp4" type="video/mp4"></video>
+    <figcaption>The storm is built from Dodge City radar, May 18, 2025. The map is the v3.0 forecast for that day, made afterward from that morning's data. Music: Catalyst by Scott Buckley, CC BY 4.0.</figcaption>
+  </figure>
+
+  <h2>What you get</h2>
+  <ul class="limits">
+    <li><b>One map a day.</b> The chance of a tornado within 25 miles of you, for the lower 48.</li>
+    <li><b>Afternoon to night.</b> It covers 18 to 06 UTC. That is 1 PM to 1 AM Eastern in winter, 2 PM to 2 AM in summer.</li>
+    <li><b>Out about 08:30 UTC.</b> That is 3:30 AM Eastern in winter.</li>
+  </ul>
+
+  <h2>How it did</h2>
+  <p>We froze the model first. Then we scored it on every day from January 1, 2025 to December 22, 2026, quiet days included.</p>
+  <p>The score is how well the highest chances line up with real tornadoes, compared with picking places at random. Higher is better.</p>
+  <table class="sk">
+    <thead><tr><th>Forecast</th><th>Score, 721 days</th></tr></thead>
+    <tbody>
+      <tr><td>CS-TOR v3.0</td><td>139x</td></tr>
+      <tr><td>SPC outlook, 06 UTC</td><td>106x</td></tr>
+      <tr><td>SPC outlook, 13 UTC</td><td>113x</td></tr>
+      <tr><td>SPC outlook, 16 UTC</td><td>125x</td></tr>
+    </tbody>
+  </table>
+  <p>The lead over the 16 UTC outlook is small enough to be chance. From July to December 2026 alone, no lead over any SPC outlook is certain. SPC also forecasts a longer period, so this is not a perfectly even match.</p>
+
+  <h2>Where it lost</h2>
+  <ul class="limits">
+    <li><b>The biggest days.</b> SPC scored higher on March 14, April 2 and May 16, 2025, three major outbreaks.</li>
+    <li><b>False alarms.</b> On 20 of 396 days with no tornado, v3.0 still put 10% or more somewhere. The 06 UTC SPC outlook did that on none.</li>
+  </ul>
+
+  <h2>What changes from v2.2</h2>
+  <ul class="limits">
+    <li><b>Fewer updates.</b> v2.2 updated every hour with 6 hour maps. v3.0 makes one map and keeps it all day.</li>
+    <li><b>The failure-mode panel is gone.</b> v3.0 does not make those flags.</li>
+    <li><b>Wind and hail maps stay.</b> They are a separate model and did not change.</li>
+    <li><b>Old runs stay.</b> The archived v2.2 runs, up to four a day, are still there to browse.</li>
+  </ul>
+
+  <h2>What it cannot do</h2>
+  <ul class="limits">
+    <li><b>It is not a warning.</b> It does not know what a storm is doing right now. For warnings, use the National Weather Service.</li>
+    <li><b>No strength, no timing.</b> The map does not say how strong a tornado could be or what hour it could hit.</li>
+    <li><b>Many maps are blank.</b> If nowhere reaches 2%, the map is empty. That was true on 48% of the test days.</li>
+    <li><b>We do not know how much better it is than v2.2.</b> We have not run v2.2 on the same 721 days.</li>
+  </ul>
+
+  <h2>What is next</h2>
+  <p>Every forecast is saved before the forecast period starts and scored after. We will publish the misses too.</p>
+  <p class="cap">CellScope products are automated and experimental. For warnings and emergencies, use the National Weather Service and your local officials.</p>
+  <p><a class="btn solid" href="../cstor-viewer">See today's map</a> <a class="btn" href="../cstor-benchmarks">Benchmarks</a> <a class="btn" href="../newsletter">&larr; All issues</a></p>
+</article>
+</main>
+
+<footer><div class="wrap">
+  <span>CellScope products, including KyCast and FRED, are automated and experimental. Don't rely on them for safety decisions. For warnings and emergencies, use the National Weather Service and your local officials.</span>
+  <span>&copy; 2026 CellScope</span>
+</div></footer>
+<script src="../player.js?v=3" defer></script>
+<script src="../reveal.js?v=2" defer></script>
+<script src="../site-nav.js?v=20261214" defer></script>
+<script src="../site-contours.js?v=1" defer></script>
+</body>
+</html>

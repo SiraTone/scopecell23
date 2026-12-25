@@ -29,42 +29,34 @@
   <p style="margin:0 0 12px"><a href="products" style="font-family:var(--mono);font-size:.82rem">&larr; All products</a></p>
 </section>
 
-<section id="cstor"><h2>CS-TOR <span class="vbadge" id="p-ver">v2.2</span></h2>
-  <p class="sub">Chance of a tornado within 25 miles of a point (F06, F12, F15), with wind and hail maps below. Experimental research model; not an official NWS or SPC forecast product. <a href="access">Access tiers &amp; early CS-TOR routing &rarr;</a></p>
+<section id="cstor"><h2>CS-TOR <span class="vbadge" id="p-ver">v3.0</span></h2>
+  <p class="sub">Chance of a tornado within 25 miles of a point between 18 and 06 UTC (1 PM to 1 AM EST), from the 06 UTC HRRR run. Wind and hail maps are below. Experimental research model; not an official NWS or SPC forecast product. <a href="access">Access tiers &amp; early CS-TOR routing &rarr;</a></p>
   <div class="sched statbar">
     <div><b>Latest run</b><span id="p-run">loading</span></div>
     <div><b>Next run (est.)</b><span id="p-next">-</span></div>
-    <div><b>Schedule</b><span>00, 06, 12, 18Z cycles</span></div>
+    <div><b>Schedule</b><span id="p-sched">Daily, about 08:30Z</span></div>
   </div>
-  <div data-uptime="cstor-archive" data-latest="cstor-data" data-label="CS-TOR tornado" data-cycles="0,6,12,18" data-since="2026-11-12T00"></div>
+  <div data-uptime="cstor-archive" data-latest="cstor-data" data-label="CS-TOR tornado" data-cycles="0,6,12,18" data-daily-model="v3.0" data-daily-cycle="6" data-since="2026-11-12T00"></div>
   <div data-uptime="svr-archive" data-label="CS-TOR wind and hail" data-cycles="0,6,12,18"></div>
   <p class="sub" style="font-size:.8rem;margin:-6px 0 14px">Uptime counts each scheduled run that was not published within 6 hours as downtime. Times are UTC.</p>
   <p id="p-warn" class="stale" hidden></p>
+  <p id="p-valid" class="sub" hidden></p>
   <div class="pv-wrap">
-    <div class="pv-head"><a class="pv-open" href="cstor-benchmarks">v2.2 Benchmarks &rarr;</a><a class="pv-open" href="cstor-viewer">Open interactive map &rarr;</a></div>
+    <div class="pv-head"><a class="pv-open" href="cstor-benchmarks">v3.0 Benchmarks &rarr;</a><a class="pv-open" href="cstor-viewer">Open interactive map &rarr;</a></div>
     <div class="pv"><img id="p-img" alt="CS-TOR tornado probability map"></div>
   </div>
   <div class="pvbar" id="p-bar"></div>
-  <div class="diag-box" id="p-diag">
-    <h3>Failure-Mode Diagnostics HUD</h3>
-    <div class="diag-list" id="p-diag-body">
-      <div class="diag-item"><span class="diag-sev low">HUD</span><span><b>CAP HOLD RISK</b> &mdash; Strong CIN suppression without boundary erosion</span></div>
-      <div class="diag-item"><span class="diag-sev low">HUD</span><span><b>INITIATION UNCERTAINTY</b> &mdash; Low convective initiation confidence in target corridor</span></div>
-      <div class="diag-item"><span class="diag-sev low">HUD</span><span><b>MOISTURE MIX-OUT / HIGH LCL</b> &mdash; Boundary-layer drying or elevated LCL bases</span></div>
-      <div class="diag-item"><span class="diag-sev low">HUD</span><span><b>MESSY / LINEAR MODE</b> &mdash; High-coverage linear convection with weak discrete UH</span></div>
-    </div>
-  </div>
   <p class="sub" id="s-note" style="margin:18px 0 8px" hidden></p>
   <div class="pvbar" id="s-bar"></div>
 </section>
 <section id="archive"><h2>Past runs</h2>
-  <p class="sub">CS-TOR v2.2 archive runs are public for everyone. Previous CS-TOR archives require a free CellScope sign-in. Pick a day, then a map.</p>
+  <p class="sub">CS-TOR runs from v2.2 onward are public for everyone. Earlier CS-TOR archives require a free CellScope sign-in. Pick a day, then a map.</p>
   <div class="pvbar" id="a-days"></div>
   <div class="pvbar" id="a-runs"></div>
   <div class="pvbar" id="a-svr"></div>
   <div class="arch-wall" id="a-wall" hidden>
-    <h3>Previous CS-TOR archives require sign-in</h3>
-    <p class="sub">CS-TOR v2.2 runs are public for everyone. Sign in with a free CellScope account to browse earlier CS-TOR archive runs.</p>
+    <h3>Earlier CS-TOR archives require sign-in</h3>
+    <p class="sub">CS-TOR runs from v2.2 onward are public for everyone. Sign in with a free CellScope account to browse earlier CS-TOR archive runs.</p>
     <a class="btn solid" href="account">Sign in or create free account</a>
   </div>
   <div class="pv"><img id="a-img" alt="Archived CS-TOR map" hidden></div>
@@ -76,8 +68,8 @@
   <span>&copy; 2026 CellScope</span>
 </div></footer>
 <script src="cstor-models.js?v=2" defer></script>
-<script src="products.js?v=12" defer></script>
-<script src="uptime.js?v=3" defer></script>
+<script src="products.js?v=13" defer></script>
+<script src="uptime.js?v=4" defer></script>
 <script src="reveal.js?v=2" defer></script>
 <script src="site-nav.js?v=20261214" defer></script>
 <script src="site-contours.js?v=1" defer></script>

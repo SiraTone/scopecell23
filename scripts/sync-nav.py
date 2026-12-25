@@ -33,6 +33,7 @@ ACTIVE_KEY_BY_FILE = {
     "cstor.html": "products",
     "cstor-viewer.html": "products",
     "cstor-benchmarks.html": "products",
+    "cstor-v22-benchmarks.html": "products",
     "forecasting-tools.html": "forecasting-tools",
     "hodograph.html": "forecasting-tools",
     "flight.html": "flight",
