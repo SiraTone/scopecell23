@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CS-TOR v2.2 Interactive Viewer - CellScope</title>
-<meta name="description" content="CS-TOR v2.2 tornado probability maps for the continental US, with an interactive map showing SPC outlooks and NWS warnings.">
+<title>CS-TOR v3.0 Interactive Viewer - CellScope</title>
+<meta name="description" content="CS-TOR v3.0 tornado probability maps for the continental US, with an interactive map showing SPC outlooks and NWS warnings.">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -20,8 +20,8 @@
   <div class="cs-title">
     <span class="mark" aria-hidden="true"></span>
     <div>
-      <h1>CS-TOR v2.2</h1>
-      <p>6-hour tornado probability for the continental US</p>
+      <h1>CS-TOR v3.0</h1>
+      <p>Daily tornado probability for the continental US, 18 to 06 UTC</p>
     </div>
   </div>
   <div id="runInfo">Loading latest run...</div>
@@ -81,20 +81,10 @@
       <div id="spcKey"></div>
       <div id="spcInfo" class="muted">Choose an outlook to draw it on the map.</div>
     </div>
-
-    <div class="card">
-      <h3>Failure-mode flags</h3>
-      <div class="diag-mini" id="diagBox">
-        <div><b>Cap hold risk</b>: CIN suppresses storms</div>
-        <div><b>Initiation uncertainty</b>: low confidence storms form</div>
-        <div><b>Moisture mix-out / high LCL</b>: boundary layer drying</div>
-        <div><b>Messy / linear mode</b>: storms go linear</div>
-      </div>
-    </div>
   </aside>
 
   <main id="mapwrap">
-    <div id="staticView"><a id="fullLink" href="#" target="_blank" rel="noopener" title="Open full size"><img id="staticImg" alt="CS-TOR v2.2 tornado probability contour map" decoding="async"></a></div>
+    <div id="staticView"><a id="fullLink" href="#" target="_blank" rel="noopener" title="Open full size"><img id="staticImg" alt="CS-TOR v3.0 tornado probability contour map" decoding="async"></a></div>
     <div id="stageMsg" role="status"></div>
     <div id="archBar"><div><b id="archTitle"></b><span id="archSub"></span></div><button type="button" id="archBack">Back to latest run</button></div>
     <section id="arch" aria-label="Run archive" hidden>
@@ -110,12 +100,12 @@
         <div class="ar-runs" id="arRuns"></div>
       </div>
       <div id="arList" hidden></div>
-      <p class="ar-note" id="arNote">Archived runs are saved as images of the +12 h map.</p>
+      <p class="ar-note" id="arNote">Archived runs are saved as images.</p>
     </section>
     <div id="map"></div>
     <div id="legend">
       <div class="cstor-leg">
-        <span>Tornado probability within 40 km, 6 h:</span>
+        <span>Chance of a tornado within 25 miles:</span>
         <span><i style="background:#2f7a4d"></i>2%</span>
         <span><i style="background:#8b5a2b"></i>5%</span>
         <span><i style="background:#e6c229"></i>10%</span>
@@ -127,8 +117,8 @@
       <div id="torNote" class="muted"></div>
     </div>
     <div id="dock">
-      <span class="dk-label">Forecast hour</span>
-      <div id="leadBtns" role="group" aria-label="Forecast hour"></div>
+      <span class="dk-label">Forecast</span>
+      <div id="leadBtns" role="group" aria-label="Forecast"></div>
       <a class="dk-link" id="dockFull" href="#" target="_blank" rel="noopener">Open full size</a>
     </div>
   </main>
@@ -136,9 +126,9 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="map-seams.js?v=1"></script>
-<script src="cstor-viewer.js?v=11"></script>
-<script src="cstor-models.js?v=2"></script>
-<script src="cstor-archive.js?v=2"></script>
+<script src="cstor-viewer.js?v=12"></script>
+<script src="cstor-models.js?v=3"></script>
+<script src="cstor-archive.js?v=3"></script>
 <script src="site-nav.js?v=20261214" defer></script>
 <script src="site-contours.js?v=1" defer></script>
 </body>

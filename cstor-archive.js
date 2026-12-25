@@ -31,7 +31,7 @@
     const label = M.labelOf(r);
     V.show(base + '/runs/' + r.id + '.png',
       'Archived run: ' + M.fmtDayZ(r.run_utc) + ' ' + r.run_utc.slice(0, 4),
-      label + ', +12 h map' + (r.valid_start_utc ? ', valid ' + M.fmtDayZ(r.valid_start_utc) + ' to ' + M.fmtDayZ(r.valid_end_utc) : ''));
+      label + (/v3/.test(label) ? '' : ', +12 h map') + (r.valid_start_utc ? ', valid ' + M.fmtDayZ(r.valid_start_utc) + ' to ' + M.fmtDayZ(r.valid_end_utc) : ''));
     render();
     if (matchMedia('(max-width: 800px)').matches) setOpen(false);
   }
@@ -77,7 +77,7 @@
       });
       c.innerHTML = '<span>' + d + '</span><em>' + pips + '</em>';
       if (runs) c.setAttribute('aria-label', d + ' ' + M.MON[mo - 1] + ', ' + runs.length + ' runs');
-      c.onclick = () => { st.day = key; $('#arNote').textContent = 'Archived runs are saved as images of the +12 h map.'; renderCal(); };
+      c.onclick = () => { st.day = key; $('#arNote').textContent = 'Archived runs are saved as images.'; renderCal(); };
       grid.appendChild(c);
     }
     const sel = days[st.day];

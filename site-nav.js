@@ -19,7 +19,7 @@
   function getActiveKey(pathname) {
     var p = (pathname || '/').replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
     if (p === '/kycast' || p === '/kycast-viewer' || p === '/kycast-nowcast') return 'kycast';
-    if (p === '/products' || p === '/cstor' || p === '/cstor-viewer' || p === '/cstor-benchmarks') return 'products';
+    if (p === '/products' || p === '/cstor' || p === '/cstor-viewer' || p === '/cstor-benchmarks' || p === '/cstor-v22-benchmarks') return 'products';
     if (p === '/forecasting-tools' || p === '/hodograph') return 'forecasting-tools';
     if (p === '/flight') return 'flight';
     if (p === '/case-studies' || p.indexOf('/case-studies/') === 0) return 'case-studies';

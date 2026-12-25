@@ -27,6 +27,9 @@ body.home .h-hero{background:transparent;overflow:hidden}
   font:600 max(11px,2.7cqw) var(--mono);padding:.4em .6em;border-radius:.3em}
 .forecast-map:focus-visible{z-index:5;outline:none}
 .forecast-map:focus-visible .forecast-face{transform:none;outline:3px solid white}
+/* CS-TOR v3.0 publishes one map a day: show it flat and whole. */
+.forecast-stack.single{aspect-ratio:2.05}
+.forecast-stack.single .forecast-map{inset:0;aspect-ratio:auto;--rest:none}
 @media(hover:hover){
   .forecast-map:hover{z-index:5}
   .forecast-map:hover .forecast-face{transform:perspective(900px) rotateX(8deg) rotateZ(2deg) scale(1.045);

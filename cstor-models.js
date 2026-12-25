@@ -10,7 +10,7 @@
   const labelOf = (r) => r.model || LEGACY;
   const shortOf = (label) => { const m = /v\d+(\.\d+)*/i.exec(label); return m ? m[0].toLowerCase() : (label === LEGACY ? 'legacy' : label); };
 
-  // Public for everyone: v2.2 runs. Everything earlier needs a free CellScope sign-in.
+  // Public for everyone: v2.2 and later runs. Everything earlier needs a free CellScope sign-in.
   const isFree = (r) => Boolean(
     (r.version && /^v?2\.2/i.test(r.version)) ||
     (r.model && /v2\.2/i.test(r.model)) ||
