@@ -30,7 +30,7 @@
         image.alt = daily ? 'CS-TOR ' + run.version + ' tornado map, ' + run.valid_start_utc.slice(0, 10) : '';
         image.src = link.href;
         const label = document.createElement('span');
-        label.textContent = 'CS-TOR ' + stamp + ' +' + Number(name.match(/_F(\d+)/i)[1]) + 'h';
+        if (!daily) label.textContent = 'CS-TOR ' + stamp + ' +' + Number(name.match(/_F(\d+)/i)[1]) + 'h';
         const face = document.createElement('div');
         face.className = 'forecast-face';
         face.append(image);
