@@ -1,0 +1,22 @@
+{
+  "version": "v3.0",
+  "model": "CS-TOR v3.0",
+  "run_utc": "2026-12-26T06:00:00Z",
+  "valid_start_utc": "2026-12-26T18:00:00Z",
+  "valid_end_utc": "2026-12-27T06:00:00Z",
+  "issued_utc": "2026-12-26T08:06:38+00:00",
+  "published": "2026-12-26T08:06:41Z",
+  "schedule": {
+    "cycles_utc": [
+      6
+    ],
+    "typical_lag_h": 2.5
+  },
+  "peak": 0.0099,
+  "frames": [
+    "cstor_v30_2026-12-26_06Z_day.png"
+  ],
+  "contours": {
+    "cstor_v30_2026-12-26_06Z_day.png": "cstor_v30_2026-12-26_06Z_day.geojson"
+  }
+}
