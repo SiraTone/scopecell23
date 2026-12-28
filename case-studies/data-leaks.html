@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding and Stopping Data Leaks - CellScope Case Study</title>
+<meta name="description" content="A practical guide to how machine learning models leak, what those leaks look like, and how to keep them out.">
+<meta property="og:title" content="Finding and Stopping Data Leaks - CellScope Case Study">
+<meta property="og:description" content="A practical guide to how machine learning models leak, what those leaks look like, and how to keep them out.">
+<meta property="og:image" content="https://cellscope.live/og.png">
+<link rel="icon" href="../favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261209">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="CellScope"><img src="../cellscope-horizontal-ondark.svg?v=2" alt="CellScope" height="34"></a>
+  <nav><a href="../kycast" class="kc-disc">KyCast <em>Discontinued</em></a><a href="../products">Products</a><a href="../forecasting-tools">Forecasting Tools</a><a href="https://wxsim.cellscope.live/">StormSim</a><a href="../flight">Flight</a><a href="../case-studies" class="on" aria-current="page">Case Studies</a><a href="../newsletter">Newsletter</a><a href="../team">Meet The Team</a><a href="../access" id="nav-access">Access</a></nav>
+</div></header>
+
+<main class="wrap">
+<article class="page study">
+  <span class="tag">CASE STUDY</span>
+  <p class="mono">Machine learning &middot; Dec 27, 2026</p>
+  <h1>Finding and Stopping Data Leaks</h1>
+  <p class="sub">A practical guide to how machine learning models leak, what those leaks look like, and how to keep them out.</p>
+
+  <p>Numbers in brackets point to the sources at the end. Points without a number are practical advice.</p>
+  <h2>Why This Matters</h2>
+  <p>Data leakage happens when information that would not be available at prediction time is used to build a model [1]. It is not only a matter of leaving the answer in the inputs. It can also come from gaps in the data, from other models that feed yours, from timestamps, or from steps applied after a model has run.</p>
+  <p>Leakage can make results look much better than they are [2].</p>
+  <h2>Part 1: Leaks Worth Knowing</h2>
+  <h3>1. The Missing-Data Leak</h3>
+  <p><b>What happens:</b> Data prepared for one purpose is reused for another. Some records are absent for a reason tied to the outcome, and the gap is quietly filled from somewhere else.</p>
+  <p><b>Why it can be missed:</b> No single input contains the answer. The pattern of what was missing can.</p>
+  <p><b>The lesson:</b> Before reusing data, confirm it covers what you need and that nothing is filled in silently.</p>
+  <h3>2. The Stacking Leak</h3>
+  <p><b>What happens:</b> One model's output feeds another, and the first model has already learned from data the second is tested on.</p>
+  <p><b>The lesson:</b> Everything upstream has to respect the same train and test boundary. Standard stacking tools train the final model on cross-validated predictions [3].</p>
+  <h3>3. The Calibration Leak</h3>
+  <p><b>What happens:</b> A correction applied to a model's output is fitted using information from the test data.</p>
+  <p><b>The lesson:</b> Any step after the model is still part of the model. A calibrator is ideally fitted on data independent of what trained the model [4].</p>
+  <h3>4. The Too-Good Discovery</h3>
+  <p><b>What happens:</b> A search through many ideas turns up a promising signal that fails when checked independently. Reusing the same test data again and again can easily cause this [5].</p>
+  <p><b>The lesson:</b> Verify surprising finds, and note the rejected ones so they do not come back.</p>
+  <h2>Part 2: Timing</h2>
+  <p>Code can be free of obvious mistakes and still use information too early.</p>
+  <ol>
+    <li><b>Availability:</b> The time printed on a record may not be the time you could have read it.</li>
+    <li><b>Late arrivals:</b> Some items show up after the point where a prediction would be made.</li>
+    <li><b>Revisions:</b> Edited records can carry later knowledge back to an earlier moment.</li>
+  </ol>
+  <p>The general remedy is to build each example only from values as they stood at that time [6].</p>
+  <h2>Part 3: Checking Automatically</h2>
+  <p>Reading code may not be enough. It helps to test behaviour: change something the model should never be able to see, and confirm that nothing it uses changes.</p>
+  <p>You can trust a check more once you have seen it fail. Plant a leak on purpose and make sure it is caught. Software testing has a similar idea, called mutation testing [7].</p>
+  <p>No check covers everything. Write down what yours cannot catch, including choices made by people who have already seen the scores [5].</p>
+  <h2>Part 4: A Short Playbook</h2>
+  <ol>
+    <li>Test what the model can see, not just what the columns are called.</li>
+    <li>Test your tests [7].</li>
+    <li>Do not let gaps be filled without your knowledge.</li>
+    <li>Work from what was known at the time [1][6].</li>
+    <li>Fit preprocessing on the training data only [1].</li>
+    <li>Treat unusually high scores with suspicion [8].</li>
+    <li>Record the limits of your checks.</li>
+  </ol>
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li>scikit-learn, <a href="https://scikit-learn.org/stable/common_pitfalls.html">Common pitfalls and recommended practices</a></li>
+    <li>Kapoor and Narayanan, <a href="https://arxiv.org/abs/2207.07048">Leakage and the Reproducibility Crisis in ML-based Science</a></li>
+    <li>scikit-learn, <a href="https://scikit-learn.org/stable/modules/ensemble.html#stacked-generalization">Stacked generalization</a></li>
+    <li>scikit-learn, <a href="https://scikit-learn.org/stable/modules/calibration.html">Probability calibration</a></li>
+    <li>Dwork and others, <a href="https://arxiv.org/abs/1506.02629">Generalization in Adaptive Data Analysis and Holdout Reuse</a></li>
+    <li>Databricks, <a href="https://docs.databricks.com/aws/en/machine-learning/feature-store/time-series">Point-in-time feature joins</a></li>
+    <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Mutation_testing">Mutation testing</a></li>
+    <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Leakage_(machine_learning)">Leakage (machine learning)</a></li>
+  </ol>
+</article>
+</main>
+
+<footer><div class="wrap">
+  <span>A general guide. No check can prove a model is free of leakage.</span>
+  <span>&copy; 2026 CellScope</span>
+</div></footer>
+</body>
+</html>
