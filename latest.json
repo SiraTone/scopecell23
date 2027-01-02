@@ -1,0 +1,176 @@
+{
+  "version": "v2.5",
+  "model": "CSTOR v2.5 Extended",
+  "cycle": "2027-01-02 12Z",
+  "run_utc": "2027-01-02T12:00:00Z",
+  "published": "2027-01-02T17:57:07Z",
+  "n_members": 31,
+  "schedule": {
+    "cycles_utc": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "typical_lag_h": 4.5
+  },
+  "dashboard_path": "cstor_v23_day3_16_dashboard.png",
+  "days": [
+    {
+      "day": 3,
+      "valid_date": "2027-01-04",
+      "peak_tier": "NONE",
+      "max_severe_agreement_pct": 14.84,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 1446.6,
+      "peak_mean_shr06_ms": 33.7,
+      "map_path": "cstor_v23_day03.png",
+      "mode_map_path": ""
+    },
+    {
+      "day": 4,
+      "valid_date": "2027-01-05",
+      "peak_tier": "NONE",
+      "max_severe_agreement_pct": 11.45,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 1381.8,
+      "peak_mean_shr06_ms": 37.7,
+      "map_path": "cstor_v23_day04.png",
+      "mode_map_path": ""
+    },
+    {
+      "day": 5,
+      "valid_date": "2027-01-06",
+      "peak_tier": "NONE",
+      "max_severe_agreement_pct": 4.1,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 1008.1,
+      "peak_mean_shr06_ms": 34.9,
+      "map_path": "cstor_v23_day05.png",
+      "mode_map_path": ""
+    },
+    {
+      "day": 6,
+      "valid_date": "2027-01-07",
+      "peak_tier": "NONE",
+      "max_severe_agreement_pct": 1.03,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 1175.5,
+      "peak_mean_shr06_ms": 38.7,
+      "map_path": "cstor_v23_day06.png",
+      "mode_map_path": ""
+    },
+    {
+      "day": 7,
+      "valid_date": "2027-01-08",
+      "peak_tier": "MARGINAL",
+      "max_severe_agreement_pct": 16.94,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 1784.3,
+      "peak_mean_shr06_ms": 40.3,
+      "map_path": "cstor_v23_day07.png",
+      "mode_map_path": ""
+    },
+    {
+      "day": 8,
+      "valid_date": "2027-01-09",
+      "peak_tier": "NONE",
+      "max_severe_agreement_pct": 8.99,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 1141.6,
+      "peak_mean_shr06_ms": 37.7,
+      "map_path": "cstor_v23_day08.png",
+      "mode_map_path": ""
+    },
+    {
+      "day": 9,
+      "valid_date": "2027-01-10",
+      "peak_tier": "NONE",
+      "max_severe_agreement_pct": 6.13,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 943.1,
+      "peak_mean_shr06_ms": 32.1,
+      "map_path": "cstor_v23_day09.png",
+      "mode_map_path": ""
+    },
+    {
+      "day": 10,
+      "valid_date": "2027-01-11",
+      "peak_tier": "NONE",
+      "max_severe_agreement_pct": 1.25,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 1011.5,
+      "peak_mean_shr06_ms": 32.9,
+      "map_path": "cstor_v23_day10.png",
+      "mode_map_path": ""
+    },
+    {
+      "day": 11,
+      "valid_date": "2027-01-12",
+      "peak_tier": "NONE",
+      "max_severe_agreement_pct": 0.91,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 956.8,
+      "peak_mean_shr06_ms": 30.4,
+      "map_path": "cstor_v23_day11.png",
+      "mode_map_path": ""
+    },
+    {
+      "day": 12,
+      "valid_date": "2027-01-13",
+      "peak_tier": "NONE",
+      "max_severe_agreement_pct": 1.24,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 641.4,
+      "peak_mean_shr06_ms": 29.4,
+      "map_path": "cstor_v23_day12.png",
+      "mode_map_path": ""
+    },
+    {
+      "day": 13,
+      "valid_date": "2027-01-14",
+      "peak_tier": "NONE",
+      "max_severe_agreement_pct": 1.29,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 539.1,
+      "peak_mean_shr06_ms": 27.5,
+      "map_path": "cstor_v23_day13.png",
+      "mode_map_path": ""
+    },
+    {
+      "day": 14,
+      "valid_date": "2027-01-15",
+      "peak_tier": "NONE",
+      "max_severe_agreement_pct": 2.73,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 1177.0,
+      "peak_mean_shr06_ms": 48.4,
+      "map_path": "cstor_v23_day14.png",
+      "mode_map_path": ""
+    },
+    {
+      "day": 15,
+      "valid_date": "2027-01-16",
+      "peak_tier": "NONE",
+      "max_severe_agreement_pct": 0.67,
+      "max_tornado_agreement_pct": 0.0,
+      "risk_area_km2": 0.0,
+      "peak_mean_cape_jkg": 848.0,
+      "peak_mean_shr06_ms": 53.2,
+      "map_path": "cstor_v23_day15.png",
+      "mode_map_path": ""
+    }
+  ]
+}
